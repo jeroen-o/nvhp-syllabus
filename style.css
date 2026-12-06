@@ -574,7 +574,7 @@ a:hover { text-decoration: underline; }
   font-size: .97rem;
   text-align: justify;
   hyphens: auto;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* ---------- index / home ---------- */
