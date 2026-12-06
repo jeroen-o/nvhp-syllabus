@@ -187,6 +187,17 @@ a:hover { text-decoration: underline; }
 .mc-card-price { color: var(--nvhp-muted); font-weight: 600; }
 .mc-card-link { font-weight: 600; }
 .mc-empty { color: var(--nvhp-muted); grid-column: 1 / -1; text-align: center; padding: 24px; }
+.mc-dates {
+  list-style: none; margin: 2px 0 0; padding: 8px 0 0; border-top: 1px solid var(--nvhp-border);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.mc-date { font-size: .78rem; color: var(--nvhp-text); display: flex; align-items: center; gap: 6px; }
+.mc-date-full { color: var(--nvhp-muted); }
+.mc-date-tag {
+  font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
+  color: #fff; background: var(--nvhp-muted); padding: 1px 6px; border-radius: 10px;
+}
+.mc-date-more { font-size: .76rem; color: var(--nvhp-muted); font-style: italic; }
 
 .sr-item-mc { background: #fff8f0; }
 .sr-item-mc .sr-book { color: var(--nvhp-navy); }

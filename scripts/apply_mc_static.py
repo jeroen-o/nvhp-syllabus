@@ -43,11 +43,28 @@ def card_html(m):
         </div>
         <h3>{esc(m["titel"])}</h3>
         <p>{esc(m.get("omschrijving", ""))}</p>
+        {instances_html(m.get("instances", []))}
         <div class="mc-card-foot">
           <span class="mc-card-price">{esc(m.get("prijs", ""))}</span>
           <a class="mc-card-link" href="{esc(m["url"])}" target="_blank" rel="noopener">Bekijk &amp; inschrijven →</a>
         </div>
       </div>'''
+
+
+def instances_html(instances):
+    if not instances:
+        return ''
+    rows = []
+    for i in instances[:3]:
+        status = '' if i.get("beschikbaar", True) else ' mc-date-full'
+        label = '' if i.get("beschikbaar", True) else '<span class="mc-date-tag">vol</span>'
+        rows.append(
+            f'<li class="mc-date{status}">{esc(i.get("datum",""))} · {esc(i.get("locatie",""))}'
+            f'{label}</li>'
+        )
+    extra = len(instances) - 3
+    more = f'<li class="mc-date-more">+{extra} meer</li>' if extra > 0 else ''
+    return f'<ul class="mc-dates">{"".join(rows)}{more}</ul>'
 
 
 def build_grid():
