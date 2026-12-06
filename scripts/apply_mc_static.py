@@ -72,6 +72,65 @@ def build_grid():
     return f'{START}\n{cards}\n      {END}'
 
 
+DOMAIN = "https://nvhp-syllabus.nl"
+NVHP = {"@type": "Organization", "name": "Nederlandse Vereniging van Hypothecair Planners (NVHP)",
+        "alternateName": "NVHP", "url": "https://www.hypothecairplanner.nl"}
+
+
+def price_number(prijs):
+    digits = re.sub(r"[^0-9.,]", "", prijs or "")
+    if not digits:
+        return None
+    if "," in digits:
+        digits = digits.replace(".", "").replace(",", ".")
+    elif re.search(r"\.\d{2}$", digits):
+        pass
+    else:
+        digits = digits.replace(".", "")
+    return digits
+
+
+def build_jsonld():
+    """schema.org-data voor zoekmachines en AI: elke masterclass als Course,
+    met de geplande sessies als CourseInstance. Wordt bij elke run opnieuw
+    geschreven, zodat het gelijk loopt met de kaarten op de pagina."""
+    title = "Masterclasses — NVHP Syllabus Hypothecair Planner"
+    desc = ("Overzicht van alle actuele NVHP-Masterclasses voor hypotheekadviseurs en Erkend Hypothecair "
+            "Planners: korte omschrijving, data, locaties, PE-punten en prijs per masterclass.")
+    courses = []
+    for pos, m in enumerate(DATA["items"], start=1):
+        course = {"@type": "Course", "name": m["titel"], "url": m["url"], "inLanguage": "nl",
+                  "description": m.get("omschrijving") or m["titel"], "provider": NVHP}
+        price = price_number(m.get("prijs"))
+        if price:
+            course["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "EUR",
+                                "category": "Paid", "url": m["url"]}
+        instances = []
+        for i in m.get("instances", []):
+            inst = {"@type": "CourseInstance", "courseMode": "onsite", "startDate": i["start_iso"]}
+            if i.get("locatie"):
+                inst["location"] = {"@type": "Place", "name": i["locatie"],
+                                    "address": {"@type": "PostalAddress", "addressCountry": "NL"}}
+            if i.get("docent"):
+                inst["instructor"] = {"@type": "Person", "name": i["docent"]}
+            instances.append(inst)
+        if instances:
+            course["hasCourseInstance"] = instances
+        courses.append({"@type": "ListItem", "position": pos, "item": course})
+    graph = [
+        {"@type": "CollectionPage", "name": title, "url": DOMAIN + "/masterclasses.html", "description": desc,
+         "inLanguage": "nl-NL", "dateModified": DATA.get("updated_on", ""),
+         "isPartOf": {"@type": "WebSite", "url": DOMAIN + "/"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Alle boeken", "item": DOMAIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Masterclasses", "item": DOMAIN + "/masterclasses.html"}]},
+        {"@type": "ItemList", "name": "NVHP-Masterclasses", "numberOfItems": len(courses),
+         "itemListElement": courses},
+    ]
+    payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    return payload.replace("</", "<\\/")
+
+
 def apply():
     path = f"{REPO}/masterclasses.html"
     with open(path, encoding="utf-8") as f:
@@ -91,6 +150,13 @@ def apply():
             return
         replacement = f'<div id="mc-grid" class="mc-grid">\n{build_grid()}\n    </div>\n\n    '
         new_html = grid_re.sub(replacement, html, count=1)
+
+    jsonld_re = re.compile(r'<script type="application/ld\+json">.*?</script>', re.DOTALL)
+    if jsonld_re.search(new_html):
+        block = '<script type="application/ld+json">' + build_jsonld() + '</script>'
+        new_html = jsonld_re.sub(lambda m: block, new_html, count=1)
+    else:
+        print("WAARSCHUWING: JSON-LD-blok niet gevonden in masterclasses.html")
 
     if new_html == html:
         print("geen wijziging (al actueel)")

@@ -15,13 +15,15 @@ de boeken (scripts/build.py) of na wijziging van titels/beschrijvingen.
 Run: python3 scripts/apply_seo_geo.py
 """
 import json
+import re
+import subprocess
+from datetime import date
 import os
 
 REPO = "/home/user/nvhp-syllabus"
 DOMAIN = "https://nvhp-syllabus.nl"
 ORG_NAME = "Nederlandse Vereniging van Hypothecair Planners (NVHP)"
 SITE_NAME = "NVHP · Leergang Hypothecaire Planning"
-TODAY = "2026-11-07"
 
 PAGES = {
     "index.html": {
@@ -213,6 +215,13 @@ def jsonld(fname, meta):
                        "provider": org_entity(), "url": DOMAIN + "/opleiding.html",
                        "educationalCredentialAwarded": "Erkend Hypothecair Planner (EHP)"})
         graph.append(breadcrumb([("Alle boeken", "/"), ("Opleiding Hypothecair Planner", "/opleiding.html")]))
+        graph.append({
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in OPLEIDING_FAQ
+            ],
+        })
     return {"@context": "https://schema.org", "@graph": graph}
 
 
@@ -249,6 +258,112 @@ def apply_head_blocks():
         print(f"{fname}: seo/geo-blok toegevoegd")
 
 
+OPLEIDING_FAQ = [
+    ("Wat is de Leergang Hypothecaire Planning?",
+     "De Leergang Hypothecaire Planning is een verdiepingsopleiding op hbo-niveau voor hypotheekadviseurs. "
+     "Na de leergang en het examen mag u de beschermde titel Erkend Hypothecair Planner (EHP) voeren en wordt "
+     "u opgenomen in het openbare register van de NVHP."),
+    ("Welke vooropleiding heb ik nodig voor de opleiding tot Hypothecair Planner?",
+     "U heeft het Wft-diploma Hypothecair Krediet nodig; dat moet behaald zijn voordat u aan het examen "
+     "deelneemt. Wft Basis en Wft Vermogen worden aanbevolen als voorkennis."),
+    ("Hoe lang duurt de Leergang Hypothecaire Planning?",
+     "De leergang bestaat uit 10 lesdagen, verspreid over ongeveer 4 maanden. Reken daarnaast op 15 tot 20 uur "
+     "zelfstudie per week."),
+    ("Hoe ziet het examen Hypothecair Planner eruit?",
+     "Het examen wordt afgenomen door Eureka Examens en bestaat uit een theorie-examen van 50 gesloten vragen "
+     "in 180 minuten (geslaagd bij 33 punten of meer) en een praktijkassessment waarin u een adviesrapport "
+     "opstelt en presenteert."),
+    ("Waar kan ik de opleiding tot Hypothecair Planner volgen?",
+     "De leergang wordt aangeboden door DFO Opleidingen, Lindenhaeghe en Impact Opleidingen. Prijzen, data en "
+     "locaties verschillen per aanbieder."),
+    ("Hoe behoud ik de titel Erkend Hypothecair Planner?",
+     "U blijft lid van de NVHP, onderschrijft de Gedragscode Erkend Hypothecair Planners en volgt elk jaar "
+     "minimaal drie verschillende Masterclasses."),
+]
+
+FAQ_START = "<!-- opleiding-faq:start -->"
+FAQ_END = "<!-- opleiding-faq:end -->"
+
+
+def last_modified(fname):
+    """Datum van de laatste wijziging: vandaag als het bestand nog niet is gecommit, anders de commitdatum."""
+    try:
+        dirty = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "--", fname],
+                               capture_output=True, text=True).stdout.strip()
+        if not dirty:
+            d = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%cs", "--", fname],
+                               capture_output=True, text=True).stdout.strip()
+            if d:
+                return d
+    except OSError:
+        pass
+    return date.today().isoformat()
+
+
+def sync_meta_descriptions():
+    """Zet de zoekmachine-omschrijving gelijk aan de (rijkere) omschrijving uit PAGES."""
+    for fname, meta in PAGES.items():
+        path = f"{REPO}/{fname}"
+        with open(path, encoding="utf-8") as f:
+            c = f.read()
+        tag = f'<meta name="description" content="{meta["description"]}">'
+        new_c, n = re.subn(r'<meta name="description" content="[^"]*">', lambda m: tag, c, count=1)
+        if n == 0:
+            print(f"WAARSCHUWING: geen meta description in {fname}")
+        elif new_c != c:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new_c)
+            print(f"{fname}: meta description bijgewerkt ({len(meta['description'])} tekens)")
+
+
+def add_font_preconnect():
+    """Voorverbinding met de lettertype-servers, zodat de tekst sneller in het juiste lettertype staat."""
+    links = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n')
+    for fname in list(PAGES) + ["404.html"]:
+        path = f"{REPO}/{fname}"
+        with open(path, encoding="utf-8") as f:
+            c = f.read()
+        if "fonts.gstatic.com" in c:
+            continue
+        new_c, n = re.subn(r'(<link rel="stylesheet" href="/?style\.css">)', lambda m: links + m.group(1), c, count=1)
+        if n:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new_c)
+            print(f"{fname}: preconnect toegevoegd")
+        else:
+            print(f"WAARSCHUWING: stylesheet-link niet gevonden in {fname}")
+
+
+def apply_opleiding_faq():
+    """Zichtbare veelgestelde vragen op opleiding.html, gelijk aan de FAQPage in de JSON-LD."""
+    path = f"{REPO}/opleiding.html"
+    with open(path, encoding="utf-8") as f:
+        c = f.read()
+    items = "\n".join(
+        f"      <details>\n        <summary>{q}</summary>\n        <p>{a}</p>\n      </details>"
+        for q, a in OPLEIDING_FAQ
+    )
+    block = (f'{FAQ_START}\n    <section class="faq-section" id="faq">\n'
+             f'      <h2 style="color:var(--nvhp-navy)">Veelgestelde vragen over de opleiding</h2>\n'
+             f'{items}\n    </section>\n    {FAQ_END}')
+    if FAQ_START in c:
+        new_c = re.sub(re.escape(FAQ_START) + r".*?" + re.escape(FAQ_END), lambda m: block, c, flags=re.DOTALL)
+    else:
+        anchor = '    <div class="ehp-promo"'
+        if anchor not in c:
+            print("WAARSCHUWING: anker voor FAQ niet gevonden in opleiding.html")
+            return
+        new_c = c.replace(anchor, block + "\n\n" + anchor, 1)
+    payload = json.dumps(jsonld("opleiding.html", PAGES["opleiding.html"]), ensure_ascii=False)
+    new_c = re.sub(r'<script type="application/ld\+json">.*?</script>',
+                   lambda m: f'<script type="application/ld+json">{payload}</script>', new_c, count=1, flags=re.DOTALL)
+    if new_c != c:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new_c)
+        print("opleiding.html: veelgestelde vragen en JSON-LD bijgewerkt")
+
+
 def write_robots_txt():
     content = f"""User-agent: *
 Allow: /
@@ -266,7 +381,7 @@ def write_sitemap_xml():
         urls.append(
             "  <url>\n"
             f"    <loc>{DOMAIN}{meta['path']}</loc>\n"
-            f"    <lastmod>{TODAY}</lastmod>\n"
+            f"    <lastmod>{last_modified(fname)}</lastmod>\n"
             f"    <changefreq>{meta['changefreq']}</changefreq>\n"
             f"    <priority>{meta['priority']}</priority>\n"
             "  </url>"
@@ -376,6 +491,9 @@ def write_404():
 
 if __name__ == "__main__":
     apply_head_blocks()
+    sync_meta_descriptions()
+    add_font_preconnect()
+    apply_opleiding_faq()
     write_robots_txt()
     write_sitemap_xml()
     write_llms_txt()
