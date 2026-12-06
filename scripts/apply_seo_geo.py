@@ -82,8 +82,8 @@ PAGES = {
     },
     "masterclasses.html": {
         "path": "/masterclasses.html",
-        "title": "Masterclasses — NVHP Syllabus Hypothecaire Planning",
-        "description": "Overzicht van alle actuele NVHP-Masterclasses voor Erkend Hypothecair Planners: korte omschrijving, PE-punten en prijs per masterclass.",
+        "title": "Masterclasses — NVHP Syllabus Hypothecair Planner",
+        "description": "Overzicht van alle actuele NVHP-Masterclasses voor hypotheekadviseurs en Erkend Hypothecair Planners: korte omschrijving, data, locaties, PE-punten en prijs per masterclass.",
         "og_type": "website",
         "priority": "0.6",
         "changefreq": "daily",

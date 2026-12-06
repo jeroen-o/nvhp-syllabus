@@ -291,14 +291,20 @@ a:hover { text-decoration: underline; }
   opacity: 0;
   visibility: hidden;
   transition: opacity .4s ease;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   color: var(--nvhp-navy);
+  min-width: 0;
 }
 .mc-banner-slide.is-active { opacity: 1; visibility: visible; }
-.mc-banner-slide strong { font-size: .86rem; font-weight: 700; }
-.mc-banner-slide span { font-size: .8rem; color: var(--nvhp-muted); }
+.mc-banner-slide strong {
+  font-size: .86rem;
+  font-weight: 700;
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mc-banner-slide span { font-size: .8rem; color: var(--nvhp-muted); white-space: nowrap; flex: 0 0 auto; }
 .mc-banner-slide:hover strong { text-decoration: underline; }
 .mc-banner-all {
   flex: 0 0 auto;
@@ -568,6 +574,7 @@ a:hover { text-decoration: underline; }
   font-size: .97rem;
   text-align: justify;
   hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- index / home ---------- */

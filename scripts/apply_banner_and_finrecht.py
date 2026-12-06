@@ -51,7 +51,7 @@ def apply_normal(fname):
             )
             changed = True
 
-    if "finrecht.nl" not in html:
+    if 'target="_blank" rel="noopener">FinRecht ↗</a>' not in html:
         if NAV_OLD not in html:
             print(f"WAARSCHUWING: nav-anker niet gevonden in {fname}")
         else:
