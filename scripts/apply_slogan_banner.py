@@ -14,7 +14,7 @@ HEART = ('<svg class="slogan-heart" viewBox="0 0 24 24" aria-hidden="true">'
          'c1-1.5 2.7-2.5 4.7-2.3 3.7.4 5.3 4.3 3.6 7.6C19.5 16.4 12 21 12 21z"/></svg>')
 BANNER = f'''{START}
 <aside class="slogan-banner no-print" aria-label="NVHP — Voor een hypotheek die klopt">
-  <p class="slogan-line" aria-hidden="true">Voor een hypotheek die kl{HEART}pt</p>
+  <p class="slogan-line" aria-hidden="true">Voor een hypotheek die <span class="slogan-nowrap">kl{HEART}pt</span></p>
   <p class="slogan-sub">Nederlandse Vereniging van Hypothecair Planners</p>
 </aside>
 {END}

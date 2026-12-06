@@ -643,11 +643,12 @@ a:hover { text-decoration: underline; }
 .slogan-banner + .site-footer-rich { margin-top: 0; }
 .slogan-line {
   margin: 0;
-  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-size: clamp(1.3rem, 6vw, 2.6rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: .01em;
 }
+.slogan-nowrap { white-space: nowrap; }
 .slogan-heart {
   display: inline-block;
   width: .74em;
