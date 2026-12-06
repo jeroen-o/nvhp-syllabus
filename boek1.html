@@ -54,6 +54,7 @@ function printWithPassword(slug) {
       <a href="opleiding.html">Opleiding</a>
       <a href="masterclasses.html">Masterclasses</a>
       <a href="wijzigingen.html">Wijzigingen</a>
+      <a href="https://finrecht.nl/" target="_blank" rel="noopener">FinRecht ↗</a>
     </nav>
     <div class="header-search">
       <form class="header-search-form" id="site-search-form" role="search">
@@ -65,6 +66,8 @@ function printWithPassword(slug) {
     <button class="print-btn" onclick="printWithPassword('boek1')">Print dit boek</button>
   </div>
 </header>
+<div id="mc-banner" class="mc-banner no-print" hidden></div>
+
 <section class="book-intro">
   <h1 class="book-title">Boek 1 — Recht en fiscaliteit</h1>
   <p class="book-subtitle">Recht · Fiscaliteit · Fiscaliteit eigen woning</p>
@@ -2760,6 +2763,7 @@ function printWithPassword(slug) {
         <li><a href="opleiding.html">Opleiding Hypothecair Planner</a></li>
         <li><a href="masterclasses.html">Masterclasses</a></li>
         <li><a href="wijzigingen.html">Wijzigingenlog</a></li>
+        <li><a href="https://finrecht.nl/" target="_blank" rel="noopener">FinRecht.nl</a></li>
         <li><a href="index.html#faq">Veelgestelde vragen</a></li>
         <li><a href="https://www.hypothecairplanner.nl/adviseur/lidmaatschap/lid-worden" target="_blank" rel="noopener">Word lid van de NVHP</a></li>
       </ul>
@@ -2784,6 +2788,7 @@ function printWithPassword(slug) {
     </div>
   </div>
 </footer>
+<script src="banner.js" defer></script>
 <script src="search.js" defer></script>
 </body>
 </html>

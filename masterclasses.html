@@ -53,6 +53,8 @@
     </div>
   </div>
 </header>
+<div id="mc-banner" class="mc-banner no-print" hidden></div>
+
 
 <div class="layout" style="grid-template-columns: 1fr;">
   <main class="content" style="max-width: 1280px; margin: 0 auto;">
@@ -568,6 +570,7 @@ fetch('scripts/masterclasses_data.json').then(r => r.json()).then(payload => {
   document.getElementById('mc-grid').innerHTML = '<p class="mc-empty">Kon het masterclass-overzicht niet laden.</p>';
 });
 </script>
+<script src="banner.js" defer></script>
 <script src="search.js" defer></script>
 </body>
 </html>

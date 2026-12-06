@@ -250,6 +250,69 @@ a:hover { text-decoration: underline; }
 }
 .print-btn:hover { background: var(--nvhp-red-dark); }
 
+/* ---------- roulerende masterclass-banner ---------- */
+.mc-banner {
+  background: var(--nvhp-bg);
+  border-bottom: 1px solid var(--nvhp-border);
+  overflow: hidden;
+}
+.mc-banner[hidden] { display: none; }
+.mc-banner-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 9px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mc-banner-label {
+  flex: 0 0 auto;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--nvhp-red);
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.mc-banner-track {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 20px;
+}
+.mc-banner-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--nvhp-navy);
+}
+.mc-banner-slide.is-active { opacity: 1; visibility: visible; }
+.mc-banner-slide strong { font-size: .86rem; font-weight: 700; }
+.mc-banner-slide span { font-size: .8rem; color: var(--nvhp-muted); }
+.mc-banner-slide:hover strong { text-decoration: underline; }
+.mc-banner-all {
+  flex: 0 0 auto;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--nvhp-red-dark);
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  .mc-banner-inner { padding: 8px 16px; gap: 10px; }
+  .mc-banner-slide span { display: none; }
+  .mc-banner-all { display: none; }
+}
+
 /* ---------- layout ---------- */
 .layout {
   max-width: 1280px;

@@ -325,6 +325,7 @@ function printWithPassword(slug) {{
     <button class="print-btn" onclick="printWithPassword('{slug}')">Print dit boek</button>
   </div>
 </header>
+<div id="mc-banner" class="mc-banner no-print" hidden></div>
 <section class="book-intro">
   <h1 class="book-title">Boek {num} — {title}</h1>
   <p class="book-subtitle">{subtitle}</p>
@@ -345,6 +346,7 @@ function printWithPassword(slug) {{
   <p class="footer-contact">Nederlandse Vereniging van Hypothecair Planners · De Wel 14-16, 3871 MV Hoevelaken · 033 - 254 20 12 · <a href="mailto:info@hypothecairplanner.nl">info@hypothecairplanner.nl</a> · <a href="https://www.hypothecairplanner.nl" target="_blank" rel="noopener">hypothecairplanner.nl</a></p>
   <p style="font-size:.75rem;opacity:.7;margin-top:4px;">Let op: dit bestand wordt gegenereerd uit de brontekst. Na een rebuild moeten scripts/apply_2026_updates(_part2).py en scripts/build_search_index.py opnieuw worden gedraaid — zie wijzigingen.html.</p>
 </footer>
+<script src="banner.js" defer></script>
 <script src="search.js" defer></script>
 </body>
 </html>
