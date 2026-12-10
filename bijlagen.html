@@ -36,7 +36,9 @@
 <header class="site-header no-print">
   <div class="header-inner">
     <a class="brand" href="index.html"><img class="brand-logo" src="logo-white.png" alt="NVHP" width="152" height="96"><span class="brand-text">NVHP · Leergang Hypothecaire Planning</span></a>
-    <nav class="header-nav" aria-label="Boeken en pagina's">
+    <!-- mobile-nav --><script>document.documentElement.classList.add('nav-js');</script>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true"><span></span></span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="header-nav" id="site-nav" aria-label="Boeken en pagina's">
       <a href="boek1.html">Boek 1</a>
       <a href="boek2.html">Boek 2</a>
       <a href="boek3.html">Boek 3</a>

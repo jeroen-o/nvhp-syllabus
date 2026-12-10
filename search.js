@@ -221,3 +221,27 @@
     }
   } catch (e) { /* URLSearchParams niet beschikbaar: geen probleem, gewoon negeren */ }
 })();
+
+/* ---------- mobiele navigatie: menuknop + huidige pagina markeren ---------- */
+(function () {
+  var nav = document.getElementById("site-nav");
+  if (!nav) return;
+  var here = location.pathname.split("/").pop() || "index.html";
+  Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
+    var href = (a.getAttribute("href") || "").split("/").pop();
+    if (href && href === here) a.setAttribute("aria-current", "page");
+  });
+  var btn = document.querySelector(".nav-toggle");
+  if (!btn) return;
+  var label = btn.querySelector(".nav-toggle-label");
+  function setOpen(open) {
+    nav.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (label) label.textContent = open ? "Sluiten" : "Menu";
+  }
+  btn.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); btn.focus(); }
+  });
+})();
