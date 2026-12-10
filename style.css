@@ -834,6 +834,46 @@ a:hover { text-decoration: underline; }
   color: #747a8c;
 }
 
+/* ---------- herstelde figuren (schema's uit de gedrukte uitgave) ---------- */
+.fig {
+  margin: 1.4em 0;
+  padding: 16px 18px;
+  background: #f6f8fb;
+  border: 1px solid #dfe5ec;
+  border-radius: 10px;
+  break-inside: avoid;
+}
+.fig figcaption { font-weight: 700; color: var(--nvhp-navy); margin-bottom: 10px; font-size: .95rem; }
+.fig ul, .fig ol { list-style: none; margin: 0; padding: 0; }
+.fig p.fig-note { margin: 8px 0; font-size: .85rem; color: #5d6270; text-align: left; }
+.fig-tree ul ul { margin-left: 14px; padding-left: 18px; }
+.fig-tree ul ul > li::after {
+  content: ""; position: absolute; left: -18px; top: 0; height: 100%; border-left: 2px solid #c9d3de;
+}
+.fig-tree ul ul > li:last-child::after { height: 21px; }
+.fig-tree li { position: relative; padding: 4px 0; }
+.fig-tree ul ul > li::before {
+  content: ""; position: absolute; left: -18px; top: 20px; width: 14px; border-top: 2px solid #c9d3de;
+}
+.fig-tree li > span {
+  display: inline-block; padding: 5px 12px; background: #fff; border: 1px solid #c9d3de;
+  border-radius: 7px; font-weight: 500; color: var(--nvhp-navy);
+}
+.fig-tree > ul > li > span { background: var(--nvhp-navy); border-color: var(--nvhp-navy); color: #fff; }
+.fig-flow ol { display: flex; flex-direction: column; gap: 22px; max-width: 320px; }
+.fig-flow li, .fig-ladder li {
+  position: relative; padding: 9px 14px; background: #fff; border: 1px solid #c9d3de;
+  border-radius: 7px; font-weight: 500; color: var(--nvhp-navy); text-align: center;
+}
+.fig-flow li + li::before {
+  position: absolute; left: 50%; top: -22px; transform: translateX(-50%);
+  line-height: 22px; color: var(--nvhp-red); font-weight: 700;
+}
+.fig-flow-down li + li::before { content: "\2193"; }
+.fig-flow-up li + li::before { content: "\2191"; }
+.fig-ladder ol { display: flex; flex-direction: column; gap: 6px; }
+.fig-ladder li { width: var(--w, 100%); min-width: 130px; text-align: left; border-left: 5px solid var(--nvhp-red); }
+
 /* ---------- mobiel: smallere marges, bredere leeskolom ---------- */
 @media (max-width: 680px) {
   .header-inner { padding: 14px 16px; }
