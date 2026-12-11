@@ -1089,3 +1089,13 @@ a:hover { text-decoration: underline; }
   .content p { text-align: left; orphans: 3; widows: 3; }
   .content p, .content h2, .content h3, .content h4 { break-inside: avoid-page; }
 }
+
+/* figuren uit de bron-PDF (restore_figures.py) */
+.fig-img { margin: 1.4rem 0; padding: 14px; background: #fff; border: 1px solid #e3e8ee; border-radius: 8px; }
+.fig-img img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.fig-img details, details.fig-more { margin-top: 10px; font-size: .86rem; color: #5b6b7c; }
+.fig-img summary, details.fig-more summary { cursor: pointer; color: var(--nvhp-navy); font-weight: 500; }
+.fig-img details p, details.fig-more p { margin: .35rem 0; white-space: normal; }
+.tbl td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tbl th[colspan] { text-align: left; }
+@media print { .fig-img { break-inside: avoid; border: 0; padding: 0; } .fig-img details, details.fig-more { display: none; } }
