@@ -117,6 +117,9 @@ def page_html(blob):
 .ap-card h2 a {{ color: inherit; }}
 .ap-quote {{ margin: 0 0 8px; padding: 8px 12px; background: #f6f8fa; border-radius: 6px; font-style: italic; color: #333; }}
 .ap-card p {{ margin: 0 0 6px; }}
+.ap-card {{ overflow-wrap: anywhere; min-width: 0; }}
+.ap-filters select {{ max-width: 100%; min-width: 0; }}
+.ap-wrap {{ box-sizing: border-box; width: 100%; }}
 .ap-card p b {{ color: var(--nvhp-navy); }}
 .ap-src {{ font-size: .88rem; color: #4a5a6a; overflow-wrap: anywhere; }}
 @media (max-width: 600px) {{ .ap-wrap {{ padding: 20px 16px 40px; }} .ap-filters select {{ flex: 1 1 45%; }} }}
