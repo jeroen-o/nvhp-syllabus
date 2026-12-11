@@ -317,7 +317,7 @@ def page_html(blob):
       '<p class="ap-src"><b>Bron:</b> ' + src + "</p>" + extra + act + "</article>";
   }}
   function apply() {{
-    var f = function (id) {{ return document.getElementById(id).value; }};
+    var f = function (id) {{ var el = document.getElementById(id); return el ? el.value : ""; }};
     var q = f("ap-q").toLowerCase(), order = {{hoog: 0, middel: 1, laag: 2}};
     view = data.items.filter(function (it) {{
       return (!f("ap-boek") || String(it.boek) === f("ap-boek")) && (!f("ap-ernst") || it.ernst === f("ap-ernst")) &&
@@ -414,7 +414,7 @@ def page_html(blob):
       }};
       r.readAsText(file);
     }});
-    ["ap-boek", "ap-ernst", "ap-cat", "ap-status", "ap-ed", "ap-sort"].forEach(function (id) {{ document.getElementById(id).addEventListener("change", apply); }});
+    ["ap-boek", "ap-ernst", "ap-cat", "ap-status", "ap-ed", "ap-sort"].forEach(function (id) {{ var el = document.getElementById(id); if (el) el.addEventListener("change", apply); }});
     document.getElementById("ap-q").addEventListener("input", apply);
     document.getElementById("ap-print").addEventListener("click", function () {{
       var w = window.open("", "_blank");
