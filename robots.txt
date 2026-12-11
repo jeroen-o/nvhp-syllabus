@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /bron/
 
 Sitemap: https://nvhp-syllabus.nl/sitemap.xml

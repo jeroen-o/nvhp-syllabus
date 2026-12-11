@@ -1,0 +1,101 @@
+Inkomstenbelasting | Wet IB 2001;Wet inkomstenbelasting 2001 | Belasting die natuurlijke personen betalen over hun inkomen, verdeeld over drie boxen.
+Boxenstelsel | drie boxen | Indeling van de inkomstenbelasting in box 1, 2 en 3, elk met eigen inkomensbegrip en tarief.
+Box 1 | inkomen uit werk en woning;belastbaar inkomen uit werk en woning | Box voor inkomen uit werk en woning, belast tegen een progressief tarief.
+Box 2 | inkomen uit aanmerkelijk belang;aanmerkelijk belang | Box voor inkomen uit aanmerkelijk belang: voordelen uit een belang van ten minste vijf procent in een vennootschap.
+Box 3 | inkomen uit sparen en beleggen;sparen en beleggen | Box voor inkomen uit sparen en beleggen, belast op basis van een (forfaitair) rendement over het vermogen.
+Belastingplichtige | belastingplichtigen;binnenlands belastingplichtige | Persoon die volgens de wet belasting verschuldigd is.
+Progressief tarief | schijventarief;tariefschijven | Tarief dat stijgt naarmate het inkomen hoger is.
+Heffingskorting | heffingskortingen;algemene heffingskorting | Korting op de verschuldigde inkomstenbelasting en premie volksverzekeringen.
+Arbeidskorting || Heffingskorting voor wie inkomen uit tegenwoordige arbeid geniet.
+Inkomensafhankelijke combinatiekorting || Heffingskorting voor werkende ouders met jonge kinderen.
+Ouderenkorting || Heffingskorting voor belastingplichtigen die de AOW-leeftijd hebben bereikt, afhankelijk van het inkomen.
+Persoonsgebonden aftrek | persoonsgebonden aftrekposten | Aftrekposten die samenhangen met persoonlijke omstandigheden, zoals partneralimentatie, zorgkosten en giften.
+Grondslagverminderende posten | tariefsaanpassing;tariefmaatregel | Aftrekposten die in de hoogste schijf tegen een lager tarief aftrekbaar zijn.
+Verzamelinkomen || Het totaal van de inkomens in box 1, 2 en 3; grondslag voor onder meer toeslagen.
+Rangorderegeling || Regel dat inkomen dat onder meerdere categorieën kan vallen, wordt belast in de categorie die de wet het eerst noemt.
+Gemeenschappelijke inkomensbestanddelen | toerekening tussen partners | Inkomensbestanddelen die fiscale partners in elke gewenste verhouding onderling mogen verdelen.
+Voorlopige aanslag | voorlopige teruggaaf;definitieve aanslag | Aanslag op basis van een schatting, die later met de definitieve aanslag wordt verrekend.
+Middeling | middelingsregeling | Inmiddels afgeschafte regeling om bij sterk wisselend inkomen belasting terug te krijgen.
+Loonbelasting | loonheffing;loonheffingen | Voorheffing op de inkomstenbelasting die de werkgever op het loon inhoudt.
+Resultaat uit overige werkzaamheden | inkomsten uit overige werkzaamheden;ROW | Box 1-inkomen uit werkzaamheden die geen onderneming of dienstbetrekking vormen, waaronder de terbeschikkingstellingsregeling.
+Terbeschikkingstellingsregeling | TBS-regeling;terbeschikkingstelling;tbs | Regeling waarbij het ter beschikking stellen van vermogen aan de eigen vennootschap of onderneming van een verbonden persoon in box 1 wordt belast.
+Periodieke uitkeringen | periodieke uitkeringen en verstrekkingen | Reeks uitkeringen die afhankelijk is van een onzekere gebeurtenis, zoals alimentatie of lijfrente, belast in box 1.
+Eigenwoningregeling | fiscaliteit eigen woning | Het geheel van fiscale regels in box 1 voor de eigen woning: eigenwoningforfait en aftrek van financieringskosten.
+Eigen woning | hoofdverblijf;hoofdverblijfcriterium | Woning die de belastingplichtige als eigenaar anders dan tijdelijk als hoofdverblijf ter beschikking staat.
+Eigenwoningforfait | EWF | Bedrag dat als voordeel uit de eigen woning bij het inkomen wordt geteld, berekend als percentage van de WOZ-waarde.
+WOZ-waarde | WOZ;Wet waardering onroerende zaken | Door de gemeente vastgestelde waarde van een onroerende zaak, basis voor diverse belastingen.
+Eigenwoningschuld | EWS | Schuld die is aangegaan voor verwerving, verbetering of onderhoud van de eigen woning en waarvan de rente aftrekbaar is.
+Eigenwoningrente | hypotheekrente;aftrekbare rente | Rente en kosten van de eigenwoningschuld die in box 1 aftrekbaar zijn.
+Hypotheekrenteaftrek | renteaftrek;aftrek van hypotheekrente | Fiscale aftrek van rente en kosten van de eigenwoningschuld.
+Aflossingseis | aflossingsschema;annuïtair aflossen | Eis dat een nieuwe eigenwoningschuld in maximaal 360 maanden ten minste annuïtair volledig wordt afgelost.
+Bestaande eigenwoningschuld | bestaande schuld;bestaande geldlening | Eigenwoningschuld van vóór 2013 waarvoor het overgangsrecht geldt en geen aflossingseis.
+Overgangsrecht || Regels die bestaande situaties eerbiedigen bij een wetswijziging, zoals voor eigenwoningschulden en kapitaalverzekeringen van vóór 2013.
+Dertigjaarstermijn | 30-jaarstermijn;dertig jaar;renteaftrekperiode | Maximale periode van dertig jaar waarin rente op een eigenwoningschuld aftrekbaar is.
+Renteaftrekhistorie | renteaftrekverleden;rentehistorie | Het verloop van de termijnen waarin al renteaftrek is genoten, bepalend voor de resterende aftrekduur.
+Bijleenregeling || Regeling die bepaalt dat de overwaarde uit de vorige woning de maximale eigenwoningschuld voor de volgende woning beperkt.
+Eigenwoningreserve | EWR | De bij verkoop gerealiseerde overwaarde die drie jaar meetelt bij de bepaling van de maximale eigenwoningschuld.
+Vervreemdingssaldo eigen woning | vervreemdingssaldo | Verkoopopbrengst van de eigen woning minus verkoopkosten en eigenwoningschuld.
+Verhuisregeling | dubbele renteaftrek;dubbele lasten | Regeling waardoor een te koop staande of nog te betrekken woning tijdelijk als eigen woning blijft gelden.
+Echtscheidingsregeling | scheidingsregeling | Regeling waardoor de woning voor de vertrokken partner maximaal twee jaar een eigen woning blijft.
+Tijdelijke verhuur | tijdelijk verhuurd | Verhuur van een te koop staande woning; tijdens de verhuur gaat de woning naar box 3.
+Restschuld | restschulden;restschuldregeling | Schuld die overblijft als de verkoopopbrengst lager is dan de hypotheekschuld.
+Wet Hillen | aftrek wegens geen of geringe eigenwoningschuld | Aftrek voor wie geen of een kleine eigenwoningschuld heeft; wordt stapsgewijs afgebouwd.
+Financieringskosten | afsluitprovisie;advies- en bemiddelingskosten | Kosten voor het verkrijgen van de eigenwoningschuld, zoals advies-, taxatie- en notariskosten voor de hypotheekakte.
+Boeterente | vergoeding voor vervroegde aflossing;vergoedingsrente | Vergoeding aan de geldverstrekker bij vervroegd aflossen of oversluiten; fiscaal aftrekbaar als rente.
+Rentemiddeling || Het uitsmeren van de boeterente over een nieuwe rentevaste periode via een opslag op de rente.
+Verbetering of onderhoud | verbouwing;onderhoud of verbetering | Uitgaven aan de eigen woning waarvoor een lening als eigenwoningschuld kan kwalificeren.
+Bouwdepot | bouwrente;renteverlies tijdens de bouw | Deel van de lening dat is gereserveerd voor bouw of verbouwing en in termijnen wordt uitbetaald.
+Kapitaalverzekering eigen woning | KEW | Fiscaal gefaciliteerde kapitaalverzekering waarvan de uitkering onder voorwaarden is vrijgesteld en dient voor aflossing van de eigenwoningschuld.
+Spaarrekening eigen woning | SEW | Geblokkeerde spaarrekening met dezelfde fiscale behandeling als de kapitaalverzekering eigen woning.
+Beleggingsrecht eigen woning | BEW | Geblokkeerde beleggingsrekening met dezelfde fiscale behandeling als de kapitaalverzekering eigen woning.
+Bandbreedte | bandbreedte-eis | Eis dat de hoogste jaarpremie niet meer dan tienmaal de laagste bedraagt, als voorwaarde voor de vrijstelling.
+Brede Herwaardering | BHW;Brede Herwaarderingskapitaalverzekering;pre-BHW | Belastingherziening van 1992 die de fiscale behandeling van kapitaalverzekeringen en lijfrenten wijzigde.
+Saldomethode | rentebestanddeel | Methode om het belaste rentebestanddeel van een kapitaaluitkering te bepalen: uitkering minus betaalde premies.
+Fictieve uitkering || Moment waarop de wet een kapitaalverzekering geacht wordt te zijn uitgekeerd, bijvoorbeeld bij deblokkering of emigratie.
+Rendementsgrondslag | grondslag sparen en beleggen | De waarde van de bezittingen minus de schulden in box 3 op de peildatum.
+Heffingsvrij vermogen || Deel van het box 3-vermogen waarover geen belasting wordt geheven.
+Forfaitair rendement | vermogensrendementsheffing;rendementsheffing | Het fictieve rendement waarover box 3-belasting wordt berekend.
+Werkelijk rendement | tegenbewijsregeling | Het daadwerkelijk behaalde rendement, waarop belastingplichtigen zich in box 3 onder voorwaarden kunnen beroepen.
+Peildatum || De datum — 1 januari — waarop de omvang van het box 3-vermogen wordt vastgesteld.
+Groene beleggingen | groen beleggen | Beleggingen in erkende groenfondsen, waarvoor in box 3 een vrijstelling geldt.
+Overdrachtsbelasting | Wet op belastingen van rechtsverkeer;WBR;startersvrijstelling | Belasting bij verkrijging van in Nederland gelegen onroerende zaken; starters kunnen onder voorwaarden een vrijstelling krijgen.
+Omzetbelasting | btw | Belasting over de levering van goederen en diensten; bij nieuwbouw in de koopsom begrepen.
+Toetsinkomen || Het inkomen op basis waarvan de maximale hypotheek of het recht op een toeslag wordt bepaald.
+Belastingdienst | inspecteur;belastinginspecteur | Overheidsdienst die belastingen heft en int en toeslagen uitkeert.
+Toeslagen | zorgtoeslag;huurtoeslag;kindgebonden budget | Inkomensafhankelijke bijdragen van de overheid in bepaalde kosten.
+Lijfrente | lijfrenten;lijfrenteverzekering;lijfrente-uitkering | Aanspraak op periodieke uitkeringen die eindigen bij overlijden; fiscaal gefaciliteerd als oudedagsvoorziening.
+Lijfrentepremieaftrek | lijfrentepremie;lijfrenteaftrek;premieaftrek | Aftrek in box 1 van premies of stortingen voor een lijfrente binnen de beschikbare ruimte.
+Jaarruimte || De ruimte die iemand jaarlijks heeft voor aftrek van lijfrentepremie, afhankelijk van inkomen en pensioenopbouw.
+Reserveringsruimte || Onbenutte jaarruimte uit voorgaande jaren die alsnog voor lijfrentepremieaftrek kan worden gebruikt.
+Factor A | pensioenaangroei | De pensioenaangroei in een jaar, die de jaarruimte voor lijfrentepremieaftrek vermindert.
+Lijfrentespaarrekening | lijfrentebeleggingsrecht;banksparen;bancaire lijfrente | Geblokkeerde rekening bij bank of beleggingsinstelling waarop fiscaal gefaciliteerd voor de oude dag wordt gespaard of belegd.
+Stamrecht | stamrechtvrijstelling;gouden handdruk | Recht op periodieke uitkeringen ter vervanging van gederfd loon, vaak ontstaan uit een ontslagvergoeding.
+Afkoop | afkopen;afgekocht | Het ineens laten uitkeren van de waarde van een verzekering of aanspraak vóór de einddatum, vaak met fiscale gevolgen.
+Revisierente || Rente die verschuldigd is bij afkoop of oneigenlijk gebruik van een lijfrente of pensioen, als compensatie voor genoten belastinguitstel.
+Kapitaalverzekering | kapitaalverzekeringen;kapitaalsuitkering | Levensverzekering die een bedrag ineens uitkeert bij leven op de einddatum of bij eerder overlijden.
+Onderneming | ondernemer;IB-ondernemer;ondernemerschap | Duurzame organisatie van kapitaal en arbeid die aan het economisch verkeer deelneemt met het oogmerk winst te behalen.
+Winst uit onderneming | belastbare winst;fiscale winst | Het in box 1 belaste voordeel dat een ondernemer uit zijn onderneming behaalt.
+Urencriterium || Eis dat de ondernemer ten minste 1.225 uur per jaar aan zijn onderneming besteedt, voorwaarde voor onder meer de zelfstandigenaftrek.
+Ondernemersaftrek || Verzamelnaam voor aftrekposten voor ondernemers, waaronder zelfstandigenaftrek, startersaftrek en meewerkaftrek.
+Zelfstandigenaftrek || Vast bedrag dat de ondernemer die aan het urencriterium voldoet van de winst mag aftrekken.
+Startersaftrek || Verhoging van de zelfstandigenaftrek voor startende ondernemers.
+MKB-winstvrijstelling || Vrijstelling van een percentage van de winst na ondernemersaftrek.
+Oudedagsreserve | fiscale oudedagsreserve;FOR | Fiscale reserve waarmee ondernemers belastingheffing over een deel van de winst konden uitstellen; opbouw is niet meer mogelijk.
+Stakingswinst | staking;stakingsaftrek | De winst die wordt behaald bij het beëindigen of overdragen van de onderneming.
+Ondernemingsvermogen | vermogensetikettering;keuzevermogen;privévermogen | Vermogensbestanddelen die tot de onderneming worden gerekend; bij keuzevermogen kiest de ondernemer zelf.
+Eenmanszaak || Onderneming zonder rechtspersoonlijkheid die door één natuurlijke persoon wordt gedreven.
+Vennootschap onder firma | vof;vennoten | Samenwerkingsverband van twee of meer personen die onder gemeenschappelijke naam een bedrijf uitoefenen.
+Maatschap | maten | Samenwerkingsverband van beoefenaren van een vrij beroep.
+Commanditaire vennootschap | cv;stille vennoot | Vennootschap met beherende en commanditaire (stille) vennoten.
+Besloten vennootschap | bv;naamloze vennootschap | Rechtspersoon met in aandelen verdeeld kapitaal, waarbij aandeelhouders niet persoonlijk aansprakelijk zijn.
+Rechtspersoon | rechtspersonen;rechtspersoonlijkheid | Organisatie die zelfstandig drager is van rechten en plichten, zoals een bv, stichting of vereniging.
+Directeur-grootaandeelhouder | DGA;dga;grootaandeelhouder | Bestuurder van een vennootschap die tevens een aanmerkelijk belang in die vennootschap heeft.
+Gebruikelijk loon | gebruikelijkloonregeling | Het loon dat de dga fiscaal ten minste van zijn vennootschap geacht wordt te ontvangen.
+Vennootschapsbelasting | Vpb | Belasting over de winst van rechtspersonen zoals de bv en nv.
+Dividend | dividendbelasting;dividenduitkering | Winstuitkering aan aandeelhouders; bij de dga belast in box 2.
+Excessief lenen | Wet excessief lenen bij eigen vennootschap | Regeling die schulden van de aanmerkelijkbelanghouder aan de eigen vennootschap boven een drempel als fictief regulier voordeel in box 2 belast.
+Pensioen in eigen beheer | PEB;oudedagsverplichting;ODV | Pensioenopbouw van de dga binnen de eigen vennootschap; sinds 2017 niet meer mogelijk en veelal omgezet of afgekocht.
+Jaarrekening | balans;winst-en-verliesrekening;winst- en verliesrekening | Financieel overzicht van een onderneming, bestaande uit balans, winst-en-verliesrekening en toelichting.
+Solvabiliteit || Mate waarin een onderneming op lange termijn aan haar verplichtingen kan voldoen; verhouding eigen vermogen tot totaal vermogen.
+Liquiditeit | liquiditeiten | Mate waarin op korte termijn aan betalingsverplichtingen kan worden voldaan; ook: direct beschikbare middelen.
+Rentabiliteit || Het rendement dat met het geïnvesteerde vermogen wordt behaald.

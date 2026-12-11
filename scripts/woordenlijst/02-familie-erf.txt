@@ -1,0 +1,75 @@
+Huwelijksvermogensrecht || Rechtsgebied dat de vermogensrechtelijke gevolgen van huwelijk en geregistreerd partnerschap regelt.
+Huwelijk | gehuwd;gehuwden;echtgenoten | Wettelijk geregelde samenlevingsvorm tussen twee personen, gesloten ten overstaan van de ambtenaar van de burgerlijke stand.
+Geregistreerd partnerschap | geregistreerde partners;geregistreerd partner | Samenlevingsvorm die juridisch vrijwel gelijk is aan het huwelijk.
+Samenlevingscontract | samenlevingsovereenkomst;ongehuwd samenwonenden;samenwoners | Overeenkomst waarin ongehuwd samenwonenden onderlinge afspraken vastleggen, zoals over kosten van de huishouding en een verblijvingsbeding.
+Algehele gemeenschap van goederen | AGvG;algehele gemeenschap | Huwelijksgoederenregime waarbij in beginsel alle bezittingen en schulden van beide echtgenoten gemeenschappelijk zijn; standaard voor huwelijken van vóór 2018.
+Beperkte gemeenschap van goederen | BGvG;beperkte gemeenschap | Wettelijk regime sinds 2018 waarbij voorhuwelijks vermogen, erfenissen en schenkingen buiten de gemeenschap blijven.
+Huwelijkse voorwaarden | partnerschapsvoorwaarden;huwelijksvoorwaarden | Notariële overeenkomst waarin echtgenoten afwijken van het wettelijke huwelijksgoederenregime.
+Koude uitsluiting | uitsluiting van elke gemeenschap | Huwelijkse voorwaarden waarbij elke gemeenschap van goederen is uitgesloten en niets wordt verrekend.
+Verrekenbeding | verrekenbedingen | Beding in huwelijkse voorwaarden waarbij echtgenoten inkomen of vermogen onderling verrekenen.
+Periodiek verrekenbeding | Amsterdams verrekenbeding | Beding waarbij echtgenoten jaarlijks het overgespaarde inkomen bij helfte verrekenen.
+Finaal verrekenbeding || Beding waarbij aan het einde van het huwelijk wordt afgerekend alsof er een gemeenschap van goederen was.
+Uitsluitingsclausule | privéclausule | Bepaling in een testament of schenkingsakte dat de verkrijging niet in een gemeenschap van goederen valt.
+Insluitingsclausule || Bepaling dat een erfenis of schenking juist wel in de huwelijksgemeenschap valt.
+Verknochte goederen | verknochtheid;verknocht | Goederen en schulden die zo nauw met één echtgenoot verbonden zijn dat ze niet of anders in de gemeenschap vallen.
+Zaaksvervanging || Regel dat een goed dat met privévermogen is verkregen, onder voorwaarden ook privé blijft.
+Vergoedingsrecht | vergoedingsrechten;vergoedingsvordering | Vordering van de ene echtgenoot op de andere of op de gemeenschap, ontstaan doordat privévermogen is gebruikt voor een goed van de ander.
+Beleggingsleer || Regel dat een vergoedingsrecht meedeelt in de waardeverandering van het goed waarin is geïnvesteerd.
+Toestemmingsvereiste | toestemming van de echtgenoot | Regel dat een echtgenoot toestemming van de ander nodig heeft voor bepaalde rechtshandelingen, zoals verkoop of bezwaring van de echtelijke woning.
+Kosten van de huishouding || De gewone uitgaven van het gezin, waaraan echtgenoten naar evenredigheid van hun inkomen bijdragen.
+Bestuur | bestuursbevoegd | De bevoegdheid om over een goed te beschikken en het te beheren; binnen een gemeenschap geregeld per goed.
+Draagplicht | draagplichtovereenkomst | De onderlinge verdeling tussen schuldenaren van wie een schuld uiteindelijk voor zijn rekening neemt.
+Echtscheiding | scheiding;echtscheidingsprocedure;relatiebreuk | Ontbinding van het huwelijk door de rechter op grond van duurzame ontwrichting.
+Scheiding van tafel en bed || Regeling waarbij echtgenoten gescheiden gaan leven terwijl het huwelijk formeel in stand blijft.
+Echtscheidingsconvenant | convenant | Overeenkomst waarin echtgenoten de gevolgen van hun scheiding regelen, zoals verdeling, alimentatie en pensioen.
+Ouderschapsplan || Verplicht plan bij scheiding met minderjarige kinderen, met afspraken over zorg, informatie en kosten.
+Partneralimentatie | alimentatie;alimentatieplichtige;alimentatiegerechtigde | Bijdrage in het levensonderhoud van de ex-partner na scheiding.
+Kinderalimentatie || Bijdrage van een ouder in de kosten van verzorging en opvoeding van een kind.
+Afkoop alimentatie | afkoopsom alimentatie | Betaling ineens waarmee de verplichting tot periodieke partneralimentatie wordt afgekocht.
+Verdeling | boedelverdeling;overbedeling;onderbedeling | Het toedelen van gemeenschappelijke goederen aan de deelgenoten, waarbij overbedeling tot een vergoeding leidt.
+Pensioenverevening | Wet verevening pensioenrechten bij scheiding;verevening;VPS | Wettelijke verdeling bij scheiding van het tijdens het huwelijk opgebouwde ouderdomspensioen, standaard bij helfte.
+Conversie || Omzetting bij scheiding van het recht op verevend pensioen en bijzonder partnerpensioen in een eigen pensioenaanspraak van de ex-partner.
+Bijzonder partnerpensioen | bijzonder nabestaandenpensioen | Het tot de scheidingsdatum opgebouwde partnerpensioen dat toekomt aan de ex-partner.
+Ontslag uit de hoofdelijke aansprakelijkheid | OHA;ontslag hoofdelijke aansprakelijkheid | Verklaring van de geldverstrekker dat de vertrekkende partner niet langer aansprakelijk is voor de hypotheekschuld.
+Gezag | ouderlijk gezag;voogdij;voogd | De bevoegdheid en plicht om een minderjarige te verzorgen, op te voeden en zijn vermogen te beheren.
+Minderjarige | minderjarigen;minderjarig | Persoon die de leeftijd van achttien jaar nog niet heeft bereikt en daardoor in beginsel handelingsonbekwaam is.
+Bloedverwantschap | bloedverwanten;rechte lijn;zijlijn | Verwantschap door afstamming, in de rechte lijn of in de zijlijn.
+Aanverwantschap | aanverwanten | Verwantschap die door huwelijk of geregistreerd partnerschap ontstaat met de bloedverwanten van de partner.
+Erfrecht || Rechtsgebied dat regelt wat er met het vermogen van een overledene gebeurt.
+Erflater || De overledene van wie de nalatenschap openvalt.
+Erfgenaam | erfgenamen | Degene die krachtens de wet of een testament de erflater opvolgt in diens rechten en verplichtingen.
+Nalatenschap | erfenis | Het geheel van bezittingen en schulden dat een overledene achterlaat.
+Versterferfrecht | wettelijk erfrecht;erfopvolging bij versterf | De wettelijke regeling van wie erft als er geen testament is.
+Parentele stelsel | groep-voor-groepregel;parentelen | Systeem waarbij bloedverwanten in vier groepen erven; een latere groep komt pas aan bod als de eerdere groep ontbreekt.
+Plaatsvervulling || Regel dat afstammelingen van een vooroverleden of wegvallende erfgenaam in diens plaats erven.
+Wettelijke verdeling || Wettelijke regeling waarbij de langstlevende echtgenoot alle goederen en schulden krijgt en de kinderen een niet-opeisbare vordering.
+Langstlevende | langstlevende echtgenoot;langstlevende partner | De echtgenoot of partner die de ander overleeft.
+Kindsdeel | erfdeel;niet-opeisbare vordering | Het aandeel van een kind in de nalatenschap; bij de wettelijke verdeling een geldvordering op de langstlevende.
+Wilsrechten | wilsrecht;stiefoudergevaar | Rechten waarmee kinderen goederen kunnen opeisen ter bescherming tegen het wegvloeien van familievermogen naar een stiefouder.
+Testament | uiterste wilsbeschikking;uiterste wil | Notariële akte waarin iemand regelt wat er na zijn overlijden met zijn vermogen gebeurt.
+Legaat | legataris;legatarissen | Uiterste wilsbeschikking waarbij de erflater een bepaald goed of bedrag aan iemand toekent.
+Legitieme portie | legitimaris;legitimarissen;legitimaire massa | Het minimale deel van de nalatenschap waarop een afstammeling ondanks onterving aanspraak kan maken.
+Onterving | onterfd;onterven | Uitsluiting bij testament van een wettelijke erfgenaam.
+Executeur | executele | Persoon die bij testament is aangewezen om de nalatenschap af te wikkelen.
+Vruchtgebruiktestament | vruchtgebruik testament | Testament waarbij de langstlevende het vruchtgebruik krijgt en de kinderen de blote eigendom.
+Tweetrapsmaking | tweetrapstestament;verwachter;bezwaarde | Testamentaire regeling waarbij het vermogen eerst naar de bezwaarde gaat en bij diens overlijden het restant naar de verwachter.
+Zuivere aanvaarding | zuiver aanvaarden | Aanvaarding van een nalatenschap waarbij de erfgenaam ook met privévermogen aansprakelijk is voor de schulden.
+Beneficiaire aanvaarding | beneficiair aanvaarden | Aanvaarding onder het voorrecht van boedelbeschrijving, waarbij de erfgenaam niet met eigen vermogen voor schulden instaat.
+Verwerping | verwerpen | Het afstand doen van een nalatenschap door een verklaring bij de rechtbank.
+Verklaring van erfrecht || Notariële verklaring waaruit blijkt wie de erfgenamen zijn en wie bevoegd is over de nalatenschap te beschikken.
+Verblijvingsbeding || Beding waarbij gemeenschappelijke goederen bij overlijden van de één toekomen aan de ander.
+Andere wettelijke rechten | verzorgingsvruchtgebruik | Dwingende wettelijke rechten van de langstlevende echtgenoot, zoals het vruchtgebruik van woning en inboedel als verzorging dat vereist.
+Estate planning || Het plannen van de overgang van vermogen naar de volgende generatie met zo min mogelijk belastingdruk.
+Successiewet | Successiewet 1956;SW | Wet die de heffing van erf- en schenkbelasting regelt.
+Erfbelasting || Belasting over wat iemand krachtens erfrecht verkrijgt van een inwoner van Nederland.
+Schenkbelasting || Belasting over wat iemand door schenking verkrijgt van een inwoner van Nederland.
+Schenking | schenkingen;schenker;gift | Bevoordeling uit vrijgevigheid waarbij de schenker verarmt en de begiftigde wordt verrijkt.
+Schenkingsvrijstelling | schenkvrijstelling;vrijstelling schenkbelasting;jubelton | Bedrag dat belastingvrij kan worden geschonken; de hoogte hangt af van de relatie en het doel.
+Papieren schenking | schenken op papier;schuldigerkenning | Schenking waarbij het bedrag schuldig wordt gebleven; vereist een notariële akte en jaarlijkse rentebetaling.
+Partnervrijstelling | partnervrijstelling erfbelasting | Vrijstelling van erfbelasting voor de langstlevende partner, verminderd met de imputatie van pensioenaanspraken.
+180-dagenregel | 180 dagen | Regel dat een schenking binnen 180 dagen vóór overlijden voor de erfbelasting als verkrijging krachtens erfrecht geldt.
+Fictieve verkrijging | fictiebepalingen;fictieve verkrijgingen | Verkrijging die de Successiewet aanmerkt als verkregen krachtens erfrecht, ook al is dat civielrechtelijk niet zo.
+Defiscalisering || Regeling waardoor vorderingen en schulden uit de wettelijke verdeling in box 3 buiten beschouwing blijven.
+Bedrijfsopvolgingsregeling | BOR;bedrijfsopvolgingsfaciliteit | Faciliteit in de Successiewet die ondernemingsvermogen bij schenking of vererving grotendeels vrijstelt.
+Algemeen nut beogende instelling | ANBI | Instelling die door de Belastingdienst is aangewezen en fiscale voordelen geniet bij giften en verkrijgingen.
+Fiscaal partner | fiscaal partnerschap;partnerbegrip;fiscale partner | Degene die voor de belastingheffing als partner geldt; van belang voor toerekening van inkomen en vrijstellingen.
