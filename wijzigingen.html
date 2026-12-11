@@ -88,14 +88,14 @@
     <section id="bijgewerkt">
       <h2 style="color:var(--nvhp-navy)">Gewijzigd ten opzichte van editie 2026 (<span id="count-updated">0</span>)</h2>
       <div id="updates-list">
-
+      <p class="empty-note">Er is nog niets gewijzigd: de tekst op deze website is gelijk aan editie 2026.</p>
     </div>
     </section>
 
     <section id="niet-bijgewerkt">
       <h2 style="color:var(--nvhp-navy)">Bewust niet gewijzigd</h2>
       <div id="not-updated-list">
-
+      <p class="empty-note">Geen: er zijn geen onderwerpen die bewust ongewijzigd zijn gelaten.</p>
     </div>
     </section>
     <p id="changelog-stamp" style="color:var(--nvhp-muted);font-size:.8rem;text-align:center;margin-top:32px;">Laatst bijgewerkt: 2026-12-11</p>
@@ -173,6 +173,7 @@
   .upd-src { font-size:.8rem; color:var(--nvhp-muted); margin-top:8px; }
   .upd-note { font-size:.8rem; color:var(--nvhp-muted); margin-top:6px; font-style:italic; }
   .nu-card { border-left:3px solid var(--nvhp-red); padding:10px 16px; margin:12px 0; background:var(--nvhp-bg); border-radius:0 8px 8px 0; }
+  .empty-note { color:var(--nvhp-muted); font-style:italic; margin:6px 0 18px; }
   .nu-topic { font-weight:600; color:var(--nvhp-navy); }
   .nu-books { font-size:.78rem; color:var(--nvhp-muted); }
 </style>
@@ -196,6 +197,7 @@ fetch('scripts/changelog_data.json').then(r => r.json()).then(data => {
     `;
     upd.appendChild(el);
   });
+  if (!data.updates.length) upd.innerHTML = '<p class="empty-note">Er is nog niets gewijzigd: de tekst op deze website is gelijk aan editie 2026.</p>';
 
   const nu = document.getElementById('not-updated-list');
   nu.innerHTML = '';
@@ -209,6 +211,7 @@ fetch('scripts/changelog_data.json').then(r => r.json()).then(data => {
     `;
     nu.appendChild(el);
   });
+  if (!data.not_updated.length) nu.innerHTML = '<p class="empty-note">Geen: er zijn geen onderwerpen die bewust ongewijzigd zijn gelaten.</p>';
 
   const stampEl = document.getElementById('changelog-stamp');
   if (stampEl) {

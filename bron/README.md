@@ -1,14 +1,15 @@
 # Bron-PDF's
 
-Drukbestanden van de vier NVHP-leerboeken, **editie maart 2025** (de vorige editie).
+Deze map bevat de vier NVHP-leerboeken, **editie 2026** (© NVHP, april 2026, webversie), waarop de
+website sinds 11 december 2026 is gebaseerd. `scripts/restore_tables.py` en
+`scripts/restore_figures.py` lezen ze standaard uit deze map. De tekst voor `scripts/build.py`
+wordt er zo uit gehaald (zie ook `scripts/rebuild_boeken.sh`):
 
-De website toont sinds 11 december 2026 de **editie 2026**. De PDF's van die editie staan niet
-in deze map. `scripts/build.py`, `scripts/restore_tables.py` en `scripts/restore_figures.py`
-lezen ze uit een map buiten de repository:
-
-    pdftotext -layout -x 40 -y 40 -W 500 -H 689 boekN.pdf tekst/boekN.txt
+    pdftotext -layout -x 40 -y 40 -W 500 -H 689 bron/boekN-….pdf tekst/boekN.txt
     SYLLABUS_SRC=tekst python3 scripts/build.py
-    SYLLABUS_BRON=<map met de vier PDF's, bestandsnamen als hier> python3 scripts/restore_tables.py
-    SYLLABUS_BRON=<idem> python3 scripts/restore_figures.py
+
+In `editie-2025/` staan de drukbestanden van de vorige editie (maart 2025).
+
+De map is in `robots.txt` uitgesloten voor zoekmachines.
 
 © NVHP — uitsluitend voor eigen studiegebruik binnen de Leergang Hypothecaire Planning.

@@ -57,6 +57,10 @@ def apply():
 
     updates_html = "\n".join(upd_card(u) for u in DATA["updates"])
     not_updated_html = "\n".join(nu_card(n) for n in DATA["not_updated"])
+    if not DATA["updates"]:
+        updates_html = '      <p class="empty-note">Er is nog niets gewijzigd: de tekst op deze website is gelijk aan editie 2026.</p>'
+    if not DATA["not_updated"]:
+        not_updated_html = '      <p class="empty-note">Geen: er zijn geen onderwerpen die bewust ongewijzigd zijn gelaten.</p>'
     stamp = f'Laatst bijgewerkt: {esc(DATA["applied_on"])}'
 
     new_html = html
