@@ -51,7 +51,18 @@ def card_html(m):
       </div>'''
 
 
+def open_instances(m):
+    """Alleen sessies waar nog plaats is."""
+    return [i for i in (m.get("instances") or []) if i.get("beschikbaar", True)]
+
+
+def visible_items():
+    """Masterclasses waarvan alle geplande sessies vol zijn, worden niet getoond."""
+    return [m for m in DATA["items"] if not m.get("instances") or open_instances(m)]
+
+
 def instances_html(instances):
+    instances = [i for i in (instances or []) if i.get("beschikbaar", True)]
     if not instances:
         return ''
     rows = []
@@ -68,7 +79,7 @@ def instances_html(instances):
 
 
 def build_grid():
-    cards = "\n".join(card_html(m) for m in DATA["items"])
+    cards = "\n".join(card_html(m) for m in visible_items())
     return f'{START}\n{cards}\n      {END}'
 
 
@@ -98,7 +109,7 @@ def build_jsonld():
     desc = ("Overzicht van alle actuele NVHP-Masterclasses voor hypotheekadviseurs en Erkend Hypothecair "
             "Planners: korte omschrijving, data, locaties, PE-punten en prijs per masterclass.")
     courses = []
-    for pos, m in enumerate(DATA["items"], start=1):
+    for pos, m in enumerate(visible_items(), start=1):
         course = {"@type": "Course", "name": m["titel"], "url": m["url"], "inLanguage": "nl",
                   "description": m.get("omschrijving") or m["titel"], "provider": NVHP}
         price = price_number(m.get("prijs"))
@@ -106,7 +117,7 @@ def build_jsonld():
             course["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "EUR",
                                 "category": "Paid", "url": m["url"]}
         instances = []
-        for i in m.get("instances", []):
+        for i in open_instances(m):
             inst = {"@type": "CourseInstance", "courseMode": "onsite", "startDate": i["start_iso"]}
             if i.get("locatie"):
                 inst["location"] = {"@type": "Place", "name": i["locatie"],
