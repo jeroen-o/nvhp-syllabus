@@ -244,7 +244,7 @@ def page_html(blob):
 </head>
 {header}<main class="ap-wrap">
   <h1>Aanpassingen</h1>
-  <p class="ap-lead">Log met gewenste aanpassingen aan de syllabus, per bevinding met vindplaats (boek, pagina in de drukversie, paragraaf), voorstel en bron. Deze pagina is afgeschermd.</p>
+  <p class="ap-lead">Log met gewenste aanpassingen aan de syllabus, per bevinding met vindplaats (boek, pagina in editie 2026, paragraaf), voorstel en bron. Deze pagina is afgeschermd.</p>
   <form class="ap-lock" id="ap-lock" autocomplete="off">
     <label for="ap-pw">Wachtwoord</label>
     <input type="password" id="ap-pw" autocomplete="off" autocapitalize="none" spellcheck="false">
@@ -342,7 +342,7 @@ def page_html(blob):
       '<div class="ap-stat"><b>' + n("ernst", "middel") + "</b><span>ernst middel</span></div>" +
       '<div class="ap-stat"><b>' + n("ernst", "laag") + "</b><span>ernst laag</span></div>" +
       [1, 2, 3, 4].map(function (b) {{ return '<div class="ap-stat"><b>' + n("boek", b) + "</b><span>boek " + b + "</span></div>"; }}).join("") + "</div>" +
-      '<p class="ap-count">Bijgewerkt: ' + esc(data.bijgewerkt) + ". " + (data.editie_label ? "De bevindingen zijn opgesteld bij editie 2025. De site toont nu editie " + esc(data.editie_label) + ": bij " + n("editie", "ja") + " bevindingen staat het citaat nog letterlijk in de tekst, bij " + (data.items.length - n("editie", "ja")) + " niet meer (herschreven, vervallen of al aangepast). " : "") + "De bevindingen zijn geautomatiseerd opgesteld en moeten door een vakdocent worden beoordeeld voordat de tekst wordt aangepast.</p>" +
+      '<p class="ap-count">Bijgewerkt: ' + esc(data.bijgewerkt) + ". " + (data.basis ? "De bevindingen zijn opgesteld bij editie " + esc(data.basis) + " (bijgewerkt tot 1 maart 2026); de paginanummers verwijzen naar die editie. " : "") + (data.editie_label ? "De bevindingen zijn opgesteld bij editie 2025. De site toont nu editie " + esc(data.editie_label) + ": bij " + n("editie", "ja") + " bevindingen staat het citaat nog letterlijk in de tekst, bij " + (data.items.length - n("editie", "ja")) + " niet meer (herschreven, vervallen of al aangepast). " : "") + "De bevindingen zijn geautomatiseerd opgesteld en moeten door een vakdocent worden beoordeeld voordat de tekst wordt aangepast.</p>" +
       '<div class="ap-filters"><select id="ap-boek" aria-label="Boek"><option value="">Alle boeken</option>' +
       [1, 2, 3, 4].map(function (b) {{ return '<option value="' + b + '">' + esc(BOOKS[b]) + "</option>"; }}).join("") + "</select>" +
       '<select id="ap-ernst" aria-label="Ernst"><option value="">Elke ernst</option><option>hoog</option><option>middel</option><option>laag</option></select>' +
@@ -475,6 +475,21 @@ def main():
         sys.exit("Zet het wachtwoord in AANPASSINGEN_PW.")
     data = load_existing(password)
     label = data.get("editie_label", "")
+    if "--nieuw" in sys.argv:
+        # Nieuw log op basis van de huidige editie: het oude log wordt versleuteld gearchiveerd,
+        # alleen bevindingen waarvan het citaat nog letterlijk in de tekst staat gaan mee.
+        folder = sys.argv[sys.argv.index("--nieuw") + 1]
+        arch = os.path.join(ROOT, "scripts", "aanpassingen-editie2025.enc.json")
+        if data["items"] and not os.path.exists(arch):
+            json.dump(encrypt(data, password), open(arch, "w", encoding="utf-8"))
+            print(f"archief: {len(data['items'])} bevindingen -> {os.path.relpath(arch, ROOT)}")
+        keep = [i for i in data["items"] if i.get("editie") == "ja" or i.get("status") == "gepubliceerd"]
+        for i in keep:
+            if i.get("pagina_nieuw"):
+                i["pagina"] = i["pagina_nieuw"]
+        data = {"items": keep, "bijgewerkt": "", "basis": "2026", "editie_label": ""}
+        label = ""
+        sys.argv += ["--import", folder]
     if "--import" in sys.argv:
         folder = sys.argv[sys.argv.index("--import") + 1]
         seen = {(i["boek"], i["pagina"], i["citaat"][:60]) for i in data["items"]}
@@ -495,6 +510,11 @@ def main():
     if "--hertoets" in sys.argv:
         hertoets(data)
     data.setdefault("editie_label", label)
+    if "--nieuw" in sys.argv:
+        hertoets(data)
+        data["editie_label"] = ""
+        mis = [i for i in data["items"] if i.get("editie") != "ja"]
+        print(f"citaat niet letterlijk teruggevonden: {len(mis)}")
     data["items"].sort(key=lambda i: (i["boek"], i["pagina"]))
     open(PAGE, "w", encoding="utf-8").write(page_html(encrypt(data, password)))
     print(f"aanpassingen.html: {len(data['items'])} bevindingen")
