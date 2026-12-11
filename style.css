@@ -884,6 +884,16 @@ a:hover { text-decoration: underline; }
   .wl-letter { scroll-margin-top: 140px; }
 }
 
+/* ---------- herstelde tabellen ---------- */
+.tbl-wrap { margin: 4px 0 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl { border-collapse: collapse; width: auto; max-width: 100%; font-size: .92rem; }
+.tbl th, .tbl td { padding: 7px 12px; border-bottom: 1px solid #e3e8ee; text-align: left; vertical-align: top; }
+.tbl th { background: #f1f5f9; color: var(--nvhp-navy); font-weight: 700; border-bottom: 2px solid #c9d3de; }
+.tbl tbody tr:nth-child(even) td { background: #fafbfd; }
+.tbl td:not(:first-child), .tbl th:not(:first-child) { white-space: nowrap; }
+@media (max-width: 680px) { .tbl { font-size: .86rem; } .tbl th, .tbl td { padding: 6px 9px; } .tbl td:not(:first-child) { white-space: normal; } }
+@media print { .tbl-wrap { overflow: visible; break-inside: avoid; } }
+
 /* ---------- herstelde figuren (schema's uit de gedrukte uitgave) ---------- */
 .fig {
   margin: 1.4em 0;

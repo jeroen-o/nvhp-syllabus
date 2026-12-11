@@ -25,7 +25,7 @@ HEADING_RE = re.compile(
     r'|<h3 id="([^"]+)">(.*?)</h3>'
     r'|<h4 id="([^"]+)">(.*?)</h4>'
 )
-PARA_RE = re.compile(r"<(?:p|li)>([^<]*(?:<(?!/?(?:p|li|ul)\b)[^<]*)*)")  # alinea's en lijstpunten
+PARA_RE = re.compile(r"<(?:p|li|td|th)>([^<]*(?:<(?!/?(?:p|li|ul|td|th|tr)\b)[^<]*)*)")  # alinea's en lijstpunten
 TAG_RE = re.compile(r"<[^>]+>")
 
 
