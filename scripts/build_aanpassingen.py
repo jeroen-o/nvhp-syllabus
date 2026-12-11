@@ -7,11 +7,16 @@ mee via de omgevingsvariabele AANPASSINGEN_PW.
 
   AANPASSINGEN_PW=... python3 scripts/build_aanpassingen.py                 # opnieuw opbouwen
   AANPASSINGEN_PW=... python3 scripts/build_aanpassingen.py --import MAP    # *.json uit MAP toevoegen
+  AANPASSINGEN_PW=... python3 scripts/build_aanpassingen.py --besluiten BESTAND   # besluiten van de planner verwerken
+  AANPASSINGEN_PW=... python3 scripts/build_aanpassingen.py --besluiten BESTAND --publiceer
+      # idem, en bevindingen met een nieuwe tekst doorvoeren in boek1-4.html (blijven in het log staan)
+Na --publiceer: build_search_index.py, build_woordenlijst.py en apply_seo_geo.py opnieuw draaien.
 
 Vereist het Python-pakket 'cryptography'.
 """
 import base64
 import glob
+import hashlib
 import html
 import json
 import os
@@ -27,6 +32,7 @@ PAGE = os.path.join(ROOT, "aanpassingen.html")
 TEMPLATE = os.path.join(ROOT, "wijzigingen.html")
 ITER = 250000
 BOOKS = {1: "Boek 1 — Recht en fiscaliteit", 2: "Boek 2 — Planning", 3: "Boek 3 — Financieren", 4: "Boek 4 — De klant in beeld"}
+STATUSES = ("open", "aangepast", "geaccepteerd", "genegeerd", "gepubliceerd")
 FIELDS = ("boek", "pagina", "sectie", "anker", "categorie", "ernst", "citaat", "probleem", "voorstel", "bron", "bron_url", "zekerheid")
 
 
@@ -67,8 +73,57 @@ def clean(item):
         out["bron_url"] = ""
     out["ernst"] = out["ernst"].lower() if out["ernst"].lower() in ("hoog", "middel", "laag") else "middel"
     out["zekerheid"] = out["zekerheid"].lower() if out["zekerheid"].lower() in ("hoog", "middel", "laag") else "laag"
-    out["status"] = item.get("status", "open")
+    for k in ("status", "nieuwe_tekst", "notitie", "besluit_datum", "gepubliceerd_op"):
+        out[k] = item.get(k, "")
+    out["status"] = out["status"] if out["status"] in STATUSES else "open"
+    out["id"] = item.get("id") or hashlib.sha1(f'{out["boek"]}|{out["pagina"]}|{out["citaat"][:80]}'.encode("utf-8")).hexdigest()[:10]
     return out
+
+
+def apply_decisions(data, path):
+    """Besluiten van de planner (gedownload vanaf de pagina) in het log verwerken."""
+    by_id = {i["id"]: i for i in data["items"]}
+    n = 0
+    for d in json.load(open(path, encoding="utf-8")).get("besluiten", []):
+        item = by_id.get(d.get("id"))
+        if not item or item["status"] == "gepubliceerd" or d.get("status") not in ("open", "aangepast", "geaccepteerd", "genegeerd"):
+            continue
+        item["status"] = d["status"]
+        item["nieuwe_tekst"] = re.sub(r"\s+", " ", str(d.get("nieuwe_tekst", ""))).strip()
+        item["notitie"] = re.sub(r"\s+", " ", str(d.get("notitie", ""))).strip()
+        item["besluit_datum"] = str(d.get("datum", ""))[:10]
+        n += 1
+    print(f"{n} besluiten verwerkt")
+
+
+def publish(data):
+    """Aangepaste/geaccepteerde bevindingen met een nieuwe tekst doorvoeren in de boeken.
+
+    Het citaat moet precies één keer in het boek voorkomen; anders blijft de bevinding staan.
+    De bevinding blijft in het log, met status 'gepubliceerd', datum en oude en nieuwe tekst.
+    """
+    import datetime
+    today = datetime.date.today().strftime("%d-%m-%Y")
+    done, skipped = 0, []
+    for num in BOOKS:
+        path = os.path.join(ROOT, f"boek{num}.html")
+        text = open(path, encoding="utf-8").read()
+        for item in data["items"]:
+            if item["boek"] != num or item["status"] not in ("aangepast", "geaccepteerd") or not item["nieuwe_tekst"]:
+                continue
+            words = [re.escape(html.escape(w, quote=False)) for w in item["citaat"].split()]
+            pat = re.compile(r"\s+".join(words))
+            hits = pat.findall(text)
+            if len(hits) != 1:
+                skipped.append(f'boek {num} p.{item["pagina"]}: citaat {len(hits)}x gevonden')
+                continue
+            text = pat.sub(lambda _m: html.escape(item["nieuwe_tekst"], quote=False), text, count=1)
+            item["status"], item["gepubliceerd_op"] = "gepubliceerd", today
+            done += 1
+        open(path, "w", encoding="utf-8").write(text)
+    print(f"{done} aanpassingen doorgevoerd in de boeken; {len(skipped)} overgeslagen")
+    for line in skipped:
+        print("  overgeslagen:", line)
 
 
 def page_html(blob):
@@ -117,6 +172,22 @@ def page_html(blob):
 .ap-card h2 a {{ color: inherit; }}
 .ap-quote {{ margin: 0 0 8px; padding: 8px 12px; background: #f6f8fa; border-radius: 6px; font-style: italic; color: #333; }}
 .ap-card p {{ margin: 0 0 6px; }}
+.ap-tag.st-aangepast, .ap-tag.st-geaccepteerd {{ background: #e3f3e6; color: #1d6b2f; }}
+.ap-tag.st-genegeerd {{ background: #e9ecef; color: #5b6b7c; }}
+.ap-tag.st-gepubliceerd {{ background: var(--nvhp-navy); color: #fff; }}
+.ap-card.is-genegeerd {{ opacity: .62; }}
+.ap-new {{ margin: 8px 0; padding: 8px 12px; background: #eef7f0; border-radius: 6px; }}
+.ap-actions {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }}
+.ap-actions .ap-btn {{ padding: 8px 14px; }}
+.ap-btn.ok {{ background: #1d6b2f; }}
+.ap-btn.quiet {{ background: #fff; color: #4a5a6a; border: 1px solid #b9c4d0; }}
+.ap-edit {{ margin-top: 12px; padding: 12px; background: #f6f8fa; border-radius: 8px; }}
+.ap-edit label {{ display: block; font-weight: 500; color: var(--nvhp-navy); margin: 0 0 4px; }}
+.ap-edit textarea, .ap-edit input {{ width: 100%; box-sizing: border-box; font: inherit; padding: 9px 10px; border: 1px solid #b9c4d0; border-radius: 6px; margin: 0 0 10px; }}
+.ap-edit textarea {{ min-height: 110px; resize: vertical; }}
+.ap-decide {{ background: #fff; border: 1px solid #dfe5ec; border-radius: 8px; padding: 14px 16px; margin: 0 0 16px; }}
+.ap-decide p {{ margin: 0 0 10px; color: #4a5a6a; }}
+.ap-decide .ap-actions {{ margin-top: 0; }}
 .ap-card {{ overflow-wrap: anywhere; min-width: 0; }}
 .ap-filters select {{ max-width: 100%; min-width: 0; }}
 .ap-wrap {{ box-sizing: border-box; width: 100%; }}
@@ -141,7 +212,21 @@ def page_html(blob):
 <script>
 (function () {{
   var BOOKS = {json.dumps(BOOKS, ensure_ascii=False)};
-  var data = null, view = [];
+  var data = null, view = [], dec = {{}}, editing = null;
+  var KEY = "nvhp-aanpassingen-besluiten";
+  var LABEL = {{open: "open", aangepast: "aangepast", geaccepteerd: "geaccepteerd", genegeerd: "genegeerd", gepubliceerd: "gepubliceerd"}};
+  function loadDec() {{ try {{ dec = JSON.parse(localStorage.getItem(KEY) || "{{}}") || {{}}; }} catch (e) {{ dec = {{}}; }} }}
+  function saveDec() {{ try {{ localStorage.setItem(KEY, JSON.stringify(dec)); }} catch (e) {{}} }}
+  function eff(it) {{
+    var d = it.status === "gepubliceerd" ? null : dec[it.id];
+    return {{status: d ? d.status : (it.status || "open"), nieuwe_tekst: d ? d.nieuwe_tekst : (it.nieuwe_tekst || ""),
+      notitie: d ? d.notitie : (it.notitie || ""), lokaal: !!d}};
+  }}
+  function decide(id, status, tekst, notitie) {{
+    dec[id] = {{status: status, nieuwe_tekst: tekst || "", notitie: notitie || "", datum: new Date().toISOString().slice(0, 10)}};
+    saveDec();
+  }}
+  function today() {{ return new Date().toISOString().slice(0, 10); }}
   function b64(s) {{ var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }}
   function esc(s) {{ return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {{ return {{"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}}[c]; }}); }}
   async function open(pw) {{
@@ -157,25 +242,46 @@ def page_html(blob):
     var where = (BOOKS[it.boek] || "Boek " + it.boek) + (it.pagina ? ", p. " + it.pagina : "");
     var link = "boek" + it.boek + ".html" + (it.anker ? "#" + encodeURIComponent(it.anker) : "");
     var src = it.bron_url ? '<a href="' + esc(it.bron_url) + '" target="_blank" rel="noopener">' + esc(it.bron || it.bron_url) + "</a>" : esc(it.bron || "geen bron gevonden");
-    return '<article class="ap-card ' + esc(it.ernst) + '"><div class="ap-meta"><span class="ap-tag ' + esc(it.ernst) + '">' + esc(it.ernst) +
+    var e = eff(it), act = "";
+    if (it.status === "gepubliceerd") {{
+      act = '<p class="ap-src">Doorgevoerd in de syllabus op ' + esc(it.gepubliceerd_op) + ".</p>";
+    }} else if (editing === it.id) {{
+      act = '<div class="ap-edit"><label for="ap-nt">Nieuwe tekst (vervangt het citaat in het boek)</label><textarea id="ap-nt">' + esc(e.nieuwe_tekst || it.citaat) +
+        '</textarea><label for="ap-no">Notitie voor het log (optioneel)</label><input id="ap-no" value="' + esc(e.notitie) +
+        '"><div class="ap-actions"><button class="ap-btn" type="button" data-act="bewaar" data-id="' + it.id +
+        '">Aanpassing bewaren</button><button class="ap-btn quiet" type="button" data-act="annuleer" data-id="' + it.id + '">Annuleren</button></div></div>';
+    }} else {{
+      act = '<div class="ap-actions"><button class="ap-btn alt" type="button" data-act="aanpassen" data-id="' + it.id + '">Aanpassen</button>' +
+        '<button class="ap-btn ok" type="button" data-act="geaccepteerd" data-id="' + it.id + '">Accepteren</button>' +
+        '<button class="ap-btn quiet" type="button" data-act="genegeerd" data-id="' + it.id + '">Negeren</button>' +
+        (e.status !== "open" ? '<button class="ap-btn quiet" type="button" data-act="open" data-id="' + it.id + '">Terug naar open</button>' : "") + "</div>";
+    }}
+    var extra = (e.nieuwe_tekst ? '<p class="ap-new"><b>Nieuwe tekst:</b> ' + esc(e.nieuwe_tekst) + "</p>" : "") +
+      (e.notitie ? "<p><b>Notitie:</b> " + esc(e.notitie) + "</p>" : "");
+    return '<article class="ap-card ' + esc(it.ernst) + " is-" + esc(e.status) + '" id="ap-' + it.id + '"><div class="ap-meta"><span class="ap-tag st-' + esc(e.status) + '">' + esc(LABEL[e.status] || e.status) +
+      (e.lokaal ? " · nog niet aangeleverd" : "") + '</span><span class="ap-tag ' + esc(it.ernst) + '">' + esc(it.ernst) +
       '</span><span class="ap-tag">' + esc(it.categorie) + "</span><span>" + esc(where) + "</span><span>zekerheid: " + esc(it.zekerheid) + "</span></div>" +
       '<h2><a href="' + link + '">' + esc(it.sectie || "Zonder paragraaf") + "</a></h2>" +
       (it.citaat ? '<p class="ap-quote">“' + esc(it.citaat) + "”</p>" : "") +
       "<p><b>Probleem:</b> " + esc(it.probleem) + "</p><p><b>Voorstel:</b> " + esc(it.voorstel) + "</p>" +
-      '<p class="ap-src"><b>Bron:</b> ' + src + "</p></article>";
+      '<p class="ap-src"><b>Bron:</b> ' + src + "</p>" + extra + act + "</article>";
   }}
   function apply() {{
     var f = function (id) {{ return document.getElementById(id).value; }};
     var q = f("ap-q").toLowerCase(), order = {{hoog: 0, middel: 1, laag: 2}};
     view = data.items.filter(function (it) {{
       return (!f("ap-boek") || String(it.boek) === f("ap-boek")) && (!f("ap-ernst") || it.ernst === f("ap-ernst")) &&
-        (!f("ap-cat") || it.categorie === f("ap-cat")) &&
+        (!f("ap-cat") || it.categorie === f("ap-cat")) && (!f("ap-status") || eff(it).status === f("ap-status")) &&
         (!q || [it.sectie, it.citaat, it.probleem, it.voorstel, it.bron].join(" ").toLowerCase().indexOf(q) >= 0);
     }});
     if (f("ap-sort") === "ernst") view.sort(function (a, b) {{ return order[a.ernst] - order[b.ernst] || a.boek - b.boek || a.pagina - b.pagina; }});
     else view.sort(function (a, b) {{ return a.boek - b.boek || a.pagina - b.pagina; }});
     document.getElementById("ap-count").textContent = view.length + " van " + data.items.length + " bevindingen";
     document.getElementById("ap-list").innerHTML = view.map(card).join("") || "<p>Geen bevindingen met deze filters.</p>";
+    var c = {{open: 0, aangepast: 0, geaccepteerd: 0, genegeerd: 0, gepubliceerd: 0}}, wacht = 0;
+    data.items.forEach(function (it) {{ var e = eff(it); c[e.status] = (c[e.status] || 0) + 1; if (e.lokaal) wacht++; }});
+    document.getElementById("ap-tally").textContent = c.open + " open · " + c.aangepast + " aangepast · " + c.geaccepteerd + " geaccepteerd · " +
+      c.genegeerd + " genegeerd · " + c.gepubliceerd + " gepubliceerd. " + wacht + " besluit(en) staan alleen in deze browser en zijn nog niet aangeleverd.";
   }}
   function render() {{
     var n = function (k, v) {{ return data.items.filter(function (it) {{ return it[k] === v; }}).length; }};
@@ -191,12 +297,73 @@ def page_html(blob):
       [1, 2, 3, 4].map(function (b) {{ return '<option value="' + b + '">' + esc(BOOKS[b]) + "</option>"; }}).join("") + "</select>" +
       '<select id="ap-ernst" aria-label="Ernst"><option value="">Elke ernst</option><option>hoog</option><option>middel</option><option>laag</option></select>' +
       '<select id="ap-cat" aria-label="Categorie"><option value="">Alle categorieën</option>' + cats.map(function (c) {{ return "<option>" + esc(c) + "</option>"; }}).join("") + "</select>" +
+      '<select id="ap-status" aria-label="Status"><option value="">Elke status</option><option>open</option><option>aangepast</option><option>geaccepteerd</option><option>genegeerd</option><option>gepubliceerd</option></select>' +
       '<select id="ap-sort" aria-label="Sortering"><option value="plek">Op boek en pagina</option><option value="ernst">Op ernst</option></select>' +
       '<input type="search" id="ap-q" placeholder="Zoek in bevindingen" aria-label="Zoek in bevindingen">' +
       '<button class="ap-btn alt" id="ap-print" type="button">Print</button><button class="ap-btn alt" id="ap-csv" type="button">Download CSV</button></div>' +
+      '<div class="ap-decide"><p><b>Besluiten.</b> Kies per bevinding Aanpassen, Accepteren of Negeren. Uw besluiten worden in deze browser bewaard. ' +
+      'Bewaar ze als besluitenbestand en lever dat aan om te laten publiceren; een eerder bewaard bestand kunt u hier weer inladen. ' +
+      'Na publicatie blijft de bevinding in dit log staan met de status gepubliceerd.</p><p id="ap-tally"></p>' +
+      '<div class="ap-actions"><button class="ap-btn" id="ap-save" type="button">Besluitenbestand bewaren</button>' +
+      '<button class="ap-btn alt" id="ap-load" type="button">Besluitenbestand inladen</button>' +
+      '<input type="file" id="ap-file" accept="application/json,.json" hidden></div><p class="ap-err" id="ap-msg" role="status"></p></div>' +
       '<p class="ap-count" id="ap-count"></p><div id="ap-list"></div>';
     app.hidden = false;
-    ["ap-boek", "ap-ernst", "ap-cat", "ap-sort"].forEach(function (id) {{ document.getElementById(id).addEventListener("change", apply); }});
+    document.getElementById("ap-list").addEventListener("click", function (ev) {{
+      var b = ev.target.closest("button[data-act]");
+      if (!b) return;
+      var id = b.getAttribute("data-id"), a = b.getAttribute("data-act");
+      var it = data.items.filter(function (x) {{ return x.id === id; }})[0];
+      if (!it) return;
+      if (a === "aanpassen") editing = id;
+      else if (a === "annuleer") editing = null;
+      else if (a === "bewaar") {{
+        var t = document.getElementById("ap-nt").value.replace(/\\s+/g, " ").trim();
+        if (!t) {{ document.getElementById("ap-nt").focus(); return; }}
+        decide(id, "aangepast", t, document.getElementById("ap-no").value.trim());
+        editing = null;
+      }} else if (a === "open") {{ delete dec[id]; saveDec(); if (it.status !== "open") decide(id, "open", "", ""); }}
+      else decide(id, a, a === "geaccepteerd" ? eff(it).nieuwe_tekst : "", eff(it).notitie);
+      apply();
+      var el = document.getElementById("ap-" + id);
+      if (el && a === "aanpassen") document.getElementById("ap-nt").focus();
+    }});
+    function msg(t) {{ document.getElementById("ap-msg").textContent = t; }}
+    document.getElementById("ap-save").addEventListener("click", function () {{
+      var list = Object.keys(dec).map(function (id) {{ var d = dec[id]; return {{id: id, status: d.status, nieuwe_tekst: d.nieuwe_tekst, notitie: d.notitie, datum: d.datum}}; }});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({{soort: "nvhp-aanpassingen-besluiten", gemaakt: today(), besluiten: list}}, null, 1)], {{type: "application/json"}}));
+      a.download = "besluiten-aanpassingen-" + today() + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      msg(list.length + " besluit(en) bewaard in het besluitenbestand.");
+    }});
+    document.getElementById("ap-load").addEventListener("click", function () {{ document.getElementById("ap-file").click(); }});
+    document.getElementById("ap-file").addEventListener("change", function () {{
+      var file = this.files[0], input = this;
+      if (!file) return;
+      var r = new FileReader();
+      r.onload = function () {{
+        try {{
+          var j = JSON.parse(r.result), n = 0, ids = {{}};
+          if (j.soort !== "nvhp-aanpassingen-besluiten" || !Array.isArray(j.besluiten)) throw new Error("x");
+          data.items.forEach(function (it) {{ ids[it.id] = it; }});
+          j.besluiten.forEach(function (d) {{
+            if (ids[d.id] && ids[d.id].status !== "gepubliceerd" && LABEL[d.status] && d.status !== "gepubliceerd") {{
+              dec[d.id] = {{status: d.status, nieuwe_tekst: String(d.nieuwe_tekst || ""), notitie: String(d.notitie || ""), datum: String(d.datum || today())}};
+              n++;
+            }}
+          }});
+          saveDec();
+          apply();
+          msg(n + " besluit(en) ingeladen uit " + file.name + ".");
+        }} catch (e) {{ msg("Dit is geen geldig besluitenbestand."); }}
+        input.value = "";
+      }};
+      r.readAsText(file);
+    }});
+    ["ap-boek", "ap-ernst", "ap-cat", "ap-status", "ap-sort"].forEach(function (id) {{ document.getElementById(id).addEventListener("change", apply); }});
     document.getElementById("ap-q").addEventListener("input", apply);
     document.getElementById("ap-print").addEventListener("click", function () {{
       var w = window.open("", "_blank");
@@ -212,9 +379,10 @@ def page_html(blob):
       w.print();
     }});
     document.getElementById("ap-csv").addEventListener("click", function () {{
-      var cols = ["boek", "pagina", "sectie", "categorie", "ernst", "zekerheid", "citaat", "probleem", "voorstel", "bron", "bron_url"];
+      var cols = ["boek", "pagina", "sectie", "categorie", "ernst", "zekerheid", "status", "citaat", "probleem", "voorstel", "nieuwe_tekst", "notitie", "bron", "bron_url"];
       var csv = "\\ufeff" + cols.join(";") + "\\r\\n" + view.map(function (it) {{
-        return cols.map(function (c) {{ return '"' + String(it[c] == null ? "" : it[c]).replace(/"/g, '""') + '"'; }}).join(";");
+        var e = eff(it), row = Object.assign({{}}, it, {{status: e.status, nieuwe_tekst: e.nieuwe_tekst, notitie: e.notitie}});
+        return cols.map(function (c) {{ return '"' + String(row[c] == null ? "" : row[c]).replace(/"/g, '""') + '"'; }}).join(";");
       }}).join("\\r\\n");
       var a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], {{type: "text/csv;charset=utf-8"}}));
@@ -231,6 +399,12 @@ def page_html(blob):
     err.textContent = "";
     open(document.getElementById("ap-pw").value).then(function (d) {{
       data = d;
+      loadDec();
+      Object.keys(dec).forEach(function (id) {{  // besluiten die al in het log zijn verwerkt niet meer als lokaal tonen
+        var it = d.items.filter(function (x) {{ return x.id === id; }})[0], l = dec[id];
+        if (!it || it.status === "gepubliceerd" || (it.status === l.status && (it.nieuwe_tekst || "") === l.nieuwe_tekst && (it.notitie || "") === l.notitie)) delete dec[id];
+      }});
+      saveDec();
       document.getElementById("ap-lock").hidden = true;
       render();
     }}).catch(function () {{ err.textContent = "Onjuist wachtwoord."; }});
@@ -261,6 +435,11 @@ def main():
                     data["items"].append(item)
         import datetime
         data["bijgewerkt"] = datetime.date.today().strftime("%d-%m-%Y")
+    data["items"] = [clean(i) for i in data["items"]]
+    if "--besluiten" in sys.argv:
+        apply_decisions(data, sys.argv[sys.argv.index("--besluiten") + 1])
+    if "--publiceer" in sys.argv:
+        publish(data)
     data["items"].sort(key=lambda i: (i["boek"], i["pagina"]))
     open(PAGE, "w", encoding="utf-8").write(page_html(encrypt(data, password)))
     print(f"aanpassingen.html: {len(data['items'])} bevindingen")
