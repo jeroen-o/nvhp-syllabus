@@ -368,6 +368,7 @@ def write_robots_txt():
     content = f"""User-agent: *
 Allow: /
 Disallow: /bron/
+Disallow: /aanpassingen.html
 
 Sitemap: {DOMAIN}/sitemap.xml
 """

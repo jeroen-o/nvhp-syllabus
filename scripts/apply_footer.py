@@ -55,6 +55,7 @@ def footer_html():
         <li><a href="index.html">Alle boeken</a></li>
         <li><a href="bijlagen.html">Bijlagen</a></li>
         <li><a href="wijzigingen.html">Wijzigingenlog</a></li>
+        <li><a href="aanpassingen.html">Aanpassingen</a></li>
         <li><a href="index.html#faq">Veelgestelde vragen</a></li>
         <li><a href="https://www.hypothecairplanner.nl/adviseur/lidmaatschap/lid-worden" target="_blank" rel="noopener">Word lid van de NVHP</a></li>
       </ul>
