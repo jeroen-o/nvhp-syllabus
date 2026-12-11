@@ -860,6 +860,19 @@ a:hover { text-decoration: underline; }
 .wl-item dt { font-weight: 700; margin-bottom: 4px; }
 .wl-item dt a { color: var(--nvhp-navy); }
 .wl-item dd { margin: 0; font-size: .88rem; color: #4a5060; line-height: 1.45; }
+.wl-q { font-size: .95rem; font-weight: 600; color: #5d6270; margin: 0 0 4px; }
+.wl-kicker a { color: inherit; }
+.wl-themes { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.wl-themes a { padding: 7px 13px; background: var(--nvhp-navy); color: #fff; border-radius: 999px; font-size: .86rem; font-weight: 500; }
+.wl-themes-block { margin-top: 40px; }
+.wl-themes-block > h2 { color: var(--nvhp-navy); font-size: 1.5rem; margin: 0 0 6px; }
+.wl-theme { margin-top: 22px; scroll-margin-top: 190px; }
+.wl-theme h3 { color: var(--nvhp-red); font-size: 1.1rem; margin: 0 0 10px; }
+.wl-promo { padding: 0 16px; }
+.wl-promo h2 { color: var(--nvhp-navy); font-size: 1.5rem; margin: 0 0 8px; }
+.wl-promo p { color: #3d4350; margin: 0 0 14px; }
+.wl-promo-all { font-weight: 700; }
+.wl-promo .wl-chips { margin-bottom: 14px; }
 .wl-term { background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 28px 32px; max-width: 860px; }
 .wl-kicker { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--nvhp-red); }
 .wl-def { font-size: 1.12rem; line-height: 1.55; color: #1f2733; margin: 0 0 8px; }

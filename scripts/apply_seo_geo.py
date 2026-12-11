@@ -435,7 +435,7 @@ def write_llms_txt():
 
 ## Overig
 
-- [Woordenlijst Hypothecair Planner]({DOMAIN}/woordenlijst.html): 500 begrippen A–Z (hypotheken, fiscaliteit,
+- [Woordenlijst Hypothecair Planner]({DOMAIN}/woordenlijst.html): ruim 550 begrippen A–Z (hypotheken, fiscaliteit,
   erfrecht, pensioen, Wft) met per begrip een toelichting en vindplaatsen in de syllabus;
   elk begrip heeft een eigen pagina onder {DOMAIN}/woordenlijst/.
 - [Bijlagen]({DOMAIN}/bijlagen.html): officiële NVHP-referentiedocumenten (NHG-normen,

@@ -36,7 +36,6 @@ Borgtochtprovisie |  | Eenmalige vergoeding die de geldnemer voor de NHG betaalt
 Kostengrens | NHG-grens;NHG-kostengrens | De maximale koopsom of lening waarvoor NHG mogelijk is.
 Bureau Krediet Registratie | BKR;BKR-registratie;BKR-toetsing | Stichting die kredieten en betalingsachterstanden van consumenten registreert.
 Consumptief krediet | persoonlijke lening;consumptieve kredieten | Krediet voor consumptieve doeleinden, zonder hypothecaire zekerheid.
-Studieschuld | studielening;DUO | Schuld bij DUO uit studiefinanciering, die meetelt bij het bepalen van de maximale hypotheek.
 Private lease | financial lease;operational lease;leaseverplichting | Leasevormen waarvan de verplichting meeweegt in de beoordeling van de leencapaciteit.
 Inkomensverklaring ondernemer | inkomensbepaling zelfstandige;IKV | Verklaring van een rekenexpert met het toetsinkomen van een ondernemer.
 Perspectiefverklaring | arbeidsmarktscan;intentieverklaring | Verklaringen waarmee flexwerkers of werknemers met een tijdelijk contract hun inkomensperspectief aantonen.

@@ -1,0 +1,62 @@
+Hypotheekrente | hypotheekrentes | De vergoeding die de geldnemer aan de geldverstrekker betaalt voor het lenen van geld met de woning als onderpand, uitgedrukt als percentage per jaar.
+Hypotheekadvies | hypotheekadviseurs | Advies over de financiering van een woning, waarbij de adviseur de financiële positie, wensen en risico's van de klant in kaart brengt en een passende hypotheek aanbeveelt.
+Hypotheekvorm | hypotheekvormen;aflossingsvorm;leningvorm;leningvormen | De manier waarop een hypothecaire lening wordt afgelost, zoals annuïtair, lineair of aflossingsvrij.
+Leningdeel | leningdelen | Afzonderlijk deel van een hypotheek met een eigen hypotheekvorm, rente, rentevaste periode of fiscale behandeling.
+Hypotheekschuld | hypotheeksom;hypotheekbedrag | Het bedrag dat de geldnemer op grond van de hypothecaire geldlening nog verschuldigd is.
+Hypotheekverstrekker | hypotheekverstrekkers;hypotheekaanbieders | Partij die hypothecaire geldleningen aanbiedt en verstrekt, zoals een bank, verzekeraar of pensioenfonds.
+Koopsom | koopprijs;aankoopprijs | De prijs die de koper voor de woning betaalt, exclusief bijkomende kosten.
+Aankoopkosten | verwervingskosten;bijkomende kosten | Kosten die bij de aankoop van een woning komen, zoals overdrachtsbelasting, notaris-, taxatie- en advieskosten.
+Notariskosten || Het honorarium en de kosten van de notaris voor het opmaken en inschrijven van de leverings- en hypotheekakte.
+Taxatiekosten || De kosten van het taxatierapport dat de geldverstrekker verlangt om de waarde van de woning vast te stellen.
+Advieskosten | bemiddelingskosten | De vergoeding die de klant rechtstreeks aan de adviseur of bemiddelaar betaalt voor hypotheekadvies en bemiddeling.
+Eigen middelen | eigen geld;eigen inbreng | Spaargeld, overwaarde of schenkingen die de koper zelf inbrengt, bijvoorbeeld voor de kosten koper die niet kunnen worden meegefinancierd.
+Aflossen | aflossing;aflossingen | Het terugbetalen van (een deel van) de geleende hoofdsom.
+Woonlasten | rentelasten | De terugkerende lasten van het wonen, zoals rente, aflossing, premies, belastingen en onderhoud.
+Betaalbaarheid || De mate waarin de klant de lasten van de hypotheek nu en in de toekomst kan dragen, ook bij veranderende omstandigheden.
+Marktrente | kapitaalmarktrente;rentestand | De rente die op een bepaald moment op de geld- en kapitaalmarkt geldt en waarvan hypotheekrentes zijn afgeleid.
+Effectieve rente | nominale rente | De werkelijke rente op jaarbasis, rekening houdend met het moment van betalen; de nominale rente is het afgesproken percentage.
+Renterisico || Het risico dat de rente bij afloop van de rentevaste periode is gestegen, waardoor de maandlasten hoger worden.
+Rentebedenktijd || Optie om in een periode vóór het einde van de rentevaste periode zelf het moment te kiezen waarop de nieuwe rente wordt vastgezet.
+Bindend aanbod || Het definitieve aanbod van de geldverstrekker voor de hypothecaire lening, waarvoor een wettelijke bedenktijd van ten minste veertien dagen geldt.
+Passeren | passeerdatum | Het ondertekenen van de leverings- en hypotheekakte bij de notaris, waarmee de eigendom overgaat en de hypotheek wordt gevestigd.
+Herfinanciering | herfinancieren | Het vervangen of aanpassen van een bestaande financiering, bijvoorbeeld bij scheiding, verbouwing of een lagere rente.
+Uitkoop van de partner | uitkopen;uitkoop | Het overnemen van het aandeel van de ex-partner in de woning, meestal met een aanvullende of nieuwe hypotheek.
+Verbouwing | verbouwen;woningverbetering | Het verbeteren of uitbreiden van de woning; de kosten kunnen onder voorwaarden worden meegefinancierd.
+Meefinancieren | meegefinancierd;meefinanciering | Het opnemen van bepaalde kosten of een restschuld in de hypothecaire lening.
+Woningwaarde | waarde van de woning | De waarde van de woning waarop de maximale lening en de renteopslag worden gebaseerd, meestal de marktwaarde volgens taxatie.
+Leegwaarderatio || Percentage waarmee de WOZ-waarde van een verhuurde woning in box 3 wordt verlaagd, afhankelijk van de huur.
+Verhuurde woning | verhuurde staat;huurinkomsten | Woning die niet zelf wordt bewoond maar wordt verhuurd; fiscaal behoort deze tot box 3 en gelden afwijkende financieringsvoorwaarden.
+Koopwoning | huurwoning;eengezinswoning | Woning die eigendom is van de bewoner, tegenover een woning die van een verhuurder wordt gehuurd.
+Woningmarkt | doorstromers;doorstromer | De markt van vraag naar en aanbod van woningen, waarop prijsontwikkeling, rente en leennormen van invloed zijn.
+Eigenwoningbezitter | eigenwoningbezitters;woningeigenaren | Degene die eigenaar is van de woning waarin hij zelf woont.
+Makelaar | aankoopmakelaar;verkoopmakelaar | Tussenpersoon die koper of verkoper begeleidt bij de aan- of verkoop van een woning.
+Bouwkundige keuring | bouwkundig rapport;bouwkundige | Onderzoek naar de bouwkundige staat van de woning en de te verwachten herstelkosten.
+Oplevering | opleverpunten | Het moment waarop de aannemer de nieuwbouwwoning aan de koper overdraagt.
+Zonnepanelen | warmtepomp;isolatie | Veelvoorkomende energiebesparende voorzieningen aan de woning.
+Duurzaamheidslening | verduurzamingsmaatregelen | Lening van gemeente of provincie voor het energiezuiniger maken van de woning.
+Blijverslening || Lening via SVn waarmee senioren hun woning levensloopbestendig kunnen maken.
+Stimuleringslening || Lening via SVn waarmee gemeenten bepaalde woningverbeteringen stimuleren.
+Maatwerklening || Lening via SVn voor woningeigenaren die elders geen financiering kunnen krijgen, bijvoorbeeld voor funderingsherstel of verduurzaming.
+Combinatielening || Lening via SVn die verschillende leendoelen in één lening combineert.
+Tweewoningenregel || Regeling die fiscale partners toestaat tijdelijk elk een eigen woning te hebben, bijvoorbeeld bij samenwonen of verhuizen.
+Flexwerker | flexwerkers;flexibele arbeidsrelatie | Werknemer zonder vast contract, van wie het inkomen voor de hypotheek op basis van het gemiddelde over voorgaande jaren wordt bepaald.
+Pensioeninkomen || Het inkomen na pensionering uit AOW, pensioen en aanvullende voorzieningen; bepalend voor de leencapaciteit van oudere aanvragers.
+Financiële verplichtingen | financiële verplichting | Lopende lasten zoals kredieten, studieschuld, alimentatie en lease, die de leencapaciteit verlagen.
+Kredietwaardigheid | kredietwaardig | De mate waarin een aanvrager in staat wordt geacht zijn verplichtingen na te komen.
+Acceptatie | acceptatiebeleid;acceptatiecriteria | De beoordeling door de geldverstrekker of een aanvraag aan zijn voorwaarden en normen voldoet.
+Financieringsaanvraag | hypotheekaanvraag | Het verzoek aan de geldverstrekker om een hypothecaire lening, met de daarvoor benodigde stukken.
+Veiling | executieveiling | Openbare verkoop, onder meer gebruikt bij executie door de hypotheekhouder.
+Erfpachtcanon afkopen | afkoop erfpacht;afkoop van erfpacht | Het vooruitbetalen van de canon voor een bepaalde periode of voor altijd.
+Execution only || Dienstverlening waarbij de klant zonder advies zelf een product afsluit, na een kennis- en ervaringstoets.
+Nazorg | nazorg geven | De begeleiding na het afsluiten van de hypotheek, waarbij wordt nagegaan of deze nog bij de situatie van de klant past.
+Belastingvoordeel | fiscaal voordeel | Het bedrag dat de belastingplichtige aan belasting bespaart, bijvoorbeeld door aftrek van eigenwoningrente.
+Aftrekpost | aftrekposten;aftrekbaar | Uitgave die het belastbaar inkomen verlaagt.
+Belastingdruk || Het deel van het inkomen of vermogen dat aan belasting wordt betaald.
+Sommenverzekering | schadeverzekering;schadeverzekeringen | Verzekering die een vooraf afgesproken bedrag uitkeert, tegenover een schadeverzekering die de werkelijke schade vergoedt.
+Saldolijfrente | saldolijfrenten;stakingslijfrente | Bijzondere lijfrentevormen: de saldolijfrente zonder premieaftrek, de stakingslijfrente uit stakingswinst of oudedagsreserve.
+Vermogensopbouw | opbouwproduct;vermogen opbouwen | Het geleidelijk vormen van vermogen door sparen, beleggen of aflossen.
+Overbedelingsschuld || Schuld aan de ex-partner die ontstaat doordat iemand bij de verdeling meer krijgt dan zijn aandeel.
+Pensioen-bv || Vennootschap waarin een dga zijn pensioen in eigen beheer had ondergebracht.
+Wereldinkomen || Het totale inkomen van een belastingplichtige uit binnen- en buitenland.
+Lijfrente-imputatie | imputatie | Vermindering van de partnervrijstelling in de erfbelasting met een deel van de waarde van pensioen- en lijfrenteaanspraken.
+Studieschuld | studieschulden;studielening;DUO | De wijze waarop een studieschuld de maximale hypotheek verlaagt, op basis van de actuele maandlast.

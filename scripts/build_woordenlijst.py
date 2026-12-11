@@ -18,7 +18,17 @@ import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://nvhp-syllabus.nl"
-MAX_TERMS = 500
+MAX_TERMS = 10000  # geen bovengrens: alle begrippen die in de syllabus voorkomen
+THEMES = {
+    "01": "Vermogens- en goederenrecht",
+    "02": "Familie- en erfrecht",
+    "03": "Fiscaliteit",
+    "04": "Sociale zekerheid, pensioen en verzekeringen",
+    "05": "Hypotheken en financieren",
+    "06": "Toezicht en advies",
+    "07": "Fiscaliteit",
+    "08": "Hypotheken en financieren",
+}
 BOOKS = {
     1: "Recht en fiscaliteit",
     2: "Planning",
@@ -68,6 +78,7 @@ def load_sections():
 def load_terms():
     terms = []
     for path in sorted(glob.glob(os.path.join(ROOT, "scripts", "woordenlijst", "*.txt"))):
+        theme = THEMES[os.path.basename(path)[:2]]
         for line in open(path, encoding="utf-8"):
             if not line.strip():
                 continue
@@ -77,7 +88,7 @@ def load_terms():
             names = ([name] if bare else []) + [a for a in aliases.split(";") if a]
             # "Loongerelateerde uitkering (LGU)" -> ook zonder haakjes zoeken
             names += [re.sub(r"\s*\(.*?\)", "", n) for n in names if "(" in n]
-            terms.append({"t": name, "names": names, "d": definition, "s": slugify(name)})
+            terms.append({"t": name, "names": names, "d": definition, "s": slugify(name), "theme": theme})
     return terms
 
 
@@ -99,9 +110,11 @@ def excerpt(term, hits, sections):
         for sent in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý‘“])", sec["x"]):
             if not (70 <= len(sent) <= 330) or not term["re"].search(sent):
                 continue
-            if sum(c.isdigit() for c in sent) > 0.08 * len(sent) or "•" in sent:
+            if sum(c.isdigit() for c in sent) > 0.08 * len(sent) or "•" in sent or re.search(r"\d\.\d+\.\d", sent):
                 continue
             score = sum(3 for h in DEF_HINTS if h in sent) + (4 if term["re"].search(sent[:60]) else 0)
+            if term["t"].lower() in sent.lower():
+                score += 6  # het begrip zelf, niet alleen een verwante schrijfwijze
             if best is None or score > best[0]:
                 best = (score, sent.strip(), sec)
     return best
@@ -193,8 +206,9 @@ def main():
         prev_t, next_t = terms[k - 1], terms[(k + 1) % len(terms)]
         n_sec = len(t["hits"])
         body = f"""<article class="wl-term">
-<p class="wl-kicker">Woordenlijst Hypothecair Planner</p>
+<p class="wl-kicker">Woordenlijst Hypothecair Planner · <a href="/woordenlijst.html#thema-{slugify(t["theme"])}">{esc(t["theme"])}</a></p>
 <h1>{esc(t["t"])}</h1>
+<h2 class="wl-q">Wat betekent {esc(t["t"])}?</h2>
 <p class="wl-def">{esc(t["d"])}</p>
 {ex_html}<section class="wl-block"><h2>Waar komt “{esc(t["t"])}” voor in de syllabus?</h2>
 <p>Het begrip komt voor in {n_sec} {'paragraaf' if n_sec == 1 else 'paragrafen'} van de syllabus Leergang Hypothecaire Planning: {books_txt}. De belangrijkste vindplaatsen:</p>
@@ -217,7 +231,7 @@ def main():
         desc = f"{t['t']}: {t['d']}"
         if len(desc) < 120:
             desc += " Met vindplaatsen in de NVHP-syllabus Leergang Hypothecaire Planning."
-        html_page = page(f"{t['t']} — betekenis | Woordenlijst Hypothecair Planner", desc[:300], DOMAIN + url, body, ld, bc_html)
+        html_page = page(f"{t['t']}: betekenis en uitleg | Woordenlijst hypotheken (NVHP)", desc[:300], DOMAIN + url, body, ld, bc_html)
         open(os.path.join(out_dir, t["s"] + ".html"), "w", encoding="utf-8").write(html_page)
 
     # A-Z-overzicht
@@ -231,12 +245,23 @@ def main():
         lis = "\n".join(f'  <div class="wl-item"><dt><a href="/woordenlijst/{t["s"]}.html">{esc(t["t"])}</a></dt>'
                         f'<dd>{esc(t["d"])}</dd></div>' for t in items)
         groups += f'<section class="wl-letter" id="letter-{slugify(L) or "0-9"}"><h2>{L}</h2>\n<dl>\n{lis}\n</dl></section>\n'
+    themes = {}
+    for t in terms:
+        themes.setdefault(t["theme"], []).append(t)
+    theme_nav = "".join(f'<a href="#thema-{slugify(n)}">{esc(n)} ({len(v)})</a>' for n, v in themes.items())
+    theme_html = "".join(
+        f'<section class="wl-theme" id="thema-{slugify(n)}"><h3>{esc(n)}</h3>\n<ul class="wl-chips">'
+        + "".join(f'<li><a href="/woordenlijst/{t["s"]}.html">{esc(t["t"])}</a></li>' for t in v) + "</ul></section>\n"
+        for n, v in themes.items())
     body = f"""<header class="wl-head">
-<h1>Woordenlijst Hypothecair Planner</h1>
+<h1>Woordenlijst hypotheken en financiële planning</h1>
 <p>De {len(terms)} belangrijkste begrippen uit de syllabus Leergang Hypothecaire Planning (NVHP, editie 2025), van A tot Z. Elk begrip heeft een eigen pagina met een korte toelichting en de plaatsen waar het in de vier boeken wordt behandeld.</p>
 <nav class="wl-az" aria-label="Ga naar letter">{az}</nav>
+<nav class="wl-themes" aria-label="Ga naar thema">{theme_nav}</nav>
 </header>
-{groups}"""
+{groups}
+<section class="wl-themes-block"><h2>Begrippen per thema</h2>
+{theme_html}</section>"""
     bc, bc_html = crumbs([("Syllabus", "/"), ("Woordenlijst", "/woordenlijst.html")])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "DefinedTermSet", "@id": DOMAIN + "/woordenlijst.html", "name": "Woordenlijst Hypothecair Planner",
@@ -245,8 +270,8 @@ def main():
          "publisher": {"@type": "Organization", "name": "Nederlandse Vereniging van Hypothecair Planners (NVHP)"},
          "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t["t"], "url": f"{DOMAIN}/woordenlijst/{t['s']}.html"} for t in terms]},
         bc]}
-    index_html = page("Woordenlijst Hypothecair Planner — 500 begrippen A–Z | NVHP Syllabus",
-                      f"Woordenlijst met de {len(terms)} belangrijkste begrippen voor de Hypothecair Planner: hypotheken, fiscaliteit, erfrecht, pensioen en Wft. Per begrip een toelichting en vindplaatsen in de NVHP-syllabus.",
+    index_html = page(f"Woordenlijst hypotheken en financiële planning — {len(terms)} begrippen A–Z | NVHP",
+                      f"Hypotheekbegrippen uitgelegd: {len(terms)} begrippen over hypotheken, fiscaliteit eigen woning, erfrecht, pensioen en Wft, van A tot Z. Per begrip de betekenis en de vindplaatsen in de NVHP-syllabus voor de Hypothecair Planner.",
                       DOMAIN + "/woordenlijst.html", body, ld, bc_html)
     open(os.path.join(ROOT, "woordenlijst.html"), "w", encoding="utf-8").write(index_html)
 
