@@ -6,6 +6,7 @@
   var form = document.getElementById("site-search-form");
   if (!input || !resultsEl) return;
 
+  var ROOT = document.body && document.body.dataset.root === "1" ? "/" : "";
   var BOOK_FILE = { 1: "boek1.html", 2: "boek2.html", 3: "boek3.html", 4: "boek4.html" };
   var index = null;
   var indexPromise = null;
@@ -22,9 +23,10 @@
 
   function loadIndex() {
     if (indexPromise) return indexPromise;
-    var books = fetch("search-index.json").then(function (r) { return r.json(); }).catch(function () { return []; });
-    var mc = fetch("scripts/masterclasses_data.json").then(function (r) { return r.json(); }).catch(function () { return []; });
-    indexPromise = Promise.all([books, mc]).then(function (results) {
+    var books = fetch(ROOT + "search-index.json").then(function (r) { return r.json(); }).catch(function () { return []; });
+    var mc = fetch(ROOT + "scripts/masterclasses_data.json").then(function (r) { return r.json(); }).catch(function () { return []; });
+    var wl = fetch(ROOT + "woordenlijst.json").then(function (r) { return r.json(); }).catch(function () { return []; });
+    indexPromise = Promise.all([books, mc, wl]).then(function (results) {
       var bookEntries = results[0] || [];
       var mcPayload = results[1] || [];
       var mcEntries = (mcPayload.items || mcPayload).map(function (m) {
@@ -36,7 +38,10 @@
           x: (m.omschrijving || "") + (m.prijs ? " (" + m.prijs + (m.punten ? ", PE " + m.punten : "") + ")" : ""),
         };
       });
-      index = bookEntries.concat(mcEntries).map(function (e) {
+      var wlEntries = (results[2] || []).map(function (w) {
+        return { b: "wl", bt: "Woordenlijst", url: "woordenlijst/" + w.s + ".html", t: w.t, x: w.d };
+      });
+      index = wlEntries.concat(bookEntries, mcEntries).map(function (e) {
         return {
           raw: e,
           nt: normalize(e.t),
@@ -61,6 +66,7 @@
       if (entry.nx.indexOf(w) !== -1) s += 3;
     });
     if (entry.nx.indexOf(q) !== -1) s += 20;
+    if (entry.raw.b === "wl" && entry.nt === q) s += 60;
     // shorter / higher-level titles (hoofdstukken/delen) rank slightly higher on ties
     if (entry.raw.lv === "deel") s += 2;
     if (entry.raw.lv === "chap") s += 1;
@@ -117,11 +123,12 @@
       var e = it.raw;
       var snippet = snippetAround(e.x, normalize(q));
       var isMc = e.b === "mc";
-      var href = isMc ? e.url : BOOK_FILE[e.b] + "#" + e.a;
+      var isWl = e.b === "wl";
+      var href = isMc ? e.url : (isWl ? ROOT + e.url : ROOT + BOOK_FILE[e.b] + "#" + e.a);
       var extraAttrs = isMc ? ' target="_blank" rel="noopener"' : "";
-      var bookLabel = isMc ? escapeHtml(e.bt) : "Boek " + e.b + " — " + escapeHtml(e.bt);
+      var bookLabel = (isMc || isWl) ? escapeHtml(e.bt) : "Boek " + e.b + " — " + escapeHtml(e.bt);
       return (
-        '<a class="sr-item' + (isMc ? " sr-item-mc" : "") + '" data-idx="' + i + '" href="' + href + '"' + extraAttrs + '>' +
+        '<a class="sr-item' + (isMc ? " sr-item-mc" : "") + (isWl ? " sr-item-wl" : "") + '" data-idx="' + i + '" href="' + href + '"' + extraAttrs + '>' +
         '<div class="sr-book">' + bookLabel + "</div>" +
         '<div class="sr-title">' + highlight(e.t, normalize(q)) + "</div>" +
         (snippet ? '<div class="sr-snippet">' + highlight(snippet, normalize(q)) + "</div>" : "") +

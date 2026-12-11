@@ -1,8 +1,8 @@
-Vermogensrecht || Deel van het privaatrecht dat de rechten en plichten regelt die op geld waardeerbaar zijn; het omvat het goederenrecht en het verbintenissenrecht.
-Goederenrecht || Rechtsgebied dat de verhouding tussen personen en goederen regelt, zoals eigendom, bezit en beperkte rechten.
-Verbintenissenrecht || Rechtsgebied dat de rechtsverhoudingen tussen personen regelt waarbij de één iets verschuldigd is aan de ander, bijvoorbeeld uit overeenkomst of onrechtmatige daad.
-Goederen || Verzamelbegrip uit het Burgerlijk Wetboek voor alle zaken en alle vermogensrechten.
-Zaken || Voor menselijke beheersing vatbare stoffelijke objecten; onderverdeeld in roerende en onroerende zaken.
+Vermogensrecht |  | Deel van het privaatrecht dat de rechten en plichten regelt die op geld waardeerbaar zijn; het omvat het goederenrecht en het verbintenissenrecht.
+Goederenrecht |  | Rechtsgebied dat de verhouding tussen personen en goederen regelt, zoals eigendom, bezit en beperkte rechten.
+Verbintenissenrecht |  | Rechtsgebied dat de rechtsverhoudingen tussen personen regelt waarbij de één iets verschuldigd is aan de ander, bijvoorbeeld uit overeenkomst of onrechtmatige daad.
+Goederen |  | Verzamelbegrip uit het Burgerlijk Wetboek voor alle zaken en alle vermogensrechten.
+!Zaken | stoffelijke objecten | Voor menselijke beheersing vatbare stoffelijke objecten; onderverdeeld in roerende en onroerende zaken.
 Onroerende zaak | onroerende zaken;onroerend goed | De grond, de nog niet gewonnen delfstoffen, de met de grond verenigde beplantingen en de gebouwen en werken die duurzaam met de grond zijn verenigd.
 Roerende zaak | roerende zaken | Elke zaak die niet onroerend is, zoals inboedel, een auto of een woonboot die niet duurzaam met de grond is verenigd.
 Registergoed | registergoederen | Goed waarvan de overdracht of vestiging moet worden ingeschreven in de openbare registers, zoals een woning, een teboekgesteld schip of een appartementsrecht.
@@ -10,44 +10,40 @@ Vermogensrechten | vermogensrecht op | Rechten die overdraagbaar zijn of stoffel
 Absoluut recht | absolute rechten;absolute vermogensrechten | Recht dat tegenover iedereen kan worden gehandhaafd, zoals eigendom of hypotheek.
 Relatief recht | relatieve rechten;relatieve vermogensrechten;persoonlijke rechten | Recht dat alleen tegenover een bepaalde persoon kan worden ingeroepen, zoals een vordering uit een overeenkomst.
 Zaaksgevolg | goederenrechtelijk gevolg | Kenmerk van een absoluut recht: het recht blijft op het goed rusten, ongeacht in wiens handen het goed komt.
-Eigendom | eigendomsrecht;eigenaar | Het meest omvattende recht dat een persoon op een zaak kan hebben.
+Eigendom | eigendomsrecht | Het meest omvattende recht dat een persoon op een zaak kan hebben.
 Juridische eigendom | juridisch eigenaar;juridische eigenaar | De eigendom zoals die in de openbare registers staat ingeschreven, los van wie het economische belang bij de zaak heeft.
 Economische eigendom | economisch eigenaar;economische eigenaar | Situatie waarin iemand het belang en het risico van waardeverandering van een zaak draagt zonder juridisch eigenaar te zijn.
-Bezit | bezitter | Het houden van een goed voor zichzelf, met de pretentie rechthebbende te zijn.
-Houderschap | houder | Het feitelijk onder zich hebben van een goed voor een ander, zoals een huurder die een woning houdt voor de verhuurder.
+Bezit |  | Het houden van een goed voor zichzelf, met de pretentie rechthebbende te zijn.
+Houderschap |  | Het feitelijk onder zich hebben van een goed voor een ander, zoals een huurder die een woning houdt voor de verhuurder.
 Verjaring | verkrijgende verjaring;bevrijdende verjaring | Het door tijdsverloop verkrijgen van een recht (verkrijgende verjaring) of verliezen van een rechtsvordering (bevrijdende verjaring).
-Natrekking || Eigendomsverkrijging doordat een zaak bestanddeel wordt van een andere zaak; de eigenaar van de grond wordt eigenaar van wat erop wordt gebouwd.
-Overdracht || Rechtshandeling waarbij een goed overgaat op een ander; vereist een geldige titel, beschikkingsbevoegdheid en levering.
-Levering || De handeling waarmee een goed feitelijk en juridisch wordt overgedragen; bij onroerende zaken via een notariële akte en inschrijving in de openbare registers.
-Titel | geldige titel;titel van aankomst | De rechtsgrond voor een overdracht, bijvoorbeeld een koopovereenkomst of schenking.
+Natrekking |  | Eigendomsverkrijging doordat een zaak bestanddeel wordt van een andere zaak; de eigenaar van de grond wordt eigenaar van wat erop wordt gebouwd.
+Overdracht |  | Rechtshandeling waarbij een goed overgaat op een ander; vereist een geldige titel, beschikkingsbevoegdheid en levering.
+Levering |  | De handeling waarmee een goed feitelijk en juridisch wordt overgedragen; bij onroerende zaken via een notariële akte en inschrijving in de openbare registers.
+!Titel | geldige titel;titel van aankomst | De rechtsgrond voor een overdracht, bijvoorbeeld een koopovereenkomst of schenking.
 Beschikkingsbevoegdheid | beschikkingsbevoegd;beschikkingsonbevoegd | De bevoegdheid om een goed te vervreemden of te bezwaren; in beginsel heeft alleen de rechthebbende deze.
 Beperkt recht | beperkte rechten | Recht dat is afgeleid van een meer omvattend recht, dat daardoor wordt bezwaard; bijvoorbeeld hypotheek, vruchtgebruik of erfpacht.
 Zekerheidsrecht | zekerheidsrechten | Beperkt recht dat de schuldeiser de bevoegdheid geeft zich bij voorrang op een goed te verhalen, zoals pand en hypotheek.
 Hypotheekrecht | recht van hypotheek | Beperkt zekerheidsrecht op een registergoed waarmee de schuldeiser zijn vordering bij voorrang op de opbrengst van dat goed kan verhalen.
-Pandrecht | pand;verpanding;verpand | Beperkt zekerheidsrecht op een goed dat geen registergoed is, zoals een polis, een spaarsaldo of effecten.
-Hypotheekgever || Degene die het hypotheekrecht verleent op zijn registergoed; meestal de eigenaar van de woning en tevens de geldnemer.
+Pandrecht | verpanding | Beperkt zekerheidsrecht op een goed dat geen registergoed is, zoals een polis, een spaarsaldo of effecten.
+Hypotheekgever |  | Degene die het hypotheekrecht verleent op zijn registergoed; meestal de eigenaar van de woning en tevens de geldnemer.
 Hypotheekhouder | hypotheeknemer | De schuldeiser aan wie het hypotheekrecht is verleend; doorgaans de geldverstrekker.
-Pandgever || Degene die een pandrecht verleent op zijn goed als zekerheid voor een schuld.
+Pandgever |  | Degene die een pandrecht verleent op zijn goed als zekerheid voor een schuld.
 Pandhouder | pandnemer | De schuldeiser aan wie het pandrecht is verleend.
 Parate executie | recht van parate executie | Het recht van de hypotheek- of pandhouder om het verbonden goed zonder tussenkomst van de rechter te verkopen als de schuldenaar in verzuim is.
 Executieverkoop | executoriale verkoop;openbare verkoop | Gedwongen verkoop van het verbonden goed, in beginsel in het openbaar ten overstaan van een notaris.
 Onderhandse verkoop | onderhandse executie | Verkoop buiten een veiling om; bij executie alleen mogelijk met toestemming van de voorzieningenrechter.
-Separatist || Schuldeiser met pand- of hypotheekrecht die zijn recht kan uitoefenen alsof er geen faillissement is.
-Preferente schuldeiser | preferent;voorrang | Schuldeiser die bij verhaal voorrang heeft boven andere schuldeisers.
+Separatist |  | Schuldeiser met pand- of hypotheekrecht die zijn recht kan uitoefenen alsof er geen faillissement is.
+Preferente schuldeiser | preferent | Schuldeiser die bij verhaal voorrang heeft boven andere schuldeisers.
 Concurrente schuldeiser | concurrent;concurrente schuldeisers | Schuldeiser zonder voorrang, die pas wordt voldaan nadat de bevoorrechte schuldeisers zijn betaald.
-Rangorde | rang;eerste hypotheek;tweede hypotheek | De volgorde van hypotheekrechten op hetzelfde registergoed, bepaald door het tijdstip van inschrijving.
-Bankhypotheek || Hypotheek die strekt tot zekerheid voor alles wat de schuldenaar nu of in de toekomst aan de bank verschuldigd is.
-Krediethypotheek || Hypotheek tot zekerheid van een krediet waarvan het opgenomen bedrag kan wisselen, tot een vooraf vastgesteld maximum.
-Vaste hypotheek || Hypotheek die is gevestigd voor één bepaalde, in de akte omschreven geldlening.
-Hogere inschrijving | hypothecaire inschrijving | Hypotheekinschrijving tot een hoger bedrag dan de actuele lening, zodat later extra kan worden geleend zonder nieuwe notariële akte.
-Zuivering || Het vervallen van hypotheken en beslagen op een registergoed na een executieverkoop.
-Royement | doorhaling | Het doorhalen van de hypotheekinschrijving in de openbare registers nadat de lening is afgelost.
-Huurbeding || Beding in de hypotheekakte dat de eigenaar verbiedt de woning zonder toestemming van de hypotheekhouder te verhuren.
-Beheersbeding | beheerbeding | Beding waarmee de hypotheekhouder het beheer van het verbonden goed kan overnemen als de hypotheekgever ernstig tekortschiet.
-Ontruimingsbeding || Beding dat de hypotheekhouder het recht geeft het verbonden goed te laten ontruimen met het oog op de executie.
-Derdenhypotheek | derde-hypotheekgever | Hypotheek die door een ander dan de schuldenaar wordt verleend voor diens schuld.
+Rangorde | eerste hypotheek;tweede hypotheek | De volgorde van hypotheekrechten op hetzelfde registergoed, bepaald door het tijdstip van inschrijving.
+Bankhypotheek |  | Hypotheek die strekt tot zekerheid voor alles wat de schuldenaar nu of in de toekomst aan de bank verschuldigd is.
+Krediethypotheek |  | Hypotheek tot zekerheid van een krediet waarvan het opgenomen bedrag kan wisselen, tot een vooraf vastgesteld maximum.
+Vaste hypotheek |  | Hypotheek die is gevestigd voor één bepaalde, in de akte omschreven geldlening.
+Zuivering |  | Het vervallen van hypotheken en beslagen op een registergoed na een executieverkoop.
+Royement |  | Het doorhalen van de hypotheekinschrijving in de openbare registers nadat de lening is afgelost.
+Huurbeding |  | Beding in de hypotheekakte dat de eigenaar verbiedt de woning zonder toestemming van de hypotheekhouder te verhuren.
 Hoofdelijke aansprakelijkheid | hoofdelijk aansprakelijk;hoofdelijkheid;hoofdelijke | Situatie waarin iedere schuldenaar door de schuldeiser voor de gehele schuld kan worden aangesproken.
-Borgtocht | borg;borgstelling | Overeenkomst waarbij een derde zich verbindt de schuld van de schuldenaar te voldoen als deze niet nakomt.
+Borgtocht | borgstelling | Overeenkomst waarbij een derde zich verbindt de schuld van de schuldenaar te voldoen als deze niet nakomt.
 Vruchtgebruik | vruchtgebruiker | Beperkt recht om de goederen van een ander te gebruiken en er de vruchten van te genieten.
 Bloot eigenaar | blote eigendom;bloot eigendom;hoofdgerechtigde | Degene die de eigendom heeft van een goed waarop een ander het vruchtgebruik heeft.
 Recht van gebruik en bewoning | rechten van gebruik en bewoning;gebruik en bewoning | Beperkt, niet-overdraagbaar recht om een woning te bewonen of een zaak te gebruiken.
@@ -58,48 +54,42 @@ Erfdienstbaarheid | erfdienstbaarheden;heersend erf;dienend erf | Last waarmee e
 Kwalitatieve verplichting | kettingbeding | Verplichting die aan een registergoed is verbonden en overgaat op opvolgende eigenaren.
 Appartementsrecht | appartementsrechten;appartement | Aandeel in een gebouw met toebehoren dat de bevoegdheid omvat tot het uitsluitend gebruik van een bepaald gedeelte.
 Vereniging van Eigenaars | VvE;vereniging van eigenaren | Vereniging waarvan alle appartementseigenaren van een gebouw van rechtswege lid zijn en die de gemeenschappelijke belangen behartigt.
-Splitsingsakte | akte van splitsing;splitsing in appartementsrechten | Notariële akte waarbij een gebouw wordt gesplitst in appartementsrechten, met daarin het reglement en de breukdelen.
 Reservefonds | MJOP;meerjarenonderhoudsplan | Fonds van de VvE voor groot onderhoud, gevoed op basis van een meerjarenonderhoudsplan of een wettelijk minimumpercentage.
 Coöperatieve flatexploitatievereniging | lidmaatschapsrecht | Vereniging die eigenaar is van een flatgebouw; de bewoner koopt een lidmaatschapsrecht met gebruiksrecht in plaats van een appartementsrecht.
-Mandeligheid | mandelig | Gemeenschappelijke eigendom van een onroerende zaak die dient tot gemeenschappelijk nut van twee of meer erven.
-Burenrecht || Wettelijke regels over de rechten en plichten van eigenaren van naburige erven.
 Overeenkomst | overeenkomsten | Meerzijdige rechtshandeling waarbij partijen jegens elkaar een of meer verbintenissen aangaan.
 Verbintenis | verbintenissen | Rechtsverhouding waarbij de ene partij recht heeft op een prestatie en de andere partij verplicht is die te verrichten.
-Aanbod en aanvaarding | aanbod;aanvaarding | De twee wilsverklaringen waardoor een overeenkomst tot stand komt.
-Contractvrijheid || Beginsel dat partijen vrij zijn te bepalen of, met wie en onder welke voorwaarden zij een overeenkomst sluiten.
-Dwingend recht || Wettelijke regels waarvan partijen niet bij overeenkomst mogen afwijken.
+Aanbod en aanvaarding |  | De twee wilsverklaringen waardoor een overeenkomst tot stand komt.
+Contractvrijheid |  | Beginsel dat partijen vrij zijn te bepalen of, met wie en onder welke voorwaarden zij een overeenkomst sluiten.
+Dwingend recht |  | Wettelijke regels waarvan partijen niet bij overeenkomst mogen afwijken.
 Regelend recht | aanvullend recht | Wettelijke regels die gelden als partijen zelf niets anders hebben afgesproken.
 Wilsgebreken | wilsgebrek;dwaling;bedrog;bedreiging;misbruik van omstandigheden | Omstandigheden waardoor de wil gebrekkig is gevormd — dwaling, bedrog, bedreiging en misbruik van omstandigheden — en de rechtshandeling vernietigbaar is.
-Nietigheid | nietig;nietige | Een rechtshandeling die van rechtswege geen rechtsgevolg heeft, bijvoorbeeld wegens strijd met de wet.
-Vernietigbaarheid | vernietigbaar;vernietiging | Een rechtshandeling die geldig is totdat zij door een beroep op een vernietigingsgrond met terugwerkende kracht wordt aangetast.
+Nietigheid |  | Een rechtshandeling die van rechtswege geen rechtsgevolg heeft, bijvoorbeeld wegens strijd met de wet.
+Vernietigbaarheid | vernietigbaar | Een rechtshandeling die geldig is totdat zij door een beroep op een vernietigingsgrond met terugwerkende kracht wordt aangetast.
 Handelingsbekwaamheid | handelingsbekwaam;handelingsonbekwaam;handelingsonbekwaamheid | De bevoegdheid om zelfstandig onaantastbare rechtshandelingen te verrichten; minderjarigen en onder curatele gestelden missen deze.
 Wanprestatie | tekortkoming in de nakoming;toerekenbare tekortkoming | Het toerekenbaar niet, niet tijdig of niet behoorlijk nakomen van een verbintenis.
 Overmacht | niet-toerekenbare tekortkoming | Tekortkoming die de schuldenaar niet kan worden toegerekend, waardoor geen schadevergoeding verschuldigd is.
-Ingebrekestelling | in gebreke;verzuim | Schriftelijke aanmaning waarbij de schuldenaar een redelijke termijn krijgt om alsnog na te komen; daarna treedt verzuim in.
-Ontbinding | ontbinden;ontbonden | Het beëindigen van een overeenkomst wegens een tekortkoming, waardoor partijen van hun verplichtingen worden bevrijd.
-Onrechtmatige daad || Een aan de dader toe te rekenen inbreuk op een recht of handelen in strijd met een wettelijke plicht of de maatschappelijke zorgvuldigheid, die tot schadevergoeding verplicht.
+Ingebrekestelling | in gebreke | Schriftelijke aanmaning waarbij de schuldenaar een redelijke termijn krijgt om alsnog na te komen; daarna treedt verzuim in.
+Ontbinding |  | Het beëindigen van een overeenkomst wegens een tekortkoming, waardoor partijen van hun verplichtingen worden bevrijd.
+Onrechtmatige daad |  | Een aan de dader toe te rekenen inbreuk op een recht of handelen in strijd met een wettelijke plicht of de maatschappelijke zorgvuldigheid, die tot schadevergoeding verplicht.
 Zorgplicht | zorgplichten | De verplichting van de financieel dienstverlener om de belangen van de klant zorgvuldig in acht te nemen; civielrechtelijk en publiekrechtelijk verankerd.
 Volmacht | gevolmachtigde | Bevoegdheid die iemand aan een ander verleent om in zijn naam rechtshandelingen te verrichten.
-Levenstestament || Notariële volmacht waarin iemand regelt wie zijn belangen behartigt als hij daartoe zelf niet meer in staat is.
-Curatele | curator | Beschermingsmaatregel waarbij een meerderjarige handelingsonbekwaam wordt en een curator voor hem optreedt.
+Levenstestament |  | Notariële volmacht waarin iemand regelt wie zijn belangen behartigt als hij daartoe zelf niet meer in staat is.
+Curatele |  | Beschermingsmaatregel waarbij een meerderjarige handelingsonbekwaam wordt en een curator voor hem optreedt.
 Bewind | bewindvoerder;beschermingsbewind | Maatregel waarbij een bewindvoerder het beheer voert over (een deel van) het vermogen van een ander.
-Mentorschap | mentor | Maatregel waarbij een mentor beslissingen neemt over verzorging, verpleging en behandeling van iemand die dat zelf niet kan.
 Koopovereenkomst | koopakte;voorlopige koopakte;koopcontract | Overeenkomst waarbij de verkoper zich verbindt een zaak te geven en de koper om daarvoor een prijs te betalen; bij woningen schriftelijk vastgelegd.
-Schriftelijkheidsvereiste || Wettelijke eis dat de koop van een woning door een particulier schriftelijk wordt aangegaan.
 Bedenktijd | drie dagen bedenktijd | Wettelijke termijn van drie dagen waarbinnen de particuliere koper van een woning de koop zonder opgaaf van reden kan ontbinden.
 Ontbindende voorwaarde | ontbindende voorwaarden;financieringsvoorbehoud;financieringsclausule | Voorwaarde in de koopovereenkomst waardoor de koop kan worden ontbonden, bijvoorbeeld als de financiering niet rond komt.
 Waarborgsom | bankgarantie | Bedrag — meestal tien procent van de koopsom — dat de koper als zekerheid stort of waarvoor hij een bankgarantie stelt.
 Vormerkung | inschrijving van de koopovereenkomst | Inschrijving van de koopovereenkomst in de openbare registers, die de koper zes maanden beschermt tegen onder meer beslag en faillissement van de verkoper.
-Mededelingsplicht || Plicht van de verkoper om gebreken en bijzonderheden te melden die hij kent en die voor de koper van belang zijn.
-Onderzoeksplicht || Plicht van de koper om zelf onderzoek te doen naar de eigenschappen van de woning.
-Verborgen gebreken | verborgen gebrek;non-conformiteit | Gebreken die de koper bij de koop niet kende en niet behoefde te kennen, en die het normale gebruik van de woning belemmeren.
+Mededelingsplicht |  | Plicht van de verkoper om gebreken en bijzonderheden te melden die hij kent en die voor de koper van belang zijn.
+Onderzoeksplicht |  | Plicht van de koper om zelf onderzoek te doen naar de eigenschappen van de woning.
 Kosten koper | k.k. | Aanduiding dat de kosten van de overdracht, zoals overdrachtsbelasting en notariskosten, voor rekening van de koper komen.
 Vrij op naam | v.o.n. | Aanduiding dat de kosten van de overdracht voor rekening van de verkoper komen; gebruikelijk bij nieuwbouw.
 Koop-/aannemingsovereenkomst | koop-aannemingsovereenkomst;aannemingsovereenkomst | Overeenkomst voor een nieuwbouwwoning waarbij de grond wordt gekocht en de aannemer zich verbindt de woning te bouwen.
 Leveringsakte | transportakte;akte van levering | Notariële akte waarmee de eigendom van een registergoed wordt overgedragen.
-Hypotheekakte || Notariële akte waarbij het hypotheekrecht wordt gevestigd en die in de openbare registers wordt ingeschreven.
+Hypotheekakte |  | Notariële akte waarbij het hypotheekrecht wordt gevestigd en die in de openbare registers wordt ingeschreven.
 Notaris | notariële akte;authentieke akte | Onafhankelijk openbaar ambtenaar die authentieke akten opmaakt, zoals leverings- en hypotheekakten, testamenten en huwelijkse voorwaarden.
 Kadaster | openbare registers;kadastraal | Dienst die de openbare registers en de kadastrale registratie van registergoederen bijhoudt.
-Koop breekt geen huur || Regel dat een huurovereenkomst bij verkoop van de verhuurde zaak overgaat op de nieuwe eigenaar.
+Koop breekt geen huur |  | Regel dat een huurovereenkomst bij verkoop van de verhuurde zaak overgaat op de nieuwe eigenaar.
 Huurovereenkomst | huurder;verhuurder | Overeenkomst waarbij de verhuurder een zaak in gebruik geeft aan de huurder tegen een tegenprestatie.
-Huurkoop || Koop op afbetaling waarbij de eigendom pas overgaat nadat de laatste termijn is betaald.
+Huurkoop |  | Koop op afbetaling waarbij de eigendom pas overgaat nadat de laatste termijn is betaald.

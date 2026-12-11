@@ -387,6 +387,19 @@ def write_sitemap_xml():
             f"    <priority>{meta['priority']}</priority>\n"
             "  </url>"
         )
+    import glob
+    wl = ["woordenlijst.html"] + sorted(
+        os.path.relpath(p, REPO) for p in glob.glob(f"{REPO}/woordenlijst/*.html"))
+    wl_mod = last_modified("woordenlijst.html") if os.path.exists(f"{REPO}/woordenlijst.html") else None
+    for rel in wl if wl_mod else []:
+        urls.append(
+            "  <url>\n"
+            f"    <loc>{DOMAIN}/{rel}</loc>\n"
+            f"    <lastmod>{wl_mod}</lastmod>\n"
+            "    <changefreq>monthly</changefreq>\n"
+            f"    <priority>{'0.8' if rel == 'woordenlijst.html' else '0.5'}</priority>\n"
+            "  </url>"
+        )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -422,6 +435,9 @@ def write_llms_txt():
 
 ## Overig
 
+- [Woordenlijst Hypothecair Planner]({DOMAIN}/woordenlijst.html): 500 begrippen A–Z (hypotheken, fiscaliteit,
+  erfrecht, pensioen, Wft) met per begrip een toelichting en vindplaatsen in de syllabus;
+  elk begrip heeft een eigen pagina onder {DOMAIN}/woordenlijst/.
 - [Bijlagen]({DOMAIN}/bijlagen.html): officiële NVHP-referentiedocumenten (NHG-normen,
   leennormen, Nibud-advies, gedragscode, AVG-materiaal, SVn-productvoorwaarden).
 - [Opleiding Hypothecair Planner]({DOMAIN}/opleiding.html): wat de Leergang Hypothecaire

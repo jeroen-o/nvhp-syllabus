@@ -1,0 +1,72 @@
+Sociale zekerheid | sociale verzekeringen;socialezekerheidsstelsel | Het stelsel van volksverzekeringen, werknemersverzekeringen en sociale voorzieningen dat inkomen garandeert bij bijvoorbeeld ouderdom, ziekte of werkloosheid.
+Volksverzekeringen | volksverzekering;premie volksverzekeringen | Verplichte verzekeringen voor alle ingezetenen, zoals de AOW, Anw en Wlz.
+Werknemersverzekeringen | werknemersverzekering | Verplichte verzekeringen voor werknemers tegen loonderving, zoals de WW, ZW en WIA.
+Algemene Ouderdomswet | AOW;AOW-uitkering;AOW-pensioen | Volksverzekering die een basisinkomen biedt vanaf de AOW-leeftijd, opgebouwd met twee procent per verzekerd jaar.
+AOW-leeftijd | AOW-gerechtigde leeftijd;pensioengerechtigde leeftijd | De leeftijd waarop het recht op AOW ingaat, gekoppeld aan de levensverwachting.
+AOW-gat | AOW-hiaat | Periode of tekort doordat de AOW later ingaat dan een andere uitkering eindigt, of doordat niet alle jaren AOW is opgebouwd.
+Algemene nabestaandenwet | Anw;Anw-uitkering;nabestaandenuitkering | Volksverzekering die onder voorwaarden een uitkering geeft aan nabestaande partners en wezen.
+Anw-hiaat | Anw-hiaatverzekering;Anw-gat | Inkomenstekort van de nabestaande doordat geen of een lage Anw-uitkering wordt ontvangen.
+Werkloosheidswet | WW;WW-uitkering | Werknemersverzekering die tijdelijk inkomen biedt bij werkloosheid.
+Wekeneis | referte-eis;jareneis | Eis voor het recht op WW: in de 36 weken vóór werkloosheid in ten minste 26 weken gewerkt.
+Arbeidsverleden |  | Het aantal jaren dat iemand heeft gewerkt; bepaalt de duur van de WW- en loongerelateerde WGA-uitkering.
+Ziektewet | ZW;loondoorbetaling bij ziekte | Regeling voor inkomen bij ziekte; de werkgever betaalt in beginsel twee jaar ten minste zeventig procent van het loon door.
+Wet werk en inkomen naar arbeidsvermogen | WIA;WIA-uitkering | Werknemersverzekering bij arbeidsongeschiktheid na twee jaar ziekte, bestaande uit de IVA en de WGA.
+IVA | Inkomensvoorziening Volledig Arbeidsongeschikten | WIA-uitkering voor werknemers die volledig en duurzaam arbeidsongeschikt zijn.
+WGA | Werkhervatting Gedeeltelijk Arbeidsgeschikten;loongerelateerde uitkering;loonaanvullingsuitkering;vervolguitkering | WIA-uitkering voor werknemers die gedeeltelijk of niet-duurzaam arbeidsongeschikt zijn.
+WGA-hiaat | WGA-hiaatverzekering;WIA-excedent | Inkomensterugval in de vervolgfase van de WGA, die met een aanvullende verzekering kan worden opgevangen.
+Restverdiencapaciteit | resterende verdiencapaciteit | Het inkomen dat een gedeeltelijk arbeidsongeschikte volgens het UWV nog kan verdienen.
+Arbeidsongeschiktheid | arbeidsongeschikt;arbeidsongeschiktheidspercentage | Het door ziekte of gebrek niet of minder kunnen verdienen dan voorheen.
+WAO | Wet op de arbeidsongeschiktheidsverzekering | Voorloper van de WIA; geldt nog voor wie vóór 2004 ziek is geworden.
+Arbeidsongeschiktheidsverzekering | AOV | Particuliere verzekering die een uitkering biedt bij arbeidsongeschiktheid; vooral van belang voor zelfstandigen.
+Participatiewet | bijstandsuitkering | Wet die een minimuminkomen biedt aan wie niet in het eigen levensonderhoud kan voorzien.
+IOAW | IOAZ;IOW | Inkomensvoorzieningen op bijstandsniveau voor oudere werklozen en gewezen zelfstandigen.
+Toeslagenwet |  | Wet die een uitkering aanvult tot het sociaal minimum.
+UWV | Uitvoeringsinstituut Werknemersverzekeringen | Instantie die de werknemersverzekeringen uitvoert en arbeidsongeschiktheid beoordeelt.
+Sociale Verzekeringsbank | SVB | Instantie die de volksverzekeringen uitvoert, zoals AOW, Anw en kinderbijslag.
+Minimumloon | wettelijk minimumloon;sociaal minimum | Het wettelijk vastgestelde laagste loon, basis voor veel uitkeringsnormen.
+Kinderbijslag | AKW;Algemene Kinderbijslagwet | Bijdrage van de overheid in de kosten van kinderen tot achttien jaar.
+Wet langdurige zorg | Wlz | Volksverzekering voor zware, langdurige zorg, waarvoor een inkomens- en vermogensafhankelijke eigen bijdrage geldt.
+Zorgverzekeringswet | Zvw;zorgverzekering | Wet die iedere ingezetene verplicht een basiszorgverzekering af te sluiten.
+Wmo | Wet maatschappelijke ondersteuning | Wet op grond waarvan gemeenten ondersteuning bieden om zelfstandig te blijven wonen.
+Pensioen | pensioenen;oudedagsvoorziening | Inkomensvoorziening voor de oude dag, bij overlijden of arbeidsongeschiktheid, opgebouwd via werkgever, overheid of eigen middelen.
+Drie pijlers | eerste pijler;tweede pijler;derde pijler | Indeling van het pensioenstelsel in AOW, werknemerspensioen en individuele aanvullingen zoals lijfrente.
+Ouderdomspensioen |  | Levenslange pensioenuitkering vanaf de pensioendatum.
+Partnerpensioen | nabestaandenpensioen | Uitkering aan de partner na overlijden van de (gewezen) deelnemer.
+Wezenpensioen |  | Uitkering aan kinderen na overlijden van de deelnemer.
+Arbeidsongeschiktheidspensioen | premievrijstelling bij arbeidsongeschiktheid | Aanvulling op de wettelijke uitkering bij arbeidsongeschiktheid, vaak met premievrije voortzetting van de pensioenopbouw.
+Pensioenwet |  | Wet die de rechten van deelnemers en de verplichtingen van werkgevers en pensioenuitvoerders regelt.
+Wet toekomst pensioenen | Wtp;nieuwe pensioenstelsel;nieuwe pensioenregels | Wet die het pensioenstelsel omvormt naar premieregelingen met persoonlijke pensioenvermogens.
+Pensioenuitvoerder | pensioenfonds;pensioenfondsen;premiepensioeninstelling;PPI | Instelling die de pensioenregeling uitvoert: pensioenfonds, verzekeraar of premiepensioeninstelling.
+Pensioenregeling | pensioenovereenkomst;pensioentoezegging | De afspraken tussen werkgever en werknemer over pensioen.
+Premieovereenkomst | premieregeling;beschikbare premieregeling;solidaire premieregeling;flexibele premieregeling | Pensioenregeling waarbij de premie vaststaat en de hoogte van het pensioen afhangt van het beleggingsresultaat.
+Uitkeringsovereenkomst | middelloonregeling;eindloonregeling | Pensioenregeling waarbij de hoogte van de pensioenuitkering is toegezegd.
+Franchise | AOW-franchise | Deel van het salaris waarover geen pensioen wordt opgebouwd, omdat daarvoor AOW wordt ontvangen.
+Pensioengrondslag | pensioengevend salaris;pensioengevend loon | Het deel van het salaris waarover pensioen wordt opgebouwd: pensioengevend salaris minus franchise.
+Pensioenopbouw | opbouwpercentage | De jaarlijkse aangroei van pensioenaanspraken of pensioenvermogen.
+Aftoppingsgrens | pensioengevend loon boven;nettopensioen | Maximumsalaris waarover fiscaal gefaciliteerd pensioen kan worden opgebouwd; daarboven is nettopensioen mogelijk.
+Invaren |  | Het overbrengen van bestaande pensioenaanspraken naar het nieuwe pensioenstelsel.
+Waardeoverdracht |  | Het meenemen van opgebouwd pensioen naar de pensioenuitvoerder van een nieuwe werkgever.
+Uniform Pensioenoverzicht | UPO;pensioenoverzicht;mijnpensioenoverzicht | Jaarlijks overzicht van de opgebouwde en te bereiken pensioenaanspraken.
+Pensioentekort | pensioengat | Situatie waarin het verwachte pensioeninkomen lager is dan gewenst.
+Hoog-laagconstructie | variabele pensioenuitkering;bedrag ineens | Mogelijkheden om de hoogte van de pensioenuitkering in de tijd te variëren of een deel ineens op te nemen.
+Regeling voor vervroegde uittreding | RVU;VUT;prepensioen | Regeling waarmee werknemers eerder kunnen stoppen met werken.
+Levensverzekering | levensverzekeringen | Sommenverzekering waarbij de uitkering afhankelijk is van het leven of overlijden van de verzekerde.
+Overlijdensrisicoverzekering | ORV;overlijdensrisico | Verzekering die uitkeert als de verzekerde vóór de einddatum overlijdt.
+Gemengde verzekering |  | Levensverzekering die uitkeert bij leven op de einddatum én bij eerder overlijden.
+Verzekeringnemer |  | Degene die de verzekering sluit en de premie verschuldigd is.
+Verzekerde | verzekerde lijf | De persoon van wiens leven of gezondheid de uitkering afhankelijk is.
+Begunstigde | begunstiging;begunstigden | Degene die recht heeft op de uitkering van de verzekering.
+Premiesplitsing |  | Constructie waarbij een ander dan de verzekerde de premie betaalt, om erfbelasting over de uitkering te voorkomen.
+Kruislingse verzekering | kruislings | Constructie waarbij partners elk een verzekering op het leven van de ander sluiten.
+Verpanding van de polis | verpande polis;verpand aan de geldverstrekker | Het in pand geven van de rechten uit een verzekering aan de geldverstrekker als zekerheid.
+Onherroepelijke begunstiging | aanvaarding van de begunstiging | Begunstiging die door de begunstigde is aanvaard en niet meer zonder diens toestemming kan worden gewijzigd.
+Medische acceptatie | gezondheidsverklaring;medische waarborgen | Beoordeling van het gezondheidsrisico door de verzekeraar voordat de verzekering tot stand komt.
+Universal life | unit-linked;beleggingsverzekering;beleggingsverzekeringen | Levensverzekering waarbij de waarde afhangt van beleggingen en kosten en risicopremies aan de polis worden onttrokken.
+Premievrij maken | premievrijmaking;premievrije | Het stoppen met premiebetaling waarbij de verzekering met een lager verzekerd bedrag doorloopt.
+Uitvaartverzekering | begrafenispolissen | Verzekering die de kosten van de uitvaart dekt.
+Woonlastenverzekering | werkloosheidsverzekering;maandlastbeschermer | Verzekering die de woonlasten tijdelijk dekt bij arbeidsongeschiktheid of werkloosheid.
+Opstalverzekering | woonhuisverzekering;herbouwwaarde | Schadeverzekering voor de woning zelf, door geldverstrekkers verplicht gesteld.
+Verzekeraar | verzekeraars;verzekeringsmaatschappij | Instelling die tegen premie risico's overneemt.
+Direct ingaande lijfrente | DIL;uitkeringsfase | Lijfrente waarbij de uitkeringen direct na storting van de koopsom ingaan.
+Nabestaandenlijfrente | overbruggingslijfrente;tijdelijke oudedagslijfrente;oudedagslijfrente | Fiscaal toegestane lijfrentevormen voor nabestaanden en voor de oude dag.
+Inflatie |  | Algemene stijging van het prijspeil, waardoor de koopkracht van geld daalt.

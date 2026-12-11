@@ -1,0 +1,52 @@
+Wet op het financieel toezicht | Wft | Wet die het toezicht op de financiële sector regelt, waaronder vergunningen, vakbekwaamheid en gedragsregels.
+Autoriteit Financiële Markten | AFM | Toezichthouder op het gedrag van financiële ondernemingen en op de financiële markten.
+De Nederlandsche Bank | DNB | Toezichthouder op de financiële soliditeit van banken, verzekeraars en pensioenfondsen.
+Gedragstoezicht | prudentieel toezicht | Toezicht op de omgang met klanten (AFM) tegenover toezicht op de financiële gezondheid (DNB).
+Vergunning | vergunningplicht;Wft-vergunning | Toestemming van de AFM of DNB om financiële diensten te verlenen.
+Financieel dienstverlener | financiële dienstverlener;financieel dienstverleners;financiële onderneming | Aanbieder, adviseur of bemiddelaar van financiële producten.
+Adviseren | hypotheekadviseur | Het aanbevelen van een specifiek financieel product aan een bepaalde klant.
+Bemiddelen | bemiddelaar | Het als tussenpersoon tot stand brengen van een overeenkomst tussen klant en aanbieder.
+Vakbekwaamheid | Wft-diploma;permanente educatie | Wettelijke eis dat klantmedewerkers en adviseurs over actuele kennis en vaardigheden beschikken.
+Erkend Hypothecair Planner | hypothecair planner;hypothecair planners | Titel voor adviseurs die de Leergang Hypothecaire Planning hebben afgerond en zijn ingeschreven bij de NVHP.
+NVHP | Nederlandse Vereniging van Hypothecair Planners | Beroepsvereniging van Erkend Hypothecair Planners.
+Provisieverbod | directe beloning;advieskosten | Verbod voor adviseurs en bemiddelaars om bij complexe en impactvolle producten provisie van de aanbieder te ontvangen.
+Dienstverleningsdocument | DVD;dienstenwijzer;vergelijkingskaart | Document waarin de dienstverlener vooraf zijn dienstverlening en kosten beschrijft.
+Ken uw klant | klantinventarisatie;know your customer | De plicht om informatie in te winnen over de financiële positie, doelstellingen, kennis, ervaring en risicobereidheid van de klant.
+Klantprofiel | klantbeeld | De vastlegging van de relevante kenmerken, wensen en doelen van de klant.
+Passend advies |  | Advies dat aansluit bij de ingewonnen informatie over de klant.
+Adviesrapport | adviesdossier;dossiervorming;reconstrueerbaar | De schriftelijke onderbouwing van het advies, zodat dit achteraf te reconstrueren is.
+Klantbelang centraal | klantbelang | Uitgangspunt dat de dienstverlener het belang van de klant voorop stelt.
+Leidraad | Leidraad hypotheekadvies;Kwaliteit hypotheekadvies | Publicaties waarin de AFM toelicht wat zij onder goed hypotheekadvies verstaat.
+Productontwikkelingsproces | productontwikkeling;PARP | Verplichte procedure waarmee aanbieders borgen dat producten passen bij een afgebakende doelgroep.
+Essentiële-informatiedocument | Eid;ESIS;IPID | Gestandaardiseerde documenten met de kernkenmerken en kosten van een financieel product.
+MiFID II | MiFID;MiFIR | Europese regelgeving voor beleggingsdienstverlening en beleggersbescherming.
+Gedragscode Hypothecaire Financieringen | GHF | Zelfregulering van geldverstrekkers met normen voor verantwoorde kredietverstrekking.
+Overkreditering |  | Het verstrekken van meer krediet dan de consument verantwoord kan dragen.
+Kifid | Klachteninstituut Financiële Dienstverlening;klachtenprocedure | Onafhankelijk instituut voor de buitengerechtelijke behandeling van klachten over financiële dienstverlening.
+Beroepsaansprakelijkheidsverzekering | beroepsaansprakelijkheid;BAV | Verplichte verzekering van adviseurs tegen schadeclaims wegens beroepsfouten.
+Wwft | Wet ter voorkoming van witwassen en financieren van terrorisme | Wet die instellingen verplicht tot cliëntenonderzoek en het melden van ongebruikelijke transacties.
+Cliëntenonderzoek | klantonderzoek;identificatie en verificatie | Onderzoek naar de identiteit van de klant en de herkomst van middelen op grond van de Wwft.
+Ongebruikelijke transactie | ongebruikelijke transacties;FIU-Nederland;FIU | Transactie die op grond van objectieve of subjectieve indicatoren bij FIU-Nederland moet worden gemeld.
+Uiteindelijk belanghebbende | UBO | De natuurlijke persoon die uiteindelijk eigenaar is van of zeggenschap heeft over een organisatie.
+Politiek prominente persoon | PEP | Persoon met een prominente publieke functie, voor wie verscherpt cliëntenonderzoek geldt.
+Witwassen | terrorismefinanciering | Het verhullen van de criminele herkomst van geld.
+Fraude | hypotheekfraude;fraudepreventie | Opzettelijke misleiding om een onrechtmatig voordeel te behalen, bijvoorbeeld met valse inkomensgegevens.
+Integriteit | integere bedrijfsvoering | Eis dat de onderneming en haar beleidsbepalers zorgvuldig en betrouwbaar handelen.
+Algemene verordening gegevensbescherming | AVG;persoonsgegevens | Europese verordening die regels stelt aan het verwerken van persoonsgegevens.
+Autoriteit Persoonsgegevens |  | Toezichthouder op de naleving van de privacywetgeving.
+DORA | Digital Operational Resilience Act | Europese verordening over de digitale weerbaarheid van financiële ondernemingen.
+Kwetsbare klanten | kwetsbare klant;kwetsbaarheid | Klanten die door omstandigheden of beperkte financiële vaardigheden extra zorg van de adviseur vragen.
+Financiële planning | financieel plan;financiële planner | Het in samenhang in kaart brengen van inkomen, vermogen en doelen van de klant over zijn levensloop.
+Netto besteedbaar inkomen | besteedbaar inkomen;netto-inkomen | Het inkomen dat na belastingen en premies overblijft voor uitgaven.
+Inkomensterugval | inkomensdaling | Daling van het inkomen door bijvoorbeeld pensionering, overlijden, arbeidsongeschiktheid of werkloosheid.
+Scenarioanalyse | scenario's;risicoanalyse | Het doorrekenen van de gevolgen van gebeurtenissen voor de financiële positie van de klant.
+Bruto maandlast | netto maandlast;maandlasten;hypotheeklasten;woonlasten | De periodieke lasten van de lening vóór respectievelijk na belastingvoordeel.
+!Beheer | beheerfase;hypotheekbeheer | De dienstverlening tijdens de looptijd, waarbij wordt nagegaan of het advies nog passend is.
+Informatieplicht | actieve informatieplicht | De plicht om de klant tijdig, juist en begrijpelijk te informeren.
+Gespreksvaardigheden | adviesgesprek | De vaardigheden waarmee de adviseur informatie inwint, uitleg geeft en nagaat of de klant het advies begrijpt.
+Senioren | oudere klanten | Doelgroep met eigen vraagstukken, zoals aflossingsvrije leningen, overwaarde en zorg.
+Starters | koopstarters | Doelgroep die voor het eerst een woning koopt.
+Zzp'er | zelfstandige zonder personeel;zelfstandigen | Ondernemer zonder personeel, met eigen aandachtspunten voor inkomen, pensioen en arbeidsongeschiktheid.
+Jurisprudentie | Hoge Raad;rechtspraak | Het geheel van rechterlijke uitspraken dat richting geeft aan de uitleg van de wet.
+Burgerlijk Wetboek | BW | Wetboek met het burgerlijk recht, waaronder personen- en familierecht, erfrecht en vermogensrecht.
+Consument |  | Natuurlijke persoon die niet handelt in de uitoefening van beroep of bedrijf.

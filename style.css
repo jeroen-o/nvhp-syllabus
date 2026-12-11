@@ -840,6 +840,50 @@ a:hover { text-decoration: underline; }
   color: #747a8c;
 }
 
+/* ---------- woordenlijst ---------- */
+.sr-item-wl { background: #f1f6fb; }
+.sr-item-wl .sr-book { color: var(--nvhp-navy); }
+.wl-page { max-width: 1100px; margin: 0 auto; padding: 24px 24px 8px; }
+.wl-crumbs { font-size: .85rem; color: #5d6270; margin-bottom: 18px; }
+.wl-head h1, .wl-term h1 { color: var(--nvhp-navy); font-size: 2rem; line-height: 1.2; margin: 0 0 12px; overflow-wrap: break-word; }
+.wl-head p { max-width: 760px; color: #3d4350; margin: 0 0 18px; }
+.wl-az { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.wl-az a {
+  min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid #d5dce5; border-radius: 8px; font-weight: 700; color: var(--nvhp-navy);
+}
+.wl-az a:hover { background: var(--nvhp-navy); color: #fff; text-decoration: none; }
+.wl-letter { margin-top: 28px; scroll-margin-top: 190px; }
+.wl-letter h2 { color: var(--nvhp-red); font-size: 1.5rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #e3e8ee; }
+.wl-letter dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.wl-item { background: #fff; border: 1px solid #e3e8ee; border-radius: 10px; padding: 12px 14px; }
+.wl-item dt { font-weight: 700; margin-bottom: 4px; }
+.wl-item dt a { color: var(--nvhp-navy); }
+.wl-item dd { margin: 0; font-size: .88rem; color: #4a5060; line-height: 1.45; }
+.wl-term { background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 28px 32px; max-width: 860px; }
+.wl-kicker { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--nvhp-red); }
+.wl-def { font-size: 1.12rem; line-height: 1.55; color: #1f2733; margin: 0 0 8px; }
+.wl-block { margin-top: 26px; }
+.wl-block h2 { font-size: 1.1rem; color: var(--nvhp-navy); margin: 0 0 10px; }
+.wl-quote { margin: 0; padding: 14px 18px; background: #f6f8fb; border-left: 4px solid var(--nvhp-red); border-radius: 0 8px 8px 0; }
+.wl-quote p { margin: 0 0 8px; }
+.wl-quote footer { font-size: .85rem; color: #5d6270; }
+.wl-places { margin: 10px 0 0; padding-left: 1.4em; }
+.wl-places li { margin-bottom: 8px; }
+.wl-places a { font-weight: 600; }
+.wl-where { display: block; font-size: .82rem; color: #6a7080; }
+.wl-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.wl-chips a { display: inline-block; padding: 7px 13px; background: #f1f6fb; border: 1px solid #d5dce5; border-radius: 999px; font-size: .9rem; color: var(--nvhp-navy); }
+.wl-note { margin: 26px 0 0; font-size: .82rem; color: #6a7080; }
+.wl-prevnext { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #e3e8ee; font-size: .92rem; }
+@media (max-width: 680px) {
+  .wl-page { padding: 16px 12px 4px; }
+  .wl-term { padding: 20px 16px; }
+  .wl-head h1, .wl-term h1 { font-size: 1.55rem; }
+  .wl-letter dl { grid-template-columns: 1fr; }
+  .wl-letter { scroll-margin-top: 140px; }
+}
+
 /* ---------- herstelde figuren (schema's uit de gedrukte uitgave) ---------- */
 .fig {
   margin: 1.4em 0;

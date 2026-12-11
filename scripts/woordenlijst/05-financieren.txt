@@ -1,0 +1,80 @@
+Hypotheek | hypotheken;hypothecaire geldlening;hypothecaire lening;hypothecaire geldleningen | Geldlening waarbij een registergoed, meestal de woning, als onderpand dient.
+Geldverstrekker | geldverstrekkers;kredietverstrekker;aanbieder | Bank, verzekeraar of andere partij die de hypothecaire geldlening verstrekt.
+Geldnemer | geldlener;schuldenaar;kredietnemer | Degene die de lening aangaat en verplicht is tot terugbetaling.
+Annuïteitenhypotheek |  | Hypotheekvorm met een gelijkblijvende bruto maandlast die bestaat uit een dalend rentedeel en een stijgend aflossingsdeel.
+Lineaire hypotheek |  | Hypotheekvorm waarbij elke periode een vast bedrag wordt afgelost, zodat de maandlast daalt.
+Aflossingsvrije hypotheek |  | Hypotheekvorm waarbij tijdens de looptijd alleen rente wordt betaald en de schuld aan het einde in stand is.
+Spaarhypotheek | bankspaarhypotheek;spaarverzekering | Hypotheekvorm waarbij niet wordt afgelost maar in een verzekering of op een rekening wordt gespaard tegen de hypotheekrente.
+Beleggingshypotheek | effectenhypotheek;beleggingsrekening | Hypotheekvorm waarbij vermogen voor aflossing wordt opgebouwd door te beleggen.
+Levenhypotheek | leven-hypotheek | Hypotheekvorm waarbij de schuld wordt afgelost met de uitkering van een gemengde levensverzekering.
+Hybride hypotheek |  | Hypotheekvorm waarbij tussen sparen en beleggen kan worden gewisseld.
+Krediethypotheek met doorlopend krediet | doorlopend krediet;opnamehypotheek | Lening waarbij binnen een limiet naar behoefte kan worden opgenomen en afgelost.
+Overbruggingskrediet | overbruggingshypotheek;overbruggingslening | Tijdelijke lening waarmee de overwaarde van de nog te verkopen woning wordt voorgefinancierd.
+Tweede hypotheek | onderhandse opname;verhoging van de hypotheek | Aanvullende lening op een woning waarop al een hypotheek rust.
+Oversluiten | oversluiting | Het vervangen van de bestaande hypotheek door een nieuwe, bij dezelfde of een andere geldverstrekker.
+Rentevaste periode | rentevastperiode;rentevasteperiode;rentevast | Periode waarin het rentepercentage van de lening niet wijzigt.
+Variabele rente |  | Rente die tussentijds kan wijzigen met de marktrente.
+Renteopslag | risico-opslag;tariefklasse;risicoklasse | Opslag op de rente afhankelijk van de verhouding tussen lening en woningwaarde.
+Offerte | bindend aanbod;renteaanbod;hypotheekofferte | Het aanbod van de geldverstrekker met de voorwaarden van de lening; het bindend aanbod heeft een wettelijke bedenktijd.
+Vervroegd aflossen | extra aflossen;boetevrij aflossen;vervroegde aflossing | Het eerder dan afgesproken terugbetalen van (een deel van) de lening.
+Looptijd |  | De periode waarvoor de lening is aangegaan.
+Hoofdsom |  | Het oorspronkelijk geleende bedrag.
+Onderpand | verbonden goed;zekerheidsobject | Het goed waarop het hypotheekrecht rust en waarop de geldverstrekker zich kan verhalen.
+Marktwaarde | onderhandse verkoopwaarde;vrije verkoopwaarde | Het geschatte bedrag waarvoor de woning op de waardepeildatum tussen bereidwillige partijen zou worden verkocht.
+Executiewaarde |  | De geschatte opbrengst van de woning bij gedwongen verkoop.
+Taxatierapport | taxateur;gevalideerd taxatierapport | Rapport waarin een taxateur de waarde van de woning onderbouwt.
+Loan-to-value | LTV;loan to value | Verhouding tussen de hoogte van de lening en de waarde van de woning.
+Loan-to-income | LTI;loan to income | Verhouding tussen de hoogte van de lening en het inkomen.
+Leencapaciteit | maximale hypotheek;maximale lening;maximale leencapaciteit | Het bedrag dat iemand op basis van inkomen en lasten verantwoord kan lenen.
+Financieringslastpercentage | financieringslastpercentages;woonquote;financieringslastenpercentage | Het deel van het bruto-inkomen dat volgens de normen aan hypotheeklasten mag worden besteed.
+Tijdelijke regeling hypothecair krediet | Trhk;leennormen;hypotheeknormen | Ministeriële regeling met de inkomens- en LTV-normen voor hypothecair krediet.
+Nibud | Nationaal Instituut voor Budgetvoorlichting | Instituut dat jaarlijks adviseert over de financieringslastpercentages.
+Toetsrente |  | De rente waarmee de maximale lening wordt berekend bij een rentevaste periode korter dan tien jaar.
+Explain | comply or explain | Gemotiveerde en gedocumenteerde afwijking van de standaardnormen in een individueel geval.
+Nationale Hypotheek Garantie | NHG;Waarborgfonds Eigen Woningen;WEW | Borgstelling waarbij het Waarborgfonds garant staat voor de restschuld na gedwongen verkoop, onder voorwaarden.
+Borgtochtprovisie |  | Eenmalige vergoeding die de geldnemer voor de NHG betaalt.
+Kostengrens | NHG-grens;NHG-kostengrens | De maximale koopsom of lening waarvoor NHG mogelijk is.
+Bureau Krediet Registratie | BKR;BKR-registratie;BKR-toetsing | Stichting die kredieten en betalingsachterstanden van consumenten registreert.
+Consumptief krediet | persoonlijke lening;consumptieve kredieten | Krediet voor consumptieve doeleinden, zonder hypothecaire zekerheid.
+Studieschuld | studielening;DUO | Schuld bij DUO uit studiefinanciering, die meetelt bij het bepalen van de maximale hypotheek.
+Private lease | financial lease;operational lease;leaseverplichting | Leasevormen waarvan de verplichting meeweegt in de beoordeling van de leencapaciteit.
+Inkomensverklaring ondernemer | inkomensbepaling zelfstandige;IKV | Verklaring van een rekenexpert met het toetsinkomen van een ondernemer.
+Perspectiefverklaring | arbeidsmarktscan;intentieverklaring | Verklaringen waarmee flexwerkers of werknemers met een tijdelijk contract hun inkomensperspectief aantonen.
+Werkgeversverklaring | UWV-verzekeringsbericht;inkomensbepaling loondienst;IBL | Documenten waarmee het inkomen uit loondienst voor de hypotheekaanvraag wordt vastgesteld.
+Starterslening | SVn;Stimuleringsfonds Volkshuisvesting | Aanvullende lening van gemeente of provincie voor starters, via SVn.
+Familiehypotheek | familielening;familiebank | Lening voor de eigen woning die door familie wordt verstrekt, vaak in combinatie met schenkingen.
+Verzilverlening | opeethypotheek;omkeerhypotheek;verzilveren | Producten waarmee de overwaarde van de woning wordt opgenomen zonder te verhuizen.
+Overwaarde |  | Het positieve verschil tussen de waarde van de woning en de hypotheekschuld.
+Energielabel | energie-index;EPC | Aanduiding van de energiezuinigheid van een woning, van belang voor leenruimte en waarde.
+Energiebesparende voorzieningen | energiebesparende maatregelen;verduurzaming;verduurzamen | Maatregelen zoals isolatie, zonnepanelen en warmtepompen, waarvoor extra leenruimte bestaat.
+Energiebespaarbudget | EBB;energiebespaarlening;Warmtefonds | Financieringsmogelijkheden voor het verduurzamen van de woning.
+Nul-op-de-meterwoning | NOM;energieneutraal | Woning die evenveel energie opwekt als zij verbruikt.
+Nieuwbouw | nieuwbouwwoning;meerwerk | Nieuw te bouwen woning, met eigen aandachtspunten zoals bouwtermijnen, meerwerk en bouwrente.
+Collectief particulier opdrachtgeverschap | CPO;zelfbouw | Bouwvorm waarbij particulieren zelf of gezamenlijk opdrachtgever zijn.
+Recreatiewoning | tweede woning;vakantiewoning | Woning die niet als hoofdverblijf dient en fiscaal in box 3 valt.
+Woonboot | woonwagen;tiny house | Bijzondere woonvormen waarvoor afwijkende financieringsvoorwaarden gelden.
+Mantelzorgwoning | aanleunwoning;kangoeroewoning | Woonvormen waarbij zorgverlener en zorgontvanger dicht bij elkaar wonen.
+Betalingsachterstand | betalingsachterstanden;betalingsproblemen;bijzonder beheer | Situatie waarin de geldnemer zijn verplichtingen niet tijdig nakomt en de geldverstrekker intensief beheer inzet.
+Schuldsanering | Wsnp;wettelijke schuldsanering;faillissement | Wettelijke regeling waarmee natuurlijke personen na een saneringsperiode van hun schulden kunnen worden bevrijd.
+Beleggen |  | Het inzetten van vermogen met het doel rendement te behalen, met het risico van waardeverlies.
+Aandelen | aandeelhouder;aandeelhouders | Bewijzen van deelname in het kapitaal van een vennootschap.
+Obligaties | obligatie;staatsobligaties | Verhandelbare schuldbewijzen met een vaste of variabele rente.
+Beleggingsfonds | beleggingsfondsen;beleggingsinstelling;indexfonds;ETF | Fonds dat geld van beleggers bijeenbrengt en collectief belegt.
+Vastgoed | vastgoedfondsen | Beleggingscategorie die bestaat uit onroerende zaken of deelnemingen daarin.
+Opties | derivaten;futures | Afgeleide financiële instrumenten waarvan de waarde afhangt van een onderliggende waarde.
+Assetallocatie | assetmix;strategische assetallocatie;beleggingsmix | De verdeling van het vermogen over beleggingscategorieën.
+Spreiding | diversificatie;risicospreiding | Het verdelen van beleggingen om het risico te verminderen.
+Rendement | verwacht rendement | De opbrengst van een belegging, uitgedrukt als percentage van het belegde vermogen.
+Beleggingsrisico | koersrisico;renterisico;valutarisico;debiteurenrisico | De kans dat het werkelijke rendement afwijkt van het verwachte rendement.
+Standaarddeviatie | volatiliteit | Statistische maat voor de beweeglijkheid van rendementen en daarmee voor het risico.
+Portefeuilletheorie | Markowitz;efficiënte portefeuille;correlatie | Theorie dat door spreiding het risico van een portefeuille lager kan zijn dan dat van de afzonderlijke beleggingen.
+Beleggingshorizon |  | De periode waarin het belegde vermogen kan worden gemist.
+Risicoprofiel | risicobereidheid;risicohouding;risicotolerantie | De mate waarin een klant risico kan en wil dragen.
+Top-down-benadering | bottom-up-benadering;top-down;bottom-up | Twee methoden om een portefeuille samen te stellen: vanuit de assetmix naar individuele titels of omgekeerd.
+Vermogensbeheer | beleggingsadvies;execution only | Vormen van beleggingsdienstverlening, van volledig uit handen geven tot zelf beleggen zonder advies.
+Intrinsieke waarde |  | De waarde van de bezittingen minus de schulden per aandeel of participatie.
+Samengestelde interest | rente op rente;samengestelde rente;enkelvoudige rente | Rente die wordt berekend over de hoofdsom en over eerder bijgeschreven rente.
+Contante waarde | eindwaarde;netto contante waarde | De huidige waarde van een toekomstig bedrag bij een bepaalde rekenrente.
+Spaarrekening | deposito | Rekening waarop geld tegen rente wordt aangehouden.
+Depositogarantiestelsel | DGS | Regeling die tegoeden bij een bank tot een maximum per rekeninghouder garandeert.
+Cryptovaluta | crypto's | Digitale valuta met sterk schommelende waarde, fiscaal belast in box 3.

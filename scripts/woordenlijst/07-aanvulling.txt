@@ -1,0 +1,40 @@
+Consumptief Besteedbaar Inkomen | CBI | Het inkomen dat overblijft voor dagelijkse uitgaven nadat alle vaste lasten zijn betaald; gebruikt bij budgetteren.
+Netto Besteedbaar Inkomen (NBI) | NBI | Het netto-inkomen na belastingen en premies, als uitgangspunt voor het budget van de klant.
+Budgetteren |  | Het in kaart brengen van inkomsten en uitgaven om te bepalen welke lasten de klant kan dragen.
+Aflossingsstand |  | Het bij verkoop van de woning vastgelegde restant van een eigenwoningschuld met aflossingseis, dat de resterende aflossingstermijn voor een volgende schuld bepaalt.
+Aanhorigheid | aanhorigheden | Bijgebouw of grond die bij de woning hoort, daaraan dienstbaar is en daarbij in gebruik is; valt fiscaal onder de eigen woning.
+Kraakwacht | kraakwachtuitzondering | Tijdelijke bewoner die leegstand voorkomt; fiscaal geldt een uitzondering waardoor de woning eigen woning kan blijven.
+Bodemwaarde |  | Ondergrens voor de fiscale afschrijving op een gebouw, afgeleid van de WOZ-waarde.
+Afschrijving | afschrijvingen | Het boekhoudkundig verwerken van de waardevermindering van een bedrijfsmiddel over zijn gebruiksduur.
+Verliesverrekening | verlies uit werk en woning;verrekenbare verliezen | Het verrekenen van een fiscaal verlies met positieve inkomens uit andere jaren.
+Huwelijksgemeenschap | gemeenschapsvermogen;ontbinding van de gemeenschap | Het gezamenlijke vermogen van echtgenoten die in gemeenschap van goederen zijn gehuwd.
+Basisregistratie Personen | BRP | Gemeentelijke registratie van persoonsgegevens en woonadressen; van belang voor onder meer het fiscale partnerbegrip.
+Schuldeiser | schuldeisers | Degene die recht heeft op een prestatie van de schuldenaar, zoals terugbetaling van een lening.
+Kostendelersnorm |  | Regel dat een bijstandsuitkering lager is naarmate er meer volwassenen in de woning wonen.
+Geruisloze inbreng | geruisloze terugkeer;doorschuifregeling | Faciliteiten waarmee een onderneming zonder directe belastingheffing wordt ingebracht in een bv of overgedragen.
+Holding | holdingstructuur;werkmaatschappij | Vennootschap die aandelen houdt in een of meer werkmaatschappijen.
+Rekening-courant | rekening-courantschuld;rekening-courantkrediet | Doorlopende verrekenpost tussen twee partijen, zoals tussen de dga en zijn bv, of een zakelijk krediet bij de bank.
+Bijtelling | auto van de zaak | Bedrag dat bij het inkomen wordt geteld voor het privégebruik van een auto van de zaak.
+Ontslagvergoeding | transitievergoeding | Vergoeding die een werknemer bij ontslag van de werkgever ontvangt.
+Nettolijfrente |  | Lijfrente uit netto-inkomen voor het inkomen boven de aftoppingsgrens, vrijgesteld in box 3.
+Wettelijke rente |  | De wettelijk vastgestelde rente die verschuldigd is bij te late betaling van een geldsom.
+Huurtoeslag |  | Bijdrage van de overheid in de huurlasten, afhankelijk van inkomen, vermogen en huurprijs.
+Huurprijs | kale huur;servicekosten | De vergoeding die de huurder voor het gebruik van de woning betaalt.
+Leegstandwet |  | Wet die tijdelijke verhuur van een te koop staande woning mogelijk maakt met beperkte huurbescherming.
+Zelfbewoningsplicht | opkoopbescherming | Verplichting voor de koper om de woning zelf te bewonen en niet te verhuren.
+Anti-speculatiebeding |  | Beding dat de koper beperkt in het met winst doorverkopen van de woning binnen een bepaalde periode.
+Bestemmingsplan | omgevingsvergunning;omgevingsplan | Gemeentelijke regels over wat op een locatie mag worden gebouwd en hoe grond en gebouwen mogen worden gebruikt.
+Fundering | funderingsherstel | De constructie waarop de woning rust; gebreken daaraan zijn van grote invloed op waarde en financierbaarheid.
+Afgezonderd particulier vermogen | APV | Vermogen dat in een doelvermogen zoals een trust is ondergebracht en fiscaal aan de inbrenger wordt toegerekend.
+PAWW | Private Aanvulling WW en WGA | Private regeling die de duur van de WW- en loongerelateerde WGA-uitkering aanvult.
+Erfdeel | erfdelen | Het aandeel dat een erfgenaam in de nalatenschap heeft.
+Partnerbegrip |  | De wettelijke omschrijving van wie als partner geldt, met verschillen tussen de inkomstenbelasting, de Successiewet en de toeslagen.
+Lijfrenteclausule |  | Clausule in een polis waardoor de verzekering fiscaal als lijfrente kwalificeert.
+Fiscale beleggingsinstelling | FBI;VBI;vrijgestelde beleggingsinstelling | Beleggingsinstellingen met een bijzonder regime in de vennootschapsbelasting.
+Deelnemingsvrijstelling |  | Vrijstelling in de vennootschapsbelasting voor voordelen uit een deelneming, om dubbele heffing te voorkomen.
+Fiscale eenheid |  | Regime waarbij moeder- en dochtervennootschap voor de vennootschapsbelasting als één belastingplichtige worden behandeld.
+Meewerkaftrek |  | Aftrekpost voor de ondernemer wiens partner onbetaald in de onderneming meewerkt.
+Loongerelateerde uitkering (LGU) | LGU;LAU;VVU | De eerste fase van de WGA-uitkering, gevolgd door een loonaanvullings- of vervolguitkering.
+Stichting Waarborgfonds Eigen Woningen | SWEW | De stichting die de Nationale Hypotheek Garantie uitvoert.
+Legitimaire massa |  | De rekengrootheid waarover de legitieme portie wordt berekend: nalatenschap plus bepaalde giften, minus schulden.
+Hypotheekrenteaftrek afbouw | afbouw van de hypotheekrenteaftrek;aftrektarief | De geleidelijke verlaging van het tarief waartegen eigenwoningrente aftrekbaar is.

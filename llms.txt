@@ -21,6 +21,9 @@
 
 ## Overig
 
+- [Woordenlijst Hypothecair Planner](https://nvhp-syllabus.nl/woordenlijst.html): 500 begrippen A–Z (hypotheken, fiscaliteit,
+  erfrecht, pensioen, Wft) met per begrip een toelichting en vindplaatsen in de syllabus;
+  elk begrip heeft een eigen pagina onder https://nvhp-syllabus.nl/woordenlijst/.
 - [Bijlagen](https://nvhp-syllabus.nl/bijlagen.html): officiële NVHP-referentiedocumenten (NHG-normen,
   leennormen, Nibud-advies, gedragscode, AVG-materiaal, SVn-productvoorwaarden).
 - [Opleiding Hypothecair Planner](https://nvhp-syllabus.nl/opleiding.html): wat de Leergang Hypothecaire
