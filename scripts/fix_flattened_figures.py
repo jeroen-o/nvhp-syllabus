@@ -22,6 +22,40 @@ def flow(label, direction, caption):
 
 FIXES = {
     "boek1.html": [(
+        p("In een schema: relatieve rechten",
+          "vermogensrechten                                      op eigendom",
+          "absolute rechten",
+          "op ideeën: • octrooirecht • merkenrecht • auteursrecht • recht op handelsnaam",
+          "op goederen: • op alle goederen: - pand - hypotheek - vruchtgebruik • alleen op zaken: - erfpacht - erfdienstbaarheid - opstal - appartementsrecht"),
+        '''<p>In een schema:</p>
+<figure class="fig fig-tree">
+  <figcaption>Onderverdeling van de vermogensrechten</figcaption>
+  <ul>
+    <li><span>vermogensrechten</span>
+      <ul>
+        <li><span>relatieve rechten</span></li>
+        <li><span>absolute rechten</span>
+          <ul>
+            <li><span>op eigendom</span></li>
+            <li><span>op ideeën</span>
+              <ul><li><span>octrooirecht</span></li><li><span>merkenrecht</span></li><li><span>auteursrecht</span></li><li><span>recht op handelsnaam</span></li></ul>
+            </li>
+            <li><span>op goederen</span>
+              <ul>
+                <li><span>op alle goederen</span>
+                  <ul><li><span>pand</span></li><li><span>hypotheek</span></li><li><span>vruchtgebruik</span></li></ul>
+                </li>
+                <li><span>alleen op zaken</span>
+                  <ul><li><span>erfpacht</span></li><li><span>erfdienstbaarheid</span></li><li><span>opstal</span></li><li><span>appartementsrecht</span></li></ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</figure>'''), (
         p("roerend", "zaken", "onroerend", "goederen", "relatief",
           "(vermogens) vermogen                                 rechten", "absoluut", "schulden"),
         '''<figure class="fig fig-tree">

@@ -641,6 +641,12 @@ a:hover { text-decoration: underline; }
   overflow-wrap: break-word;
 }
 
+.content ul.list { margin: -4px 0 14px; padding-left: 1.35em; font-size: .97rem; }
+.content ul.list li { margin: 0 0 6px; padding-left: .15em; overflow-wrap: break-word; }
+.content ul.list li::marker { color: var(--nvhp-red); }
+.content ul.list ul { margin: 6px 0 2px; padding-left: 1.3em; list-style: "–  "; }
+.content ul.list ul li { margin-bottom: 3px; }
+
 /* ---------- index / home ---------- */
 .hero {
   background: linear-gradient(135deg, var(--nvhp-navy), #1c2238);

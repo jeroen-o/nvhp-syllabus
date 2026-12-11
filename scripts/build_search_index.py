@@ -25,7 +25,7 @@ HEADING_RE = re.compile(
     r'|<h3 id="([^"]+)">(.*?)</h3>'
     r'|<h4 id="([^"]+)">(.*?)</h4>'
 )
-PARA_RE = re.compile(r"<p>(.*?)</p>")
+PARA_RE = re.compile(r"<(?:p|li)>([^<]*(?:<(?!/?(?:p|li|ul)\b)[^<]*)*)")  # alinea's en lijstpunten
 TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -60,6 +60,7 @@ def build_index():
             section_html = body[start:end]
             paras = [strip_tags(p) for p in PARA_RE.findall(section_html)]
             text = " ".join(p for p in paras if p)
+            text = re.sub(r"\s+", " ", text)
 
             entries.append({
                 "b": book["num"],
