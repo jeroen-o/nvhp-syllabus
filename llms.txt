@@ -1,6 +1,6 @@
 # NVHP Syllabus — Leergang Hypothecaire Planning
 
-> Digitale, doorzoekbare uitgave van de vier officiële NVHP-leerboeken (editie 2025) voor
+> Digitale, doorzoekbare uitgave van de vier officiële NVHP-leerboeken (editie 2026) voor
 > de opleiding tot Erkend Hypothecair Planner (EHP), uitgegeven door en gepubliceerd met
 > toestemming van de Nederlandse Vereniging van Hypothecair Planners (NVHP).
 
@@ -33,12 +33,12 @@
 - [Masterclasses](https://nvhp-syllabus.nl/masterclasses.html): actueel overzicht van NVHP-Masterclasses
   (permanente educatie voor Erkend Hypothecair Planners), met omschrijving, PE-punten en
   prijs per masterclass; dagelijks automatisch gecontroleerd op mc.hypothecairplanner.nl.
-- [Wijzigingenlog](https://nvhp-syllabus.nl/wijzigingen.html): transparant overzicht van kerncijfers die
-  zijn bijgewerkt naar 2026 t.o.v. de gedrukte editie 2025, met bron per wijziging.
+- [Wijzigingenlog](https://nvhp-syllabus.nl/wijzigingen.html): overzicht van wat er
+  op deze website zijn gewijzigd t.o.v. de NVHP-syllabus editie 2026, met bron per wijziging.
 
 ## Over deze uitgave
 
 Uitgegeven door de Nederlandse Vereniging van Hypothecair Planners (NVHP),
 https://www.hypothecairplanner.nl. Bedoeld voor eigen studiegebruik binnen de Leergang
 Hypothecaire Planning. Dit is niet de live, door de NVHP gecontroleerde examenstof —
-zie het wijzigingenlog voor wat na publicatie is bijgewerkt en wat niet.
+zie het wijzigingenlog voor wat op deze website is gewijzigd ten opzichte van editie 2026.

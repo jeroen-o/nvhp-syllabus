@@ -17,14 +17,13 @@ MARKER = "footer-main"
 PAGES = ["index.html", "boek1.html", "boek2.html", "boek3.html", "boek4.html", "bijlagen.html", "wijzigingen.html"]
 
 LEGAL = (
-    "© Nederlandse Vereniging van Hypothecair Planners (NVHP), april 2025. Artikelnummers "
-    "NVHP-SYLL202503/1 t/m /4. Niets uit deze syllabus mag zonder voorafgaande schriftelijke "
+    "© Nederlandse Vereniging van Hypothecair Planners (NVHP), april 2026. Artikelnummers "
+    "NVHP-SYLL202603/1 t/m /4. Niets uit deze syllabus mag zonder voorafgaande schriftelijke "
     "toestemming van de NVHP worden verveelvoudigd of openbaar gemaakt door middel van druk, "
     "fotokopie, microfilm of op welke andere wijze dan ook; deze digitale uitgave wordt "
     "verspreid met toestemming van de NVHP, uitsluitend voor eigen studiegebruik binnen de "
-    "Leergang Hypothecaire Planning. Een afgebakende set veelgebruikte kerncijfers is na "
-    "publicatie, buiten de NVHP om, bijgewerkt naar 2026 — zie het "
-    '<a href="wijzigingen.html">wijzigingenlog</a> voor wat wel en niet is aangepast, met bronnen.'
+    "Leergang Hypothecaire Planning. Deze website toont de tekst van editie 2026 — zie het "
+    '<a href="wijzigingen.html">wijzigingenlog</a> voor wat er op deze website ten opzichte daarvan is gewijzigd.'
 )
 
 
@@ -33,7 +32,7 @@ def footer_html():
   <div class="footer-main">
     <div class="footer-brand-col">
       <a class="brand" href="index.html">NVHP · Leergang Hypothecaire Planning</a>
-      <p>Digitale, doorzoekbare uitgave van de vier NVHP-leerboeken (editie 2025) voor de opleiding tot Erkend Hypothecair Planner, met transparant wijzigingenlog en alle officiële bijlagen.</p>
+      <p>Digitale, doorzoekbare uitgave van de vier NVHP-leerboeken (editie 2026) voor de opleiding tot Erkend Hypothecair Planner, met transparant wijzigingenlog en alle officiële bijlagen.</p>
       <div class="footer-social">
         <a href="https://www.hypothecairplanner.nl" target="_blank" rel="noopener" aria-label="NVHP website" title="hypothecairplanner.nl">W</a>
         <a href="https://mc.hypothecairplanner.nl/" target="_blank" rel="noopener" aria-label="NVHP Masterclasses" title="Masterclasses">M</a>
@@ -75,7 +74,7 @@ def footer_html():
   <p class="footer-legal">{LEGAL}</p>
   <div class="footer-bottom">
     <div class="footer-bottom-inner">
-      <span>&copy; NVHP 2025 &middot; Leergang Hypothecaire Planning</span>
+      <span>&copy; NVHP 2026 &middot; Leergang Hypothecaire Planning</span>
       <span><a href="https://www.hypothecairplanner.nl" target="_blank" rel="noopener">hypothecairplanner.nl</a> &middot; <a href="mailto:info@hypothecairplanner.nl">info@hypothecairplanner.nl</a></span>
     </div>
   </div>

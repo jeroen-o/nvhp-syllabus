@@ -61,12 +61,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nvhp-syllabus.nl/woordenlijst/180-dagenregel.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://nvhp-syllabus.nl/woordenlijst/aanbod-en-aanvaarding.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -128,12 +122,6 @@
   </url>
   <url>
     <loc>https://nvhp-syllabus.nl/woordenlijst/afgezonderd-particulier-vermogen.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nvhp-syllabus.nl/woordenlijst/afkoop-alimentatie.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -338,12 +326,6 @@
   </url>
   <url>
     <loc>https://nvhp-syllabus.nl/woordenlijst/begunstigde.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nvhp-syllabus.nl/woordenlijst/beheer.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -704,12 +686,6 @@
   </url>
   <url>
     <loc>https://nvhp-syllabus.nl/woordenlijst/cooperatieve-flatexploitatievereniging.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nvhp-syllabus.nl/woordenlijst/cryptovaluta.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -1327,12 +1303,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://nvhp-syllabus.nl/woordenlijst/hybride-hypotheek.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://nvhp-syllabus.nl/woordenlijst/hypotheek.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1867,12 +1837,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://nvhp-syllabus.nl/woordenlijst/medische-acceptatie.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://nvhp-syllabus.nl/woordenlijst/meefinancieren.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -2060,18 +2024,6 @@
   </url>
   <url>
     <loc>https://nvhp-syllabus.nl/woordenlijst/ongebruikelijke-transactie.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nvhp-syllabus.nl/woordenlijst/onherroepelijke-begunstiging.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nvhp-syllabus.nl/woordenlijst/onrechtmatige-daad.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -2455,12 +2407,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://nvhp-syllabus.nl/woordenlijst/productontwikkelingsproces.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://nvhp-syllabus.nl/woordenlijst/progressief-tarief.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -2635,6 +2581,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://nvhp-syllabus.nl/woordenlijst/royement.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://nvhp-syllabus.nl/woordenlijst/saldolijfrente.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -2762,12 +2714,6 @@
   </url>
   <url>
     <loc>https://nvhp-syllabus.nl/woordenlijst/stakingswinst.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nvhp-syllabus.nl/woordenlijst/stamrecht.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

@@ -20,6 +20,14 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Bron-PDF's: standaard bron/ in de repository; met SYLLABUS_BRON een map buiten de repository
+BRON = os.environ.get("SYLLABUS_BRON")
+
+
+def bron(rel):
+    return os.path.join(BRON, os.path.basename(rel)) if BRON else os.path.join(ROOT, rel)
+
+
 CACHE = os.path.join(ROOT, "scripts", ".cache")
 FIG_DIR = os.path.join(ROOT, "figuren")
 BOOKS = {
@@ -43,12 +51,13 @@ def key(s):
 
 
 def load_pages(num):
-    path = os.path.join(CACHE, f"words{num}.json")
+    # cache hoort bij precies deze PDF (grootte in de naam), zodat een nieuwe editie niet de oude posities gebruikt
+    path = os.path.join(CACHE, f"words{num}-{os.path.getsize(bron(BOOKS[num]))}.json")
     if os.path.exists(path):
         return json.load(open(path))
     import pdfplumber
     pages = []
-    with pdfplumber.open(os.path.join(ROOT, BOOKS[num])) as pdf:
+    with pdfplumber.open(bron(BOOKS[num])) as pdf:
         for pg in pdf.pages:
             W, H = pg.width, pg.height
             words = [w for w in pg.extract_words(x_tolerance=1.5, y_tolerance=2)
@@ -261,7 +270,9 @@ def figure_box(page, lines):
     top, bottom = min(l["top"] for l in lines), max(l["bottom"] for l in lines)
     H, W = page["H"], page["W"]
     objs = [[o[0], max(o[1], 40), o[2], min(o[3], H - 62)] for o in page["draw"] + page["img"]
-            if o[3] > 40 and o[1] < H - 62]
+            if o[3] > 40 and o[1] < H - 62
+            # paginavullende achtergrondvlakken (web-editie) zijn geen onderdeel van een figuur
+            and not (o[3] - o[1] > 0.6 * H and o[2] - o[0] > 0.8 * W)]
     body = max((l["w"][-1][1] - l["w"][0][0] for l in page["lines"]), default=0)
     labels = [(l["w"][0][0], l["top"], l["w"][-1][1], l["bottom"]) for l in page["lines"]
               if l["w"][-1][1] - l["w"][0][0] < 0.6 * body and 40 < l["top"] < H - 62]
@@ -288,7 +299,7 @@ def crop(num, pno, box, name):
     x, y, w, h = (int(box[0] * s), int(box[1] * s), int((box[2] - box[0]) * s), int((box[3] - box[1]) * s))
     base = os.path.join(FIG_DIR, name)
     subprocess.run(["pdftoppm", "-r", str(DPI), "-f", str(pno + 1), "-l", str(pno + 1), "-x", str(x), "-y", str(y),
-                    "-W", str(w), "-H", str(h), "-png", "-singlefile", os.path.join(ROOT, BOOKS[num]), base],
+                    "-W", str(w), "-H", str(h), "-png", "-singlefile", bron(BOOKS[num]), base],
                    check=True, capture_output=True)
     return w, h
 

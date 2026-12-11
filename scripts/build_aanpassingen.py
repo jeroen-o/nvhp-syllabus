@@ -75,6 +75,8 @@ def clean(item):
     out["zekerheid"] = out["zekerheid"].lower() if out["zekerheid"].lower() in ("hoog", "middel", "laag") else "laag"
     for k in ("status", "nieuwe_tekst", "notitie", "besluit_datum", "gepubliceerd_op"):
         out[k] = item.get(k, "")
+    out["editie"] = item.get("editie", "")
+    out["pagina_nieuw"] = item.get("pagina_nieuw", 0)
     out["status"] = out["status"] if out["status"] in STATUSES else "open"
     out["id"] = item.get("id") or hashlib.sha1(f'{out["boek"]}|{out["pagina"]}|{out["citaat"][:80]}'.encode("utf-8")).hexdigest()[:10]
     return out
@@ -126,6 +128,48 @@ def publish(data):
         print("  overgeslagen:", line)
 
 
+def hertoets(data):
+    """Na een nieuwe editie: staat het citaat van elke bevinding nog letterlijk in de boeken?
+
+    Zet per bevinding editie ("ja"/"nee"), het anker van de paragraaf in de nieuwe tekst en,
+    als SYLLABUS_SRC de tekstbestanden per pagina bevat, het paginanummer in de nieuwe editie.
+    """
+    def norm(t):
+        return re.sub(r"\s+", "", html.unescape(t).replace("\u00ad", ""))
+
+    src = os.environ.get("SYLLABUS_SRC")
+    found = 0
+    for num in BOOKS:
+        page = open(os.path.join(ROOT, f"boek{num}.html"), encoding="utf-8").read()
+        a = page.index('<main class="content">'); b = page.index("</main>", a)
+        text, marks, pos = [], [], 0
+        for m in re.finditer(r'<(h[2-4])[^>]*id="([^"]+)"[^>]*>|<[^>]+>|[^<]+', page[a:b]):
+            if m.group(2):
+                marks.append((pos, m.group(2)))
+            elif not m.group(0).startswith("<"):
+                t = norm(m.group(0)); text.append(t); pos += len(t)
+        text = "".join(text)
+        pages, starts = "", []
+        if src and os.path.exists(os.path.join(src, f"boek{num}.txt")):
+            for pg in open(os.path.join(src, f"boek{num}.txt"), encoding="utf-8").read().split("\x0c"):
+                starts.append(len(pages)); pages += norm(re.sub(r"-\n\s*", "", pg))
+        for item in data["items"]:
+            if item["boek"] != num or item["status"] == "gepubliceerd":
+                continue
+            k = norm(item["citaat"])
+            at = text.find(k) if len(k) >= 12 else -1
+            if at < 0:
+                item["editie"], item["pagina_nieuw"] = "nee", 0
+                continue
+            found += 1
+            item["editie"] = "ja"
+            item["anker"] = next((mid for p0, mid in reversed(marks) if p0 <= at), item["anker"])
+            at2 = pages.find(k) if pages else -1
+            item["pagina_nieuw"] = (max(i for i, s0 in enumerate(starts) if s0 <= at2) + 1) if at2 >= 0 else 0
+    data["editie_label"] = "2026"
+    print(f"hertoets: {found} van {len(data['items'])} citaten staan nog letterlijk in de tekst")
+
+
 def page_html(blob):
     tpl = open(TEMPLATE, encoding="utf-8").read()
     head_end = tpl.index("<!-- seo-geo -->")
@@ -167,6 +211,8 @@ def page_html(blob):
 .ap-meta {{ display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: .84rem; color: #5b6b7c; margin: 0 0 8px; }}
 .ap-tag {{ background: #eef2f6; color: var(--nvhp-navy); border-radius: 999px; padding: 2px 10px; font-weight: 500; }}
 .ap-tag.hoog {{ background: #fde8e6; color: #a1261f; }}
+.ap-tag.ed-ja {{ background: #e3f1e6; color: #1d6b36; }}
+.ap-tag.ed-nee {{ background: #eceff3; color: #51606f; }}
 .ap-tag.middel {{ background: #fff3d1; color: #7a5600; }}
 .ap-card h2 {{ font-size: 1rem; margin: 0 0 8px; color: var(--nvhp-navy); }}
 .ap-card h2 a {{ color: inherit; }}
@@ -239,7 +285,11 @@ def page_html(blob):
     return JSON.parse(new TextDecoder().decode(plain));
   }}
   function card(it) {{
-    var where = (BOOKS[it.boek] || "Boek " + it.boek) + (it.pagina ? ", p. " + it.pagina : "");
+    var oud = data.editie_label ? " (editie 2025)" : "";
+    var where = (BOOKS[it.boek] || "Boek " + it.boek) + (it.pagina ? ", p. " + it.pagina + oud : "");
+    var ed = !data.editie_label || it.status === "gepubliceerd" ? "" : it.editie === "ja"
+      ? '<span class="ap-tag ed-ja">editie ' + esc(data.editie_label) + ": citaat ongewijzigd" + (it.pagina_nieuw ? ", p. " + it.pagina_nieuw : "") + "</span>"
+      : '<span class="ap-tag ed-nee">editie ' + esc(data.editie_label) + ": citaat niet meer gevonden</span>";
     var link = "boek" + it.boek + ".html" + (it.anker ? "#" + encodeURIComponent(it.anker) : "");
     var src = it.bron_url ? '<a href="' + esc(it.bron_url) + '" target="_blank" rel="noopener">' + esc(it.bron || it.bron_url) + "</a>" : esc(it.bron || "geen bron gevonden");
     var e = eff(it), act = "";
@@ -260,7 +310,7 @@ def page_html(blob):
       (e.notitie ? "<p><b>Notitie:</b> " + esc(e.notitie) + "</p>" : "");
     return '<article class="ap-card ' + esc(it.ernst) + " is-" + esc(e.status) + '" id="ap-' + it.id + '"><div class="ap-meta"><span class="ap-tag st-' + esc(e.status) + '">' + esc(LABEL[e.status] || e.status) +
       (e.lokaal ? " · nog niet aangeleverd" : "") + '</span><span class="ap-tag ' + esc(it.ernst) + '">' + esc(it.ernst) +
-      '</span><span class="ap-tag">' + esc(it.categorie) + "</span><span>" + esc(where) + "</span><span>zekerheid: " + esc(it.zekerheid) + "</span></div>" +
+      '</span><span class="ap-tag">' + esc(it.categorie) + "</span>" + ed + "<span>" + esc(where) + "</span><span>zekerheid: " + esc(it.zekerheid) + "</span></div>" +
       '<h2><a href="' + link + '">' + esc(it.sectie || "Zonder paragraaf") + "</a></h2>" +
       (it.citaat ? '<p class="ap-quote">“' + esc(it.citaat) + "”</p>" : "") +
       "<p><b>Probleem:</b> " + esc(it.probleem) + "</p><p><b>Voorstel:</b> " + esc(it.voorstel) + "</p>" +
@@ -271,7 +321,7 @@ def page_html(blob):
     var q = f("ap-q").toLowerCase(), order = {{hoog: 0, middel: 1, laag: 2}};
     view = data.items.filter(function (it) {{
       return (!f("ap-boek") || String(it.boek) === f("ap-boek")) && (!f("ap-ernst") || it.ernst === f("ap-ernst")) &&
-        (!f("ap-cat") || it.categorie === f("ap-cat")) && (!f("ap-status") || eff(it).status === f("ap-status")) &&
+        (!f("ap-cat") || it.categorie === f("ap-cat")) && (!f("ap-status") || eff(it).status === f("ap-status")) && (!f("ap-ed") || (it.editie || "nee") === f("ap-ed")) &&
         (!q || [it.sectie, it.citaat, it.probleem, it.voorstel, it.bron].join(" ").toLowerCase().indexOf(q) >= 0);
     }});
     if (f("ap-sort") === "ernst") view.sort(function (a, b) {{ return order[a.ernst] - order[b.ernst] || a.boek - b.boek || a.pagina - b.pagina; }});
@@ -292,12 +342,13 @@ def page_html(blob):
       '<div class="ap-stat"><b>' + n("ernst", "middel") + "</b><span>ernst middel</span></div>" +
       '<div class="ap-stat"><b>' + n("ernst", "laag") + "</b><span>ernst laag</span></div>" +
       [1, 2, 3, 4].map(function (b) {{ return '<div class="ap-stat"><b>' + n("boek", b) + "</b><span>boek " + b + "</span></div>"; }}).join("") + "</div>" +
-      '<p class="ap-count">Bijgewerkt: ' + esc(data.bijgewerkt) + ". De bevindingen zijn geautomatiseerd opgesteld en moeten door een vakdocent worden beoordeeld voordat de tekst wordt aangepast.</p>" +
+      '<p class="ap-count">Bijgewerkt: ' + esc(data.bijgewerkt) + ". " + (data.editie_label ? "De bevindingen zijn opgesteld bij editie 2025. De site toont nu editie " + esc(data.editie_label) + ": bij " + n("editie", "ja") + " bevindingen staat het citaat nog letterlijk in de tekst, bij " + (data.items.length - n("editie", "ja")) + " niet meer (herschreven, vervallen of al aangepast). " : "") + "De bevindingen zijn geautomatiseerd opgesteld en moeten door een vakdocent worden beoordeeld voordat de tekst wordt aangepast.</p>" +
       '<div class="ap-filters"><select id="ap-boek" aria-label="Boek"><option value="">Alle boeken</option>' +
       [1, 2, 3, 4].map(function (b) {{ return '<option value="' + b + '">' + esc(BOOKS[b]) + "</option>"; }}).join("") + "</select>" +
       '<select id="ap-ernst" aria-label="Ernst"><option value="">Elke ernst</option><option>hoog</option><option>middel</option><option>laag</option></select>' +
       '<select id="ap-cat" aria-label="Categorie"><option value="">Alle categorieën</option>' + cats.map(function (c) {{ return "<option>" + esc(c) + "</option>"; }}).join("") + "</select>" +
       '<select id="ap-status" aria-label="Status"><option value="">Elke status</option><option>open</option><option>aangepast</option><option>geaccepteerd</option><option>genegeerd</option><option>gepubliceerd</option></select>' +
+      (data.editie_label ? '<select id="ap-ed" aria-label="Editie ' + esc(data.editie_label) + '"><option value="">Editie ' + esc(data.editie_label) + ': alles</option><option value="ja">Citaat staat nog in de tekst</option><option value="nee">Citaat niet meer gevonden</option></select>' : "") +
       '<select id="ap-sort" aria-label="Sortering"><option value="plek">Op boek en pagina</option><option value="ernst">Op ernst</option></select>' +
       '<input type="search" id="ap-q" placeholder="Zoek in bevindingen" aria-label="Zoek in bevindingen">' +
       '<button class="ap-btn alt" id="ap-print" type="button">Print</button><button class="ap-btn alt" id="ap-csv" type="button">Download CSV</button></div>' +
@@ -363,7 +414,7 @@ def page_html(blob):
       }};
       r.readAsText(file);
     }});
-    ["ap-boek", "ap-ernst", "ap-cat", "ap-status", "ap-sort"].forEach(function (id) {{ document.getElementById(id).addEventListener("change", apply); }});
+    ["ap-boek", "ap-ernst", "ap-cat", "ap-status", "ap-ed", "ap-sort"].forEach(function (id) {{ document.getElementById(id).addEventListener("change", apply); }});
     document.getElementById("ap-q").addEventListener("input", apply);
     document.getElementById("ap-print").addEventListener("click", function () {{
       var w = window.open("", "_blank");
@@ -379,7 +430,7 @@ def page_html(blob):
       w.print();
     }});
     document.getElementById("ap-csv").addEventListener("click", function () {{
-      var cols = ["boek", "pagina", "sectie", "categorie", "ernst", "zekerheid", "status", "citaat", "probleem", "voorstel", "nieuwe_tekst", "notitie", "bron", "bron_url"];
+      var cols = ["boek", "pagina", "sectie", "categorie", "ernst", "zekerheid", "status", "editie", "pagina_nieuw", "citaat", "probleem", "voorstel", "nieuwe_tekst", "notitie", "bron", "bron_url"];
       var csv = "\\ufeff" + cols.join(";") + "\\r\\n" + view.map(function (it) {{
         var e = eff(it), row = Object.assign({{}}, it, {{status: e.status, nieuwe_tekst: e.nieuwe_tekst, notitie: e.notitie}});
         return cols.map(function (c) {{ return '"' + String(row[c] == null ? "" : row[c]).replace(/"/g, '""') + '"'; }}).join(";");
@@ -423,6 +474,7 @@ def main():
     if not password:
         sys.exit("Zet het wachtwoord in AANPASSINGEN_PW.")
     data = load_existing(password)
+    label = data.get("editie_label", "")
     if "--import" in sys.argv:
         folder = sys.argv[sys.argv.index("--import") + 1]
         seen = {(i["boek"], i["pagina"], i["citaat"][:60]) for i in data["items"]}
@@ -440,6 +492,9 @@ def main():
         apply_decisions(data, sys.argv[sys.argv.index("--besluiten") + 1])
     if "--publiceer" in sys.argv:
         publish(data)
+    if "--hertoets" in sys.argv:
+        hertoets(data)
+    data.setdefault("editie_label", label)
     data["items"].sort(key=lambda i: (i["boek"], i["pagina"]))
     open(PAGE, "w", encoding="utf-8").write(page_html(encrypt(data, password)))
     print(f"aanpassingen.html: {len(data['items'])} bevindingen")

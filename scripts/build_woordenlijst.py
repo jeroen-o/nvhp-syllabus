@@ -215,7 +215,7 @@ def main():
 <ol class="wl-places">
 {rows}
 </ol></section>
-{rel_html}<p class="wl-note">De toelichting is een korte, algemene omschrijving bij de syllabus (editie 2025). Bedragen, percentages en voorwaarden wijzigen regelmatig; de tekst van de syllabus en de actuele wet- en regelgeving zijn leidend.</p>
+{rel_html}<p class="wl-note">De toelichting is een korte, algemene omschrijving bij de syllabus (editie 2026). Bedragen, percentages en voorwaarden wijzigen regelmatig; de tekst van de syllabus en de actuele wet- en regelgeving zijn leidend.</p>
 <nav class="wl-prevnext" aria-label="Vorige en volgende begrip">
 <a href="/woordenlijst/{prev_t["s"]}.html">← {esc(prev_t["t"])}</a>
 <a href="/woordenlijst.html">Alle begrippen A–Z</a>
@@ -255,7 +255,7 @@ def main():
         for n, v in themes.items())
     body = f"""<header class="wl-head">
 <h1>Woordenlijst hypotheken en financiële planning</h1>
-<p>De {len(terms)} belangrijkste begrippen uit de syllabus Leergang Hypothecaire Planning (NVHP, editie 2025), van A tot Z. Elk begrip heeft een eigen pagina met een korte toelichting en de plaatsen waar het in de vier boeken wordt behandeld.</p>
+<p>De {len(terms)} belangrijkste begrippen uit de syllabus Leergang Hypothecaire Planning (NVHP, editie 2026), van A tot Z. Elk begrip heeft een eigen pagina met een korte toelichting en de plaatsen waar het in de vier boeken wordt behandeld.</p>
 <nav class="wl-az" aria-label="Ga naar letter">{az}</nav>
 <nav class="wl-themes" aria-label="Ga naar thema">{theme_nav}</nav>
 </header>

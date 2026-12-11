@@ -29,7 +29,7 @@ PAGES = {
     "index.html": {
         "path": "/",
         "title": "Syllabus Leergang Hypothecaire Planning | NVHP",
-        "description": "Digitale, doorzoekbare syllabus van de Leergang Hypothecaire Planning (NVHP, editie 2025) — alle 4 boeken, bijlagen en een transparant wijzigingenlog voor (aankomend) Erkend Hypothecair Planners.",
+        "description": "Digitale, doorzoekbare syllabus van de Leergang Hypothecaire Planning (NVHP, editie 2026) — alle 4 boeken, bijlagen en een transparant wijzigingenlog voor (aankomend) Erkend Hypothecair Planners.",
         "og_type": "website",
         "priority": "1.0",
         "changefreq": "weekly",
@@ -77,7 +77,7 @@ PAGES = {
     "wijzigingen.html": {
         "path": "/wijzigingen.html",
         "title": "Wijzigingenlog — NVHP Syllabus Hypothecaire Planning",
-        "description": "Transparant overzicht van alle kerncijfers die in deze digitale syllabus zijn bijgewerkt naar 2026 t.o.v. de gedrukte editie 2025, met bron per wijziging.",
+        "description": "Overzicht van alles wat op deze website is gewijzigd ten opzichte van de officiële NVHP-syllabus, editie 2026, met bron per wijziging.",
         "og_type": "website",
         "priority": "0.5",
         "changefreq": "monthly",
@@ -190,7 +190,7 @@ def jsonld(fname, meta):
             "@type": "Book", "@id": DOMAIN + "/" + fname + "#book",
             "name": f"Boek {b['num']} — {b['name']}",
             "author": org_entity(), "publisher": org_entity(),
-            "inLanguage": "nl-NL", "datePublished": "2025-04",
+            "inLanguage": "nl-NL", "datePublished": "2026-04",
             "isPartOf": {"@type": "CreativeWorkSeries", "name": "Syllabus Leergang Hypothecaire Planning", "url": DOMAIN + "/"},
             "url": DOMAIN + "/" + fname,
             "description": meta["description"],
@@ -227,13 +227,13 @@ def jsonld(fname, meta):
 
 FAQ = [
     ("Wat is deze syllabus?",
-     "Dit is een digitale, doorzoekbare uitgave van de vier officiële NVHP-leerboeken (editie 2025) voor de Leergang Hypothecaire Planning, de opleiding tot Erkend Hypothecair Planner. De syllabus is gepubliceerd met toestemming van de Nederlandse Vereniging van Hypothecair Planners (NVHP), uitsluitend voor eigen studiegebruik."),
+     "Dit is een digitale, doorzoekbare uitgave van de vier officiële NVHP-leerboeken (editie 2026) voor de Leergang Hypothecaire Planning, de opleiding tot Erkend Hypothecair Planner. De syllabus is gepubliceerd met toestemming van de Nederlandse Vereniging van Hypothecair Planners (NVHP), uitsluitend voor eigen studiegebruik."),
     ("Wat is een Erkend Hypothecair Planner?",
      "Een Erkend Hypothecair Planner (EHP) is een hypotheekadviseur die, bovenop het Wft-diploma Hypothecair Krediet, de Leergang Hypothecaire Planning heeft afgerond en lid is van de NVHP. EHP's onderhouden hun kennis jaarlijks via Masterclasses en onderwerpen zich aan de Gedragscode Erkend Hypothecair Planners."),
     ("Hoe word ik Erkend Hypothecair Planner?",
      "Eerst volgt u de Leergang Hypothecaire Planning bij een erkend opleidingsinstituut (o.a. DFO, Impact Opleidingen of Lindenhaeghe). Na het behalen van het diploma schrijft u zich in als lid bij de NVHP, waarmee u de beschermde titel Erkend Hypothecair Planner mag voeren."),
     ("Is deze website de officiële, actuele examenstof?",
-     "Nee. De syllabus zelf is bijgewerkt tot 1 maart 2025. Een afgebakende set veelgebruikte kerncijfers is nadien, buiten de NVHP om, bijgewerkt naar 2026 — zie het transparante wijzigingenlog voor precies wat wel en niet is aangepast, met bron. Raadpleeg voor de officiële, actuele examenstof altijd de NVHP zelf."),
+     "De tekst is die van de officiële NVHP-syllabus, editie 2026, bijgewerkt tot 1 maart 2026. Wetgeving en bedragen van na die datum zijn niet verwerkt; zie het wijzigingenlog voor wat er op deze website sindsdien is gewijzigd. Raadpleeg voor de officiële, actuele examenstof altijd de NVHP zelf."),
     ("Is de gedrukte versie van deze syllabus ook te bestellen?",
      "Ja. Net als de Wettenbundel Financiële Dienstverlening is de syllabus los te bestellen bij de NVHP als gedrukt boek, via het NVHP-opleidingsportaal (Syllabi) of de materialenpagina op hypothecairplanner.nl."),
     ("Wat zijn de Masterclasses van de NVHP?",
@@ -415,7 +415,7 @@ def write_sitemap_xml():
 def write_llms_txt():
     content = f"""# NVHP Syllabus — Leergang Hypothecaire Planning
 
-> Digitale, doorzoekbare uitgave van de vier officiële NVHP-leerboeken (editie 2025) voor
+> Digitale, doorzoekbare uitgave van de vier officiële NVHP-leerboeken (editie 2026) voor
 > de opleiding tot Erkend Hypothecair Planner (EHP), uitgegeven door en gepubliceerd met
 > toestemming van de Nederlandse Vereniging van Hypothecair Planners (NVHP).
 
@@ -448,15 +448,15 @@ def write_llms_txt():
 - [Masterclasses]({DOMAIN}/masterclasses.html): actueel overzicht van NVHP-Masterclasses
   (permanente educatie voor Erkend Hypothecair Planners), met omschrijving, PE-punten en
   prijs per masterclass; dagelijks automatisch gecontroleerd op mc.hypothecairplanner.nl.
-- [Wijzigingenlog]({DOMAIN}/wijzigingen.html): transparant overzicht van kerncijfers die
-  zijn bijgewerkt naar 2026 t.o.v. de gedrukte editie 2025, met bron per wijziging.
+- [Wijzigingenlog]({DOMAIN}/wijzigingen.html): overzicht van wat er
+  op deze website zijn gewijzigd t.o.v. de NVHP-syllabus editie 2026, met bron per wijziging.
 
 ## Over deze uitgave
 
 Uitgegeven door de Nederlandse Vereniging van Hypothecair Planners (NVHP),
 https://www.hypothecairplanner.nl. Bedoeld voor eigen studiegebruik binnen de Leergang
 Hypothecaire Planning. Dit is niet de live, door de NVHP gecontroleerde examenstof —
-zie het wijzigingenlog voor wat na publicatie is bijgewerkt en wat niet.
+zie het wijzigingenlog voor wat op deze website is gewijzigd ten opzichte van editie 2026.
 """
     with open(f"{REPO}/llms.txt", "w", encoding="utf-8") as f:
         f.write(content)

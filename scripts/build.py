@@ -2,20 +2,20 @@
 """Convert NVHP syllabus PDF-text dumps into structured HTML per boek."""
 import re, html, sys, os
 
-SRC_DIR = "/tmp/claude-0/-home-user-nvhp-syllabus/abbf8499-7977-5575-a19e-1f6a27d335a3/scratchpad/dl/SYLLABUS NVHP 2025"
-OUT_DIR = "/home/user/nvhp-syllabus"
+SRC_DIR = os.environ.get("SYLLABUS_SRC", "bron-tekst")  # pdftotext -layout dumps: boek1.txt .. boek4.txt
+OUT_DIR = os.environ.get("SYLLABUS_OUT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 BOOKS = [
-    {"num": 1, "file": "NVHP-SYLL202503_1 - Recht en fiscaliteit BW Druk.txt",
+    {"num": 1, "file": "boek1.txt",
      "title": "Recht en fiscaliteit", "slug": "boek1",
      "subtitle": "Recht · Fiscaliteit · Fiscaliteit eigen woning"},
-    {"num": 2, "file": "NVHP-SYLL202503_2 - Planning BW Druk.txt",
+    {"num": 2, "file": "boek2.txt",
      "title": "Planning", "slug": "boek2",
      "subtitle": "Estate planning · Toekomstvoorzieningen"},
-    {"num": 3, "file": "NVHP-SYLL202503_3 - Financieren BW Druk.txt",
+    {"num": 3, "file": "boek3.txt",
      "title": "Financieren", "slug": "boek3",
      "subtitle": "Financieren en beleggen · IB-ondernemer en DGA"},
-    {"num": 4, "file": "NVHP-SYLL202503_4 - De klant in beeld BW Druk.txt",
+    {"num": 4, "file": "boek4.txt",
      "title": "De klant in beeld", "slug": "boek4",
      "subtitle": "Omgaan met cliënten · Consumptief besteedbaar inkomen · Gezin · Vermogen ontvangen en overdragen · Financieringsaanvraag van de ondernemer · Wonen"},
 ]
@@ -28,7 +28,7 @@ LETTERS_RE = re.compile(r"[A-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚ
 MOJIBAKE_RE = re.compile(r"([éëóáïöèüàúíêÉËÓÁÏÖÈÜÀÚÍÊea])�\s?")
 BULLET_UFFFD_RE = re.compile(r"(?<=\s)�(?=\s)")
 HYPHEN_END_RE = re.compile(r"(\w)-$")
-SECTION_RE = re.compile(r"^\s*(\d{1,2}\.\d{1,2})\s{2,}(\S.{1,110})\s*$")
+SECTION_RE = re.compile(r"^\s*(\d{1,2}\.\d{1,2})(\s+)(\S.{1,110})\s*$")
 SUBSECTION_RE = re.compile(r"^\s*(\d{1,2}\.\d{1,2}\.\d{1,2})\s{1,}(\S.{1,110})\s*$")
 TRAILING_PAGENUM_RE = re.compile(r"\d+\s*$")
 BIG_GAP_RE = re.compile(r"\s{3,}\d+\s*$")  # TOC style: "....title....   84"
@@ -79,6 +79,12 @@ def parse_toc_titles(lines, body_start):
                 words.append(ln.strip())
     return titles
 
+PB = "@@PB@@"
+SUB4_RE = re.compile(r"\d{1,2}(\.\d{1,2}){3}\s+\S")
+FOOTNOTE_P_RE = re.compile(r"<p>\d{1,3}\s")
+SENT_END_RE = re.compile(r"[.!?:;…][’'\")\]]*$")
+
+
 def is_toc_line(line):
     """TOC entries end in a page number preceded by a wide gap."""
     return bool(BIG_GAP_RE.search(line))
@@ -113,7 +119,10 @@ def strip_footers(text):
     # \x07 / \x08: pdftotext noise around dropped/garbled glyphs (confirmed harmless
     # in the TOC; in the body they sometimes coincide with a lost capital letter in
     # footnote references — rare and not worth chasing further here).
-    text = text.replace("\x07", "").replace("\x08", "")
+    text = text.replace("\x07", "").replace("\x08", "").replace("\ufeff", "")
+    text = text.replace("\u2002", " ").replace("\xa0", " ").replace("\u2011", "-")
+    # zacht afbreekstreepje aan het regeleinde = afgebroken woord; elders weglaten
+    text = re.sub(r"\u00ad[ \t]*\n", "-\n", text).replace("\u00ad", "")
     lines = text.split("\n")
     out = []
     for ln in lines:
@@ -138,13 +147,15 @@ def find_body_start(lines):
 def build_book_html(book):
     path = os.path.join(SRC_DIR, book["file"])
     raw = open(path, encoding="utf-8").read()
-    raw = raw.replace("\x0c", "\n")
+    # paginagrens bewaren als markeerregel, zodat een zin die over de pagina doorloopt
+    # weer aan elkaar gezet kan worden
+    raw = ("\n" + PB + "\n").join(pg.strip("\n") for pg in raw.split("\x0c"))
     raw = strip_footers(raw)
     lines = raw.split("\n")
 
-    body_start = find_body_start(lines)
-    toc_titles = parse_toc_titles(lines, body_start)
-    lines = lines[body_start:]
+    plain = [ln for ln in lines if ln != PB]
+    toc_titles = parse_toc_titles(plain, find_body_start(plain))
+    lines = lines[find_body_start(lines):]
 
     html_parts = []
     toc_parts = []
@@ -173,15 +184,46 @@ def build_book_html(book):
                 if not x:
                     continue
                 m_hyph = HYPHEN_END_RE.search(text)
-                if m_hyph and text and not text.endswith(" -"):
+                if m_hyph and text and re.match(r"(en|of|dan wel|en/of)\b", x):
+                    text = text + " " + x  # "personen- en familierecht": streepje hoort erbij
+                elif m_hyph and text and not text.endswith(" -"):
                     text = text[:-1] + x  # drop hyphen, glue directly
                 elif text:
                     text = text + " " + x
                 else:
                     text = x
-            if text:
-                html_parts.append(f"<p>{esc(text)}</p>")
+            if text and SUB4_RE.match(text) and len(text) < 120:
+                # vierde kopniveau (1.2.4.1 Advies): geen eigen ingang in de inhoudsopgave
+                html_parts.append(f'<p class="sub4">{esc(re.sub(r"\s+", " ", text))}</p>')
+            elif text:
+                if not join_page(text):
+                    html_parts.append(f"<p>{esc(text)}</p>")
             paragraph_buf.clear()
+            state["join"] = False
+
+    state = {"join": False}
+
+    def join_page(text):
+        """Eerste alinea van een nieuwe pagina die met een kleine letter begint: plak haar
+        aan de laatste gewone alinea van de vorige pagina (voetnoten worden overgeslagen)."""
+        if not state["join"]:
+            return False
+        for k in range(len(html_parts) - 1, max(len(html_parts) - 12, -1), -1):
+            prev = html_parts[k]
+            if not prev.startswith("<p>"):
+                return False
+            if FOOTNOTE_P_RE.match(prev):
+                continue
+            body = html.unescape(prev[3:-4])
+            if SENT_END_RE.search(body):
+                return False
+            if body.endswith("-") and not body.endswith(" -") and not re.match(r"(en|of)\b", text):
+                body = body[:-1] + text
+            else:
+                body = body + " " + text
+            html_parts[k] = f"<p>{esc(body)}</p>"
+            return True
+        return False
 
     i = 0
     n = len(lines)
@@ -189,6 +231,16 @@ def build_book_html(book):
         raw_ln = lines[i]
         ln = raw_ln.rstrip()
         stripped = ln.strip()
+
+        if stripped == PB:
+            flush_paragraph()
+            j = i + 1
+            while j < n and not lines[j].strip():
+                j += 1
+            nxt = lines[j].strip() if j < n else ""
+            state["join"] = bool(re.match(r"[a-zà-ÿ]", nxt))
+            i += 1
+            continue
 
         if not stripped or LONE_NUM_RE.match(stripped):
             flush_paragraph()
@@ -229,6 +281,12 @@ def build_book_html(book):
         if not is_toc_line(ln):
             m_sub = SUBSECTION_RE.match(ln)
             m_sec = SECTION_RE.match(ln) if not m_sub else None
+            if m_sec and len(m_sec.group(2)) < 2 and "\t" not in m_sec.group(2):
+                # editie 2026: soms maar één spatie na het nummer; dan alleen een kop als
+                # het nummer in de inhoudsopgave staat en de titel in kapitalen is gezet
+                t = re.sub(r"[^A-Za-zÀ-ÿ]", "", m_sec.group(3))
+                if m_sec.group(1) not in toc_titles or not t or t != t.upper():
+                    m_sec = None
             m_chap = CHAPTER_RE.match(ln) if not m_sub and not m_sec else None
             if m_chap and not LETTERS_RE.search(m_chap.group(2)):
                 m_chap = None  # reject page-edge index-tab artifacts (e.g. "13 A")
@@ -246,7 +304,7 @@ def build_book_html(book):
                 continue
             if m_sec:
                 flush_paragraph()
-                num, title = m_sec.group(1), m_sec.group(2).strip()
+                num, title = m_sec.group(1), m_sec.group(3).strip()
                 extra, j2 = absorb_continuation(lines, i + 1, n)
                 if extra:
                     title = (title + " " + " ".join(extra)).strip()
@@ -292,7 +350,7 @@ PAGE_TMPL = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — NVHP Syllabus Hypothecair Planner</title>
-<meta name="description" content="Boek {num}: {title} — Syllabus Leergang Hypothecair Planner, NVHP 2025.">
+<meta name="description" content="Boek {num}: {title} — Syllabus Leergang Hypothecair Planner, NVHP 2026.">
 <link rel="stylesheet" href="style.css">
 <script>
 function printWithPassword(slug) {{
@@ -329,7 +387,7 @@ function printWithPassword(slug) {{
 <section class="book-intro">
   <h1 class="book-title">Boek {num} — {title}</h1>
   <p class="book-subtitle">{subtitle}</p>
-  <p class="copyright-note">© Nederlandse Vereniging van Hypothecair Planners (NVHP), april 2025. Uitsluitend voor eigen studiegebruik binnen de Leergang Hypothecaire Planning.</p>
+  <p class="copyright-note">© Nederlandse Vereniging van Hypothecair Planners (NVHP), april 2026. Uitsluitend voor eigen studiegebruik binnen de Leergang Hypothecaire Planning.</p>
 </section>
 <div class="layout">
   <aside class="sidebar">
@@ -342,7 +400,7 @@ function printWithPassword(slug) {{
   </main>
 </div>
 <footer class="site-footer no-print">
-  <p>© NVHP 2025 — Leergang Hypothecaire Planning · Artikelnummer NVHP-SYLL202503/{num} · <a href="wijzigingen.html">Wijzigingenlog</a></p>
+  <p>© NVHP 2026 — Leergang Hypothecaire Planning · Artikelnummer NVHP-SYLL202603/{num} · <a href="wijzigingen.html">Wijzigingenlog</a></p>
   <p class="footer-contact">Nederlandse Vereniging van Hypothecair Planners · De Wel 14-16, 3871 MV Hoevelaken · 033 - 254 20 12 · <a href="mailto:info@hypothecairplanner.nl">info@hypothecairplanner.nl</a> · <a href="https://www.hypothecairplanner.nl" target="_blank" rel="noopener">hypothecairplanner.nl</a></p>
   <p style="font-size:.75rem;opacity:.7;margin-top:4px;">Let op: dit bestand wordt gegenereerd uit de brontekst. Na een rebuild moeten scripts/apply_2026_updates(_part2).py en scripts/build_search_index.py opnieuw worden gedraaid — zie wijzigingen.html.</p>
 </footer>
@@ -358,11 +416,20 @@ def main():
         print(f"Verwerken: {book['title']}...", file=sys.stderr)
         body, toc_parts = build_book_html(book)
         toc_html = render_toc(toc_parts)
-        page = PAGE_TMPL.format(
-            title=esc(book["title"]), num=book["num"], slug=book["slug"],
-            subtitle=esc(book["subtitle"]), toc=toc_html, body=body,
-        )
         outpath = os.path.join(OUT_DIR, f"{book['slug']}.html")
+        if os.path.exists(outpath):
+            # bestaande pagina (navigatie, footer, SEO) behouden; alleen inhoudsopgave en tekst vervangen
+            page = open(outpath, encoding="utf-8").read()
+            a = page.index('<nav class="toc"'); b = page.index("</nav>", a) + len("</nav>")
+            page = page[:a] + toc_html + page[b:]
+            a = page.index('<main class="content">') + len('<main class="content">'); b = page.index("</main>", a)
+            page = page[:a] + "\n    " + body + "\n  " + page[b:]
+            page = re.sub(r'(<p class="book-subtitle">).*?(</p>)', lambda m: m.group(1) + esc(book["subtitle"]) + m.group(2), page, count=1)
+        else:
+            page = PAGE_TMPL.format(
+                title=esc(book["title"]), num=book["num"], slug=book["slug"],
+                subtitle=esc(book["subtitle"]), toc=toc_html, body=body,
+            )
         with open(outpath, "w", encoding="utf-8") as f:
             f.write(page)
         print(f"  -> {outpath} ({len(body)} bytes body, {len(toc_parts)} headings)", file=sys.stderr)

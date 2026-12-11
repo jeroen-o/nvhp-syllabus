@@ -15,6 +15,14 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Bron-PDF's: standaard bron/ in de repository; met SYLLABUS_BRON een map buiten de repository
+BRON = os.environ.get("SYLLABUS_BRON")
+
+
+def bron(rel):
+    return os.path.join(BRON, os.path.basename(rel)) if BRON else os.path.join(ROOT, rel)
+
+
 BOOKS = {
     "boek1.html": "bron/boek1-recht-en-fiscaliteit.pdf",
     "boek2.html": "bron/boek2-planning.pdf",
@@ -31,7 +39,7 @@ def key(s):
 
 
 def pdf_lines(pdf):
-    txt = subprocess.run(["pdftotext", "-layout", os.path.join(ROOT, pdf), "-"],
+    txt = subprocess.run(["pdftotext", "-layout", bron(pdf), "-"],
                          capture_output=True, text=True, check=True).stdout
     return [l.rstrip() for l in txt.replace("\f", "\n").split("\n") if l.strip()]
 

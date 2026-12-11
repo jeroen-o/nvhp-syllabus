@@ -1099,3 +1099,7 @@ a:hover { text-decoration: underline; }
 .tbl td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tbl th[colspan] { text-align: left; }
 @media print { .fig-img { break-inside: avoid; border: 0; padding: 0; } .fig-img details, details.fig-more { display: none; } }
+
+/* lange koppen (bijv. VERMOGENSHERALLOCATIE/REBALANCING) breken op smalle schermen */
+.content h2, .content h3, .content h4, .toc a { overflow-wrap: anywhere; }
+.content p.sub4 { font-weight: 600; color: var(--nvhp-navy); margin: 22px 0 6px; }

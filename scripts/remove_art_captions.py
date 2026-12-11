@@ -19,12 +19,22 @@ PATTERN = re.compile(
     r'<p>[^<]*, [A-Z][a-zA-Z]+ [A-Z][a-zA-Z]+, [0-9]{4} ?[-–] ?[0-9]{4}</p>\n?'
 )
 
+# Editie 2026: korte alinea met de naam van een van de kunstenaars uit de boeken, plus een
+# jaartal, "ongedateerd" of een inventarisnummer (Breitner ...).
+ARTISTS = ("Dürer|Gabriël|Berckheyde|Beham|Visscher|Waesberge|Pieter van Loon|Avercamp|van Goyen|Mauve|"
+           "Israels|Roelofs|Willem Maris|Mesdag|Witsen|Breitner")
+ARTIST_RE = re.compile(
+    r'<p>(?=[^<]{0,140}</p>)(?=[^<]*(?:' + ARTISTS + r'))(?=[^<]*(?:1[4-9][0-9]{2}|ongedateerd|Breitner))[^<]*</p>\n?'
+)
+
 for fname in PAGES:
     path = f"{REPO}/{fname}"
     with open(path, encoding="utf-8") as f:
         html = f.read()
 
     new_html, n = PATTERN.subn("", html)
+    new_html, n2 = ARTIST_RE.subn("", new_html)  # editie 2026: bijschriften zonder vast jaartalpatroon
+    n += n2
     if n == 0:
         print(f"skip (geen bijschriften gevonden): {fname}")
         continue

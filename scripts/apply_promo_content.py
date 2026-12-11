@@ -90,7 +90,7 @@ def apply_book_promos():
             continue
         anchor = (
             '<p class="copyright-note">© Nederlandse Vereniging van Hypothecair '
-            "Planners (NVHP), april 2025. Uitsluitend voor eigen studiegebruik "
+            "Planners (NVHP), april 2026. Uitsluitend voor eigen studiegebruik "
             "binnen de Leergang Hypothecaire Planning.</p>"
         )
         assert anchor in c, f"boek{num}.html: anker niet gevonden"
@@ -107,7 +107,7 @@ def apply_index_promo():
     if 'class="ehp-promo"' in c:
         print("index.html: al aanwezig, overgeslagen")
         return
-    anchor = '<p class="index-copyright">© Nederlandse Vereniging van Hypothecair Planners (NVHP), april 2025.'
+    anchor = '<p class="index-copyright">© Nederlandse Vereniging van Hypothecair Planners (NVHP), april 2026.'
     assert anchor in c, "index.html: anker niet gevonden"
     block = (
         '<div class="ehp-promo" style="max-width:1100px; margin:0 auto 32px; margin-top:0;">\n'
@@ -201,7 +201,7 @@ def apply_printed_edition_notes():
     if "portal/syllabi" in c:
         print("index.html: bestel-notitie al aanwezig, overgeslagen")
     else:
-        anchor = '<p class="index-copyright">© Nederlandse Vereniging van Hypothecair Planners (NVHP), april 2025.'
+        anchor = '<p class="index-copyright">© Nederlandse Vereniging van Hypothecair Planners (NVHP), april 2026.'
         assert anchor in c, "index.html: anker niet gevonden"
         block = (
             '<div class="mc-promo" style="max-width:1100px; margin:0 auto 32px;">\n'
