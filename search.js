@@ -252,3 +252,37 @@
     if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); btn.focus(); }
   });
 })();
+
+/* ---------- deelknoppen (LinkedIn, Facebook, WhatsApp, e-mail) boven de footer ---------- */
+(function () {
+  var robots = document.querySelector('meta[name="robots"]');
+  if (robots && /noindex/.test(robots.content)) return; // niet op de 404-pagina
+  var anchor = document.querySelector(".slogan-banner") || document.querySelector(".site-footer-rich");
+  if (!anchor || document.querySelector(".share-bar")) return;
+  var canonical = document.querySelector('link[rel="canonical"]');
+  var url = encodeURIComponent(canonical ? canonical.href : location.href.split("#")[0]);
+  var rawTitle = document.title;
+  var title = encodeURIComponent(rawTitle);
+  var icons = {
+    linkedin: '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zm6.5 0h3.8v1.6h.06c.53-1 1.83-1.9 3.76-1.9 4.02 0 4.88 2.5 4.88 5.9V21h-4v-5.1c0-1.3-.03-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4V9.75z"/>',
+    facebook: '<path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/>',
+    whatsapp: '<path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm0 1.7a7.3 7.3 0 1 1-3.8 13.5l-.3-.2-2.5.7.7-2.4-.2-.3A7.3 7.3 0 0 1 12 4.700zm-3 3.500c-.2 0-.5.1-.7.300-.3.300-.9.900-.9 2.100s.9 2.500 1 2.600c.1.200 1.800 2.800 4.400 3.800 2.200.900 2.600.700 3.100.700.500-.100 1.500-.600 1.700-1.200.200-.600.200-1.100.100-1.200l-.4-.300-1.600-.800c-.200-.100-.400-.100-.600.100l-.7.900c-.100.200-.300.200-.500.100-.700-.300-1.500-.800-2.200-1.600-.500-.500-.900-1.200-1-1.400-.100-.200 0-.400.100-.500l.4-.500.2-.400v-.400l-.7-1.800c-.200-.400-.400-.500-.700-.500z"/>',
+    mail: '<path d="M3 5.500h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1zm1.200 2 7.800 5.600 7.800-5.600H4.200zM20 9.100l-8 5.700-8-5.700v7.400h16V9.100z"/>'
+  };
+  var items = [
+    ["linkedin", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + url],
+    ["facebook", "Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + url],
+    ["whatsapp", "WhatsApp", "https://wa.me/?text=" + title + "%20" + url],
+    ["mail", "E-mail", "mailto:?subject=" + title + "&body=" + title + "%0A%0A" + url]
+  ];
+  var bar = document.createElement("aside");
+  bar.className = "share-bar no-print";
+  bar.setAttribute("aria-label", "Deel deze pagina");
+  bar.innerHTML = '<span class="share-label">Deel deze pagina</span>' + items.map(function (it) {
+    var ext = it[0] === "mail" ? "" : ' target="_blank" rel="noopener"';
+    return '<a class="share-btn share-' + it[0] + '" href="' + it[2] + '"' + ext + ' aria-label="Deel via ' + it[1] + '">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">' + icons[it[0]] + "</svg>" +
+      "<span>" + it[1] + "</span></a>";
+  }).join("");
+  anchor.parentNode.insertBefore(bar, anchor);
+})();
