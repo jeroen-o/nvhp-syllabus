@@ -110,7 +110,7 @@ def excerpt(term, hits, sections):
         for sent in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý‘“])", sec["x"]):
             if not (70 <= len(sent) <= 330) or not term["re"].search(sent):
                 continue
-            if sum(c.isdigit() for c in sent) > 0.08 * len(sent) or "•" in sent or re.search(r"\d\.\d+\.\d", sent):
+            if sum(c.isdigit() for c in sent) > 0.08 * len(sent) or "•" in sent or re.search(r"\d\.\d+\.\d|- \d{1,3} |[a-z]\d{2,3} [a-z]", sent):
                 continue
             score = sum(3 for h in DEF_HINTS if h in sent) + (4 if term["re"].search(sent[:60]) else 0)
             if term["t"].lower() in sent.lower():
