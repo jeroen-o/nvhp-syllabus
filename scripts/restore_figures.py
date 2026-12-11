@@ -91,7 +91,7 @@ def fragment(text):
     return len(t) <= 48 and not re.search(r"[.;:?!]$", t)
 
 
-def split_cells(row, pos):
+def split_cells(row, pos, size=None):
     """Woorden van één regel groeperen tot cellen: [x0, x1, beginpositie in de tekst zonder spaties]."""
     cells = []
     prev = ""
@@ -102,7 +102,7 @@ def split_cells(row, pos):
             cells[-1][1] = max(cells[-1][1], x1)
         else:
             cells.append([x0, x1, pos])
-        pos += len(norm(text))
+        pos += size(text) if size else len(norm(text))
     return cells, pos
 
 
@@ -126,11 +126,11 @@ def why(code):
     return None
 
 
-def build_table(rows, tokens):
-    """Geeft rijen van cellen (tekst, colspan) of None."""
+def build_table(rows, tokens, size=None):
+    """Geeft rijen van cellen (tekst, colspan) of None. Met size: tokens lopen één-op-één met de PDF-woorden."""
     rows_cells, pos = [], 0
     for r in rows:
-        cells, pos = split_cells(r, pos)
+        cells, pos = split_cells(r, pos, size)
         rows_cells.append(cells)
     # HTML-woorden aan cellen koppelen via hun positie in de tekst zonder spaties
     starts = sorted(c[2] for r in rows_cells for c in r)
@@ -139,7 +139,7 @@ def build_table(rows, tokens):
         while k + 1 < len(starts) and starts[k + 1] <= tpos:
             k += 1
         bucket[starts[k]].append(tok)
-        tpos += len(norm(tok))
+        tpos += size(tok) if size else len(norm(tok))
     if tpos != pos:
         return why(1)
     cols = columns(rows_cells)
@@ -240,6 +240,9 @@ def render_table(table):
     lead = []
     while len(table) > 2 and sum(1 for c in table[0] if c[0]) == 1 and re.search(r"[.:]$", "".join(c[0] for c in table[0])):
         lead.append("<p>" + "".join(c[0] for c in table.pop(0)) + "</p>")
+    tail = []
+    while len(table) > 2 and sum(1 for c in table[-1] if c[0]) == 1 and len("".join(c[0] for c in table[-1])) > 50:
+        tail.insert(0, "<p>" + "".join(c[0] for c in table.pop()) + "</p>")
     out = lead + ['<div class="tbl-wrap"><table class="tbl">', "<tbody>"]
     for row in table:
         filled = [c for c in row if c[0]]
@@ -248,7 +251,7 @@ def render_table(table):
         else:
             out.append("<tr>" + "".join(td("td", c) for c in skip(row)) + "</tr>")
     out.append("</tbody></table></div>")
-    return "\n".join(out)
+    return "\n".join(out + tail)
 
 
 def figure_box(page, lines):
@@ -453,6 +456,164 @@ def process(num, dry):
     return stats
 
 
+def bn(text):
+    """Alleen letters, cijfers, € en %, zonder accenten: ongevoelig voor PDF-eigenaardigheden."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", html.unescape(text))
+    return "".join(c for c in t if c.isalnum() or c in "€%")
+
+
+def mask(text):
+    return re.sub(r"\d", "#", text)
+
+
+FOOTNOTE = re.compile(r"\d{1,3}\s+([A-Z] ?[a-z]+\.?\s|[a-z]{2,}\.? .*\b[A-Z] \d)")
+
+
+def table_like(text):
+    """Alinea met meerdere kolomwitruimtes die geen voetnoot of opsomming is."""
+    t = html.unescape(text)
+    gaps = len(re.findall(r"\S[ \t]{3,}\S", t))
+    if gaps < 2 or "•" in t or re.match(r"[–-]\s", t) or re.match(r"\d+(\.\d+){2,}\s", t):
+        return False
+    if re.match(r"\d{1,3}\s+\S", t) and not re.search(r"[€%]", t) and re.search(r"(BW|Wft|IB|SW|AWR|WIA|AOW|BGfo|ECLI|nr\.|art\.|blz\.)", t):
+        return False  # voetnoten
+    return gaps / max(1, len(t.split())) > 0.08
+
+
+def process_bag(num, dry):
+    """Tweede slag: alinea's waarvan de woordvolgorde afwijkt van de PDF-regels.
+
+    De plek wordt gezocht op exact dezelfde tekens (inclusief cijfers); de tabel wordt daarna
+    volledig uit de PDF-woorden opgebouwd, zodat er geen bedrag kan verschuiven.
+    """
+    from collections import Counter
+    path = os.path.join(ROOT, f"boek{num}.html")
+    src = open(path, encoding="utf-8").read().split("\n")
+    pages = load_pages(num)
+    flat = [(p, l) for p, pg in enumerate(pages) for l in pg["lines"]]
+    texts = [bn("".join(w[2] for w in l["w"])) for _, l in flat]
+    masked = [mask(t) for t in texts]
+    uniq = {}
+    for n, t in enumerate(masked):
+        if len(t) >= 30:
+            uniq[t[:30]] = -1 if t[:30] in uniq else n
+    sync = []
+    for r, line in enumerate(src):
+        m = re.match(r"<(p|li|h\d)[^>]*>(.*)", line)
+        if m:
+            n = uniq.get(mask(bn(re.sub(r"<[^>]+>", "", m.group(2))))[:30], -1)
+            if n >= 0:
+                sync.append((r, n))
+    stats = {"tabellen": 0, "afbeeldingen": 0, "kandidaten": 0, "niet gevonden": 0, "geen tabel": 0, "waarvan cijfers geactualiseerd": 0}
+    boxes = [(int(a) - 1, (0, int(b), 0, int(c)))
+             for a, b, c in re.findall(rf"figuren/boek{num}-p(\d+)-y(\d+)-(\d+)\.png", "\n".join(src))]
+    out, inside = [], False
+    for r, line in enumerate(src):
+        if "<details" in line:
+            inside = True
+        if "</details>" in line:
+            inside = False
+        if inside or not (line.startswith("<p>") and line.endswith("</p>") and table_like(line[3:-4])):
+            out.append(line)
+            continue
+        stats["kandidaten"] += 1
+        hit, exact = None, True
+        before = [n for q, n in sync if q < r]
+        after = [n for q, n in sync if q > r]
+        lo = max(0, (sorted(before)[-min(len(before), 3)] if before else 0) - 120)
+        hi = min(len(flat), (after[min(len(after) - 1, 2)] if after else len(flat)) + 120)
+        if hi <= lo:
+            lo, hi = 0, len(flat)
+        for source in (texts, masked):  # eerst exact, dan met gemaskeerde cijfers (geactualiseerde bedragen)
+            target = bn(line[3:-4]) if source is texts else mask(bn(line[3:-4]))
+            want, size = Counter(target), len(target)
+            for a in range(lo, hi):
+                if source[a][:1] not in want:
+                    continue
+                got, n, b = Counter(), 0, a
+                while b < hi and n < size and flat[b][0] == flat[a][0]:
+                    got.update(source[b])
+                    n += len(source[b])
+                    b += 1
+                if n == size and got == want:
+                    hit = (a, b)
+                    break
+            if hit:
+                exact = source is texts
+                break
+        if not hit:
+            stats["niet gevonden"] += 1
+            if VERBOSE:
+                print("  [bag nf]", r + 1, html.unescape(line[3:90]))
+            out.append(line)
+            continue
+        pno = flat[hit[0]][0]
+        lines = [flat[n][1] for n in range(*hit)]
+        rows = []  # regels op (bijna) dezelfde hoogte horen bij één tabelrij
+        for l in lines:
+            if rows and abs(l["top"] - rows[-1][0]) < 6:
+                rows[-1][1].extend(l["w"])
+                rows[-1][1].sort()
+            else:
+                rows.append([l["top"], list(l["w"])])
+        rows = [r_[1] for r_ in rows]
+        # elk PDF-woord krijgt de tekst van het overeenkomstige woord op de website
+        pool = {}
+        for tok in html.unescape(line[3:-4]).split():
+            pool.setdefault(mask(bn(tok)), []).append(html.escape(tok, quote=False))
+        tokens, ok = [], True
+        for r_ in rows:
+            for w in r_:
+                k = mask(bn(w[2]))
+                if pool.get(k):
+                    tokens.append(pool[k].pop(0))
+                elif not k:
+                    tokens.append("")
+                elif exact and "\ufffd" not in w[2]:
+                    tokens.append(html.escape(w[2], quote=False))
+                else:
+                    ok = False
+        left = "".join(bn(t) for v in pool.values() for t in v)
+        built = Counter("".join(bn(t) for t in tokens))
+        if not ok or built != Counter(bn(line[3:-4])):
+            stats["geen tabel"] += 1
+            if VERBOSE:
+                print("  [bag woorden]", r + 1, html.unescape(line[3:90]), "| rest:", left[:40])
+            out.append(line)
+            continue
+        WHY[0] = 0
+        table = build_table(rows, tokens, size=lambda _t: 1)
+        if table and figure_box(pages[pno], lines)[0] >= 10:
+            table = None  # veel tekenwerk op deze plek: het is een figuur
+        if table and any(re.search(r"\d[\d.,]* (-/- ?)?\d[\d.]{3,}", c[0]) for row in table for c in row):
+            table = None  # twee bedragen in één cel
+        if table:
+            out.append(render_table(table))
+            stats["tabellen"] += 1
+            stats["waarvan cijfers geactualiseerd"] += 0 if exact else 1
+            continue
+        n_draw, box = figure_box(pages[pno], lines)
+        dup = any(q == pno and min(box[3], b[3]) - max(box[1], b[1]) > 0.5 * (box[3] - box[1]) for q, b in boxes)
+        if n_draw >= 3 and box[3] - box[1] >= 45 and not dup and exact:
+            boxes.append((pno, box))
+            name = f"boek{num}-p{pno + 1:03d}-y{int(box[1]):03d}-{int(box[3]):03d}"
+            w, h = (0, 0) if dry else crop(num, pno, box, name)
+            alt = html.escape(re.sub(r"\s+", " ", html.unescape(line[3:-4]))[:140], quote=True)
+            out.append(f'<figure class="fig fig-img"><img src="figuren/{name}.png" width="{w}" height="{h}" '
+                       f'loading="lazy" alt="Figuur uit de syllabus: {alt}">\n'
+                       f'<details><summary>Tekst van deze figuur</summary>\n{line}\n</details></figure>')
+            stats["afbeeldingen"] += 1
+            continue
+        stats["geen tabel"] += 1
+        if VERBOSE:
+            print(f"  [bag x{WHY[0]} draw={n_draw}]", r + 1, html.unescape(line[3:90]))
+        out.append(line)
+    if not dry:
+        open(path, "w", encoding="utf-8").write("\n".join(out))
+    return stats
+
+
 def main():
     dry = "--dry-run" in sys.argv
     for num in BOOKS:
@@ -464,6 +625,7 @@ def main():
             if not stats["tabellen"] + stats["afbeeldingen"] + stats["vervolg"]:
                 break
         print(f"boek{num}", total, {k: v for k, v in stats.items() if k not in total})
+        print(f"boek{num} tweede slag", process_bag(num, dry))
 
 
 if __name__ == "__main__":
