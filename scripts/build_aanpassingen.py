@@ -216,6 +216,10 @@ def page_html(blob):
 .ap-tag.middel {{ background: #fff3d1; color: #7a5600; }}
 .ap-card h2 {{ font-size: 1rem; margin: 0 0 8px; color: var(--nvhp-navy); }}
 .ap-card h2 a {{ color: inherit; }}
+.ap-open {{ display: inline-block; margin: 2px 0 4px; font-weight: 600; color: var(--nvhp-red); text-decoration: none; }}
+.ap-open:hover {{ text-decoration: underline; }}
+.sr-only {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
+@media print {{ .ap-open {{ display: none; }} }}
 .ap-quote {{ margin: 0 0 8px; padding: 8px 12px; background: #f6f8fa; border-radius: 6px; font-style: italic; color: #333; }}
 .ap-card p {{ margin: 0 0 6px; }}
 .ap-tag.st-aangepast, .ap-tag.st-geaccepteerd {{ background: #e3f3e6; color: #1d6b2f; }}
@@ -290,7 +294,9 @@ def page_html(blob):
     var ed = !data.editie_label || it.status === "gepubliceerd" ? "" : it.editie === "ja"
       ? '<span class="ap-tag ed-ja">editie ' + esc(data.editie_label) + ": citaat ongewijzigd" + (it.pagina_nieuw ? ", p. " + it.pagina_nieuw : "") + "</span>"
       : '<span class="ap-tag ed-nee">editie ' + esc(data.editie_label) + ": citaat niet meer gevonden</span>";
-    var link = "boek" + it.boek + ".html" + (it.anker ? "#" + encodeURIComponent(it.anker) : "");
+    var pg = it.pagina_nieuw || it.pagina;
+    var link = "boek" + it.boek + ".html" + (it.citaat ? "?vind=" + encodeURIComponent(it.citaat.slice(0, 120)) : "") + (it.anker ? "#" + encodeURIComponent(it.anker) : "");
+    var open = '<a class="ap-open" href="' + link + '" target="_blank" rel="noopener">Bekijk in boek ' + it.boek + (pg ? ", p. " + pg : "") + ' <span aria-hidden="true">↗</span><span class="sr-only"> (opent in nieuw tabblad)</span></a>';
     var src = it.bron_url ? '<a href="' + esc(it.bron_url) + '" target="_blank" rel="noopener">' + esc(it.bron || it.bron_url) + "</a>" : esc(it.bron || "geen bron gevonden");
     var e = eff(it), act = "";
     if (it.status === "gepubliceerd") {{
@@ -311,10 +317,10 @@ def page_html(blob):
     return '<article class="ap-card ' + esc(it.ernst) + " is-" + esc(e.status) + '" id="ap-' + it.id + '"><div class="ap-meta"><span class="ap-tag st-' + esc(e.status) + '">' + esc(LABEL[e.status] || e.status) +
       (e.lokaal ? " · nog niet aangeleverd" : "") + '</span><span class="ap-tag ' + esc(it.ernst) + '">' + esc(it.ernst) +
       '</span><span class="ap-tag">' + esc(it.categorie) + "</span>" + ed + "<span>" + esc(where) + "</span><span>zekerheid: " + esc(it.zekerheid) + "</span></div>" +
-      '<h2><a href="' + link + '">' + esc(it.sectie || "Zonder paragraaf") + "</a></h2>" +
+      '<h2><a href="' + link + '" target="_blank" rel="noopener">' + esc(it.sectie || "Zonder paragraaf") + "</a></h2>" +
       (it.citaat ? '<p class="ap-quote">“' + esc(it.citaat) + "”</p>" : "") +
       "<p><b>Probleem:</b> " + esc(it.probleem) + "</p><p><b>Voorstel:</b> " + esc(it.voorstel) + "</p>" +
-      '<p class="ap-src"><b>Bron:</b> ' + src + "</p>" + extra + act + "</article>";
+      '<p class="ap-src"><b>Bron:</b> ' + src + "</p>" + open + extra + act + "</article>";
   }}
   function apply() {{
     var f = function (id) {{ var el = document.getElementById(id); return el ? el.value : ""; }};

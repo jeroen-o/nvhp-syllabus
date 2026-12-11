@@ -286,3 +286,38 @@
   }).join("");
   anchor.parentNode.insertBefore(bar, anchor);
 })();
+
+/* ---------- ?vind=... : spring naar een citaat in het boek en markeer het (link vanuit Aanpassingen) ---------- */
+(function () {
+  var q;
+  try { q = new URLSearchParams(window.location.search).get("vind"); } catch (e) { return; }
+  var main = document.querySelector("main.content");
+  if (!q || !main) return;
+  function norm(t) { return (t || "").replace(/­/g, "").replace(/[‘’“”"'•]/g, "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function txt(el) {
+    if (el.tagName !== "TR") return norm(el.textContent);
+    return norm(Array.prototype.map.call(el.children, function (c) { return c.textContent; }).join(" "));
+  }
+  var full = norm(q).replace(/[;,.:]+$/, "");
+  var els = main.querySelectorAll("p, li, tr, h2, h3, h4, figcaption, summary");
+  function find(k) {
+    for (var i = 0; i < els.length; i++) {
+      if (txt(els[i]).indexOf(k) >= 0) {
+        // kleinste element dat de tekst bevat (bijv. een lijstpunt binnen een alinea)
+        var inner = els[i].querySelectorAll("li, tr");
+        for (var j = 0; j < inner.length; j++) if (txt(inner[j]).indexOf(k) >= 0) return inner[j];
+        return els[i];
+      }
+    }
+    return null;
+  }
+  var el = find(full.slice(0, 90)) || find(full.slice(0, 45)) || find(full.slice(0, 25));
+  if (!el) return;
+  var d = el.closest("details");
+  if (d) d.open = true;
+  el.classList.add("vind-hit");
+  function go() { el.scrollIntoView({ block: "center" }); }
+  go();
+  window.addEventListener("load", function () { setTimeout(go, 50); });
+  setTimeout(go, 700);
+})();

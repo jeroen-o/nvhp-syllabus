@@ -1103,3 +1103,7 @@ a:hover { text-decoration: underline; }
 /* lange koppen (bijv. VERMOGENSHERALLOCATIE/REBALANCING) breken op smalle schermen */
 .content h2, .content h3, .content h4, .toc a { overflow-wrap: anywhere; }
 .content p.sub4 { font-weight: 600; color: var(--nvhp-navy); margin: 22px 0 6px; }
+
+/* citaat gevonden via ?vind= (link vanuit Aanpassingen) */
+.vind-hit { background: #fff3c4; outline: 3px solid #f0c419; outline-offset: 3px; border-radius: 3px; scroll-margin-top: 120px; }
+@media print { .vind-hit { background: none; outline: none; } }
