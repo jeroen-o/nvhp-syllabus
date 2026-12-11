@@ -316,8 +316,19 @@
   var d = el.closest("details");
   if (d) d.open = true;
   el.classList.add("vind-hit");
-  function go() { el.scrollIntoView({ block: "center" }); }
+  // Afbeeldingen en tabellen die later laden verschuiven de tekst: blijf het citaat in beeld houden
+  // tot de lezer zelf scrolt, en maximaal 6 seconden.
+  var stop = false, t0 = Date.now();
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { stop = true; }, { once: true, passive: true });
+  });
+  function go() { if (!stop && Date.now() - t0 < 6000) el.scrollIntoView({ block: "center" }); }
   go();
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(go);
+    ro.observe(main);
+    setTimeout(function () { ro.disconnect(); }, 6000);
+  }
   window.addEventListener("load", function () { setTimeout(go, 50); });
-  setTimeout(go, 700);
+  [400, 1000, 2000, 3500].forEach(function (ms) { setTimeout(go, ms); });
 })();
