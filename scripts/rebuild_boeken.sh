@@ -22,3 +22,4 @@ python3 scripts/build_woordenlijst.py
 python3 scripts/apply_woordenlijst_promo.py
 python3 scripts/apply_seo_geo.py
 if [ -n "$AANPASSINGEN_PW" ]; then python3 scripts/build_aanpassingen.py --hertoets; fi
+python3 scripts/apply_home_nav.py

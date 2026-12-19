@@ -235,8 +235,9 @@
   if (!nav) return;
   var here = location.pathname.split("/").pop() || "index.html";
   Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
-    var href = (a.getAttribute("href") || "").split("/").pop();
-    if (href && href === here) a.setAttribute("aria-current", "page");
+    if (a.host !== location.host) return;
+    var href = a.pathname.split("/").pop() || "index.html";
+    if (href === here) a.setAttribute("aria-current", "page");
   });
   var btn = document.querySelector(".nav-toggle");
   if (!btn) return;
